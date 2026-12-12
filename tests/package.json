@@ -6,6 +6,7 @@
     "test:local": "LOCAL_CHROME=/usr/bin/google-chrome playwright test --project=android --project=laptop --project=static"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.1"
+    "@playwright/test": "1.65.1",
+    "wrangler": "^4.169.0"
   }
 }

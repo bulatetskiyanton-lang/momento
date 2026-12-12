@@ -1,5 +1,9 @@
 {
   "name": "momento",
   "compatibility_date": "2026-11-01",
-  "assets": { "directory": "./public" }
+  // Сервер: игра из public/, а /api/* — кабинет тестеров (worker/index.js)
+  "main": "worker/index.js",
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "durable_objects": { "bindings": [{ "name": "STORE", "class_name": "Store" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Store"] }]
 }

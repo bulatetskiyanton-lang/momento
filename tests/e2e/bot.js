@@ -27,7 +27,7 @@ class Bot {
     });
     page.on('response', r => {
       const u = r.url().replace(/^https?:\/\/[^/]+/, '');
-      if (r.status() < 400 || /favicon|\/clips\//.test(u)) return;
+      if (r.status() < 400 || /favicon|\/clips\//.test(u) || (r.status() === 401 && /\/api\/admin\//.test(u))) return;
       // звук могут ещё не озвучить: это предупреждение, остальное ошибка
       (/\/audio\//.test(u) ? this.warns : this.errors).push(`Файл не найден (${r.status()}): ${decodeURIComponent(u)}`);
     });
@@ -38,7 +38,7 @@ class Bot {
     const r = await this.page.evaluate(() => {
       const fr = document.getElementById('frame');
       const text = fr ? fr.innerText : document.body.innerText;
-      const ru = Array.from(new Set(text.match(/[^\s«»"“”.,:;!?()]*[ыэъёЫЭЪЁ][^\s«»"“”.,:;!?()]*/g) || [])).slice(0, 6);
+      const ru = !fr ? [] : Array.from(new Set(text.match(/[^\s«»"“”.,:;!?()]*[ыэъёЫЭЪЁ][^\s«»"“”.,:;!?()]*/g) || [])).slice(0, 6);
       const over = document.documentElement.scrollWidth > innerWidth + 1;
       const wb = document.getElementById('wb'), win = document.getElementById('win');
       const overWin = !!(wb && win && !win.hidden && wb.scrollWidth > wb.clientWidth + 2);

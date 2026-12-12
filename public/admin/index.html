@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пам’ятай: кабинет тестов</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#0b1020;--card:#141b30;--line:#26304d;--ink:#eef1f8;--dim:#9aa5c0;--lamp:#b8e62e;--bad:#ff6b6b;--warn:#f4a62a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:28px;line-height:1.1;margin:4px 0 6px}
+h2{font-size:17px;color:var(--lamp);margin:30px 0 10px;font-weight:600}
+.dim{color:var(--dim);font-size:14px}
+input,button{font:inherit}
+input[type=password],input[type=text]{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#0d1328;color:var(--ink);padding:10px 14px;font-size:16px}
+.btn{min-height:48px;border:0;border-radius:12px;background:var(--lamp);color:#16210a;font-weight:700;padding:10px 18px;cursor:pointer}
+.ghost{background:#1f2947;color:var(--ink);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 10px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.kpi b{display:block;font-size:26px;line-height:1.1}
+.kpi span{font-size:13px;color:var(--dim)}
+.st{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.st:last-child{border-bottom:0}
+.bar{grid-column:1/-1;height:8px;border-radius:4px;background:#1f2947;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--lamp)}
+.tg{display:inline-block;font-size:12px;border-radius:8px;padding:1px 7px;margin-left:4px;background:#1f2947;color:var(--dim)}
+.tg.bad{background:rgba(255,107,107,.15);color:var(--bad)}.tg.ok{background:rgba(184,230,46,.15);color:var(--lamp)}.tg.w{background:rgba(244,166,42,.15);color:var(--warn)}
+.tl{margin:8px 0 0;padding:0;list-style:none;font-size:14px}
+.tl li{display:flex;gap:10px;padding:3px 0;border-bottom:1px dashed var(--line)}
+.tl li span:first-child{flex:none;width:58px;color:var(--dim);font-variant-numeric:tabular-nums}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.err{color:var(--bad);font-size:14px;min-height:20px}
+label.sw{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--dim);margin-top:8px}
+audio{width:100%;margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+<p class="dim">Пам’ятай · кабинет тестов</p>
+<h1 id="h">Вход</h1>
+
+<section id="login">
+  <p class="dim" id="lmsg">Введи пароль кабинета.</p>
+  <form id="lf"><input type="password" id="pw" autocomplete="current-password" placeholder="Пароль"><div class="err" id="lerr"></div><button class="btn" type="submit" id="lbtn">Войти</button></form>
+</section>
+
+<section id="app" hidden>
+  <div class="row"><button class="btn ghost" id="reload" type="button">Обновить</button></div>
+  <div class="card" style="margin-top:12px"><b>Ссылка для нового тестера</b><div class="row"><input type="text" id="tname" placeholder="Имя, например kirill" style="flex:1 1 180px"><button class="btn" id="copyLink" type="button">Скопировать</button></div><p class="dim" id="linkOut" style="word-break:break-all;margin:8px 0 0"></p></div>
+  <label class="sw"><input type="checkbox" id="hideBots" checked> Скрыть бота-тестера</label>
+  <div class="kpi" id="kpi" style="margin-top:14px"></div>
+  <h2>Где бросают</h2>
+  <p class="dim">Сколько человек дошло до шага, сколько там сидели в среднем, сколько брали подсказок. «Бросили» — ушли с этого шага больше 15 минут назад и не вернулись.</p>
+  <div class="card" id="funnel"></div>
+  <h2>Отзывы</h2>
+  <div id="fb"></div>
+  <h2>Тестеры</h2>
+  <div id="ppl"></div>
+</section>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ST=[['p1','Сообщение Сони'],['p2','Реклама «Вжух»'],['p3','Комментарии под мемом'],['p3b','Канал: батл по шагам и вспышка'],['pv','Голосовое-клон маме'],['p4','GetTag'],['p5','Шаурма и карта'],['p6','Скрытый альбом'],['p7','«Вжух»: рассылка'],['p8','Ждёт Соню'],['p9','Финал главы 1'],['doc','Гл. 2: записка врача'],['lk','Папка «ДЛЯ МЕНЯ»'],['bpm','Темп 92'],['n1','Заметка «что принимать»'],['fl','Вспышка на ноутбуке'],['n4','Заметка «если станет страшно»'],['nm','Поиск «немо»'],['w','Ждёт Соню'],['w2','Соня печатает'],['ans','Ответ Соне'],['rot','Повернуть телефон']];
+const NAME=Object.fromEntries(ST);
+const DEV={phone:'телефон',tablet:'планшет',desktop:'компьютер'};
+let PW='';try{PW=localStorage.getItem('pomni_admin')||''}catch(e){}
+let D=null;
+const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'только что':m<60?m+' мин назад':m<1440?Math.round(m/60)+' ч назад':Math.round(m/1440)+' дн назад'};
+const dur=ms=>{const s=Math.round(ms/1000);return s<60?s+' с':Math.floor(s/60)+' мин '+(s%60?s%60+' с':'')};
+const post=(p,b)=>fetch('/api/'+p,{method:'POST',headers:{'x-pass':PW,'content-type':'application/json'},body:JSON.stringify(b||{})});
+const get=p=>fetch('/api/'+p,{headers:{'x-pass':PW}});
+const isBot=s=>s.tag==='bot'||/Headless/i.test(s.ua||'');
+let claimed=true;
+
+fetch('/api/admin/state').then(r=>r.json()).then(j=>{claimed=j.claimed;if(!claimed){$('lmsg').textContent='Кабинет ещё без пароля. Придумай пароль (минимум 6 знаков). Его будешь знать только ты.';$('lbtn').textContent='Сохранить пароль';$('pw').autocomplete='new-password'}else if(PW)load()}).catch(()=>{$('lerr').textContent='Сервер не отвечает. Попробуй позже.'});
+
+$('lf').addEventListener('submit',async e=>{e.preventDefault();const p=$('pw').value;$('lerr').textContent='';
+  if(!claimed){if(p.length<6){$('lerr').textContent='Нужно хотя бы 6 знаков.';return}const r=await fetch('/api/admin/claim',{method:'POST',body:JSON.stringify({pass:p})});if(!r.ok&&r.status!==409){$('lerr').textContent='Не получилось. Обнови страницу.';return}claimed=true}
+  PW=p;try{localStorage.setItem('pomni_admin',p)}catch(e){}load()});
+$('reload').onclick=load;
+$('hideBots').onchange=render;
+$('copyLink').onclick=async()=>{const n=$('tname').value.trim().replace(/[^\w\u0400-\u04ff.-]/g,'');if(!n){$('linkOut').textContent='Сначала впиши имя.';return}const u=location.origin+'/?t='+encodeURIComponent(n);try{await navigator.clipboard.writeText(u);$('linkOut').textContent='Скопировано: '+u}catch(e){$('linkOut').textContent='Скопируй вручную: '+u}};
+
+async function load(){
+  const r=await get('admin/data').catch(()=>null);
+  if(!r||r.status===401){$('login').hidden=false;$('app').hidden=true;$('h').textContent='Вход';$('lerr').textContent=r?'Неверный пароль.':'Сервер не отвечает.';try{localStorage.removeItem('pomni_admin')}catch(e){}return}
+  D=await r.json();$('login').hidden=true;$('app').hidden=false;$('h').textContent='Тесты игры';render();
+}
+
+function render(){
+  const hide=$('hideBots').checked;
+  const S=D.sessions.filter(s=>!hide||!isBot(s));const ids=new Set(S.map(s=>s.sid));
+  const byS={};D.steps.filter(e=>ids.has(e.sid)).forEach(e=>(byS[e.sid]=byS[e.sid]||[]).push(e));
+  // время на шаге: от входа в шаг до следующего шага
+  const stat={};ST.forEach(([id])=>stat[id]={reached:new Set(),ms:[],drop:0});
+  for(const [sid,arr] of Object.entries(byS)){arr.sort((a,b)=>a.t-b.t);arr.forEach((e,i)=>{if(!stat[e.s])stat[e.s]={reached:new Set(),ms:[],drop:0};stat[e.s].reached.add(sid);if(arr[i+1])stat[e.s].ms.push(arr[i+1].t-e.t)})}
+  S.forEach(s=>{const done=s.ch===2?s.end2:s.end1;if(s.step&&!s.end2&&!(s.end1&&s.ch!==2)&&D.now-s.last>15*60000&&stat[s.step])stat[s.step].drop++});
+  const hintsBy=Object.fromEntries((D.hints||[]).map(h=>[h.s,h]));
+  const n=S.length,e1=S.filter(s=>s.end1).length,e2=S.filter(s=>s.end2).length;
+  const t1=S.filter(s=>s.end1).map(s=>s.end1-s.created).sort((a,b)=>a-b);
+  const med=a=>a.length?a[Math.floor(a.length/2)]:0;
+  const V=D.voices.filter(v=>ids.has(v.sid)),FB=D.feedback.filter(f=>ids.has(f.sid));
+  $('kpi').innerHTML=[[n,'тестеров'],[e1+' из '+n,'прошли главу 1'],[e2+' из '+n,'прошли главу 2'],[t1.length?dur(med(t1)):'—','обычное время гл. 1'],[n?Math.round(S.reduce((a,s)=>a+s.hints,0)/n):0,'подсказок в среднем'],[V.length+FB.length,'отзывов']].map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  const maxR=Math.max(1,...ST.map(([id])=>stat[id].reached.size));
+  const rows=ST.filter(([id])=>stat[id].reached.size).map(([id,lb])=>{const s=stat[id],h=hintsBy[id],m=med(s.ms.slice().sort((a,b)=>a-b));return `<div class="st"><div><b>${esc(lb)}</b> <span class="dim">${s.reached.size} чел.</span>${m?`<span class="tg${m>180000?' w':''}">${dur(m)}</span>`:''}${h?`<span class="tg${h.n/s.reached.size>=2?' w':''}">подсказок ${h.n}</span>`:''}${s.drop?`<span class="tg bad">бросили ${s.drop}</span>`:''}</div><div class="dim">${esc(id)}</div><div class="bar"><i style="width:${Math.round(100*s.reached.size/maxR)}%"></i></div></div>`}).join('');
+  $('funnel').innerHTML=rows||'<p class="dim">Пока никто не играл. Дай тестеру ссылку.</p>';
+  // отзывы
+  const items=[...V.map(v=>({t:v.created,v})),...FB.map(f=>({t:f.created,f}))].sort((a,b)=>b.t-a.t);
+  $('fb').innerHTML=items.length?items.map(x=>x.v?`<div class="card"><b>${esc(x.v.tag||'без имени')}</b> <span class="dim">· глава ${x.v.ch} · ${ago(x.v.created)}${x.v.secs?' · '+x.v.secs+' с':''}</span><div class="row"><button class="btn ghost" data-voice="${x.v.id}" data-mime="${esc(x.v.mime)}" type="button">▶ Слушать голосовое</button></div></div>`:`<div class="card"><b>${esc(x.f.tag||'без имени')}</b> <span class="dim">· глава ${x.f.ch} · ${ago(x.f.created)}</span><p style="margin:6px 0 0;white-space:pre-wrap">${esc(x.f.text)}</p></div>`).join(''):'<p class="dim">Отзывов пока нет.</p>';
+  // люди
+  $('ppl').innerHTML=S.length?S.map((s,i)=>{const prog=s.end2?'<span class="tg ok">прошёл обе главы</span>':s.end1?'<span class="tg ok">прошёл гл. 1</span>':'';const where=s.step?esc(NAME[s.step]||s.step):'не начал';const gone=!s.end2&&D.now-s.last>15*60000;return `<div class="card"><b>${esc(s.tag||'Игрок '+(S.length-i))}</b> <span class="dim">· ${esc(DEV[s.dev]||s.dev||'')} · ${ago(s.created)}</span><div style="margin-top:4px">${prog}<span class="tg">сейчас: ${where}</span><span class="tg">подсказок ${s.hints}</span><span class="tg">${dur(s.last-s.created)}</span>${gone&&!s.end2?'<span class="tg bad">ушёл '+ago(s.last)+'</span>':''}</div><div class="row"><button class="btn ghost" data-path="${esc(s.sid)}" type="button">Путь по минутам</button><button class="btn ghost" data-del="${esc(s.sid)}" type="button">Удалить</button></div><ul class="tl" id="tl-${esc(s.sid)}" hidden></ul></div>`}).join(''):'<p class="dim">Тестеров пока нет.</p>';
+}
+
+const EVN={start:'начал игру',step:'шаг',hint:'подсказка',end1:'конец главы 1',ch2:'открыл ноутбук',end2:'конец главы 2',resume:'продолжил',voice:'голосовой отзыв',device:'перешёл на другое устройство'};
+document.addEventListener('click',async e=>{
+  const v=e.target.closest('[data-voice]'),p=e.target.closest('[data-path]'),d=e.target.closest('[data-del]');
+  if(v){v.textContent='Загружаю…';const r=await get('admin/voice?id='+v.dataset.voice);if(!r.ok){v.textContent='Не загрузилось';return}const u=URL.createObjectURL(await r.blob());const a=document.createElement('audio');a.controls=true;a.src=u;v.replaceWith(a);a.play().catch(()=>{});}
+  if(p){const ul=$('tl-'+p.dataset.path);if(!ul.hidden){ul.hidden=true;return}const r=await get('admin/session?s='+encodeURIComponent(p.dataset.path));const j=await r.json();const t0=j.events.length?j.events[0].t:0;ul.innerHTML=j.events.map(x=>`<li><span>${dur(x.t-t0)}</span><span>${esc(EVN[x.k]||x.k)}${x.s?': '+esc(NAME[x.s]||x.s):''}${x.k==='hint'?' (уровень '+esc(x.x)+')':''}</span></li>`).join('')||'<li>Пусто</li>';ul.hidden=false}
+  if(d){if(d.dataset.sure!=='1'){d.dataset.sure='1';d.textContent='Точно удалить?';return}await post('admin/delete',{sid:d.dataset.del});load()}
+});
+}
+</script>
+</body>
+</html>
