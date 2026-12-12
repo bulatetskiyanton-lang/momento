@@ -1,1 +1,17 @@
-{}
+{
+ "sonya": {
+  "id": "W4ZBKBsXCMS1XKvLLTlU",
+  "model": "eleven_v3",
+  "name": "Marlena"
+ },
+ "granit": {
+  "id": "11JUpgNlQsWfppULB2T8",
+  "model": "eleven_v3",
+  "name": "Taras Vovk"
+ },
+ "mama": {
+  "id": "l5wTjEH1vxiX3OmxRV3i",
+  "model": "eleven_v3",
+  "name": "Tatiana"
+ }
+}
