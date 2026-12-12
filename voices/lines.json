@@ -23,5 +23,35 @@
   "id": "test_granit_b",
   "voice": "granit",
   "text": "[chuckles] Бі́ту нема, братан. [short pause] Нема бі́ту."
+ },
+ {
+  "id": "test2_granit_will",
+  "voice": "young_will",
+  "text": "[deadpan] Біта́ нема, братан."
+ },
+ {
+  "id": "test2_timur_will",
+  "voice": "young_will",
+  "text": "[confident] Зараз я тебе поховаю. [long pause] [confused] Шо по біту́?"
+ },
+ {
+  "id": "test2_granit_liam",
+  "voice": "young_liam",
+  "text": "[deadpan] Біта́ нема, братан."
+ },
+ {
+  "id": "test2_timur_liam",
+  "voice": "young_liam",
+  "text": "[confident] Зараз я тебе поховаю. [long pause] [confused] Шо по біту́?"
+ },
+ {
+  "id": "test2_granit_charlie",
+  "voice": "young_charlie",
+  "text": "[deadpan] Біта́ нема, братан."
+ },
+ {
+  "id": "test2_timur_charlie",
+  "voice": "young_charlie",
+  "text": "[confident] Зараз я тебе поховаю. [long pause] [confused] Шо по біту́?"
  }
 ]

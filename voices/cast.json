@@ -13,5 +13,20 @@
   "id": "l5wTjEH1vxiX3OmxRV3i",
   "model": "eleven_v3",
   "name": "Tatiana"
+ },
+ "young_will": {
+  "id": "bIHbv24MWmeRgasZH58o",
+  "model": "eleven_v3",
+  "name": "Will - Relaxed Optimist"
+ },
+ "young_liam": {
+  "id": "TX3LPaxmHKxFdv7VOQHJ",
+  "model": "eleven_v3",
+  "name": "Liam - Energetic, Social Media Creator"
+ },
+ "young_charlie": {
+  "id": "IKne3meq5aSn9XLyUdCD",
+  "model": "eleven_v3",
+  "name": "Charlie - Deep, Confident, Energetic"
  }
 }
