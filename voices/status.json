@@ -1,7 +1,11 @@
 {
- "time": "2026-12-12 09:18 UTC",
+ "time": "2026-12-12 09:19 UTC",
  "key_present": true,
- "done": [],
+ "done": [
+  "test_sonya",
+  "test_granit",
+  "test_mama"
+ ],
  "skipped": [],
  "errors": []
 }
