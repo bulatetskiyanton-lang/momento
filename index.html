@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Помни: глава 1</title>
+<meta name="claude:search" content="Играбельный прототип первой главы детективной игры «Помни». Игрок листает телефон и ноутбук рэпера, который потерял память после аварии: читает чаты, настукивает ритм как пароль, тянет ползунок версий в заметках и проявляет воспоминание пальцем. Тёмный ночной интерфейс с янтарным акцентом, похож на игры-симуляторы чужого компьютера вроде KNOT и Her Story.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{ /* ночной двор Соломенки: тёмно-синяя ночь, янтарный фонарь как единственный акцент; один столбец, приложения во весь экран */
+--night:#070c1a;--panel:#111a2c;--panel2:#18233a;--ink:#eef0f6;--dim:#8f98b3;--lamp:#b8e62e;--lampink:#16210a;--warn:#ff7a6b;--blue:#3b82f6;--line:rgba(255,255,255,.1);
+--display:'Unbounded','Arial Black',sans-serif;--body:'Golos Text',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#070a12;color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--lamp);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#frame{position:relative;height:100%;max-width:980px;margin:0 auto;background:var(--night);overflow:hidden;display:flex;flex-direction:column}
+#frame.phone{max-width:430px}
+@media (min-width:520px){#frame.phone{height:calc(100% - 32px);margin:16px auto;border-radius:34px;border:1px solid var(--line)}}
+.scr{flex:1;min-height:0;display:flex;flex-direction:column;overflow:auto}
+.pad{padding:24px 20px}
+.btn{display:block;width:100%;min-height:52px;padding:12px 18px;border-radius:14px;background:var(--lamp);color:var(--lampink);font-weight:600;font-size:17px}
+.btn.ghost{background:var(--panel2);color:var(--ink);font-weight:500}
+.btn:disabled{opacity:.45;cursor:default}
+.small{font-size:13px;color:var(--dim)}
+.mono{font-family:var(--mono)}
+</style>
+<div id="frame" class="phone">
+<div id="auBar" hidden><b>Автор</b><button type="button" id="auSkip">Пропустить шаг</button><button type="button" id="auNote">Заметка</button></div>
+
+<style>
+#title{justify-content:flex-end;background:linear-gradient(180deg,#0d1220 0%,#141a30 55%,#2a2030 100%)}
+#title h1{font-family:var(--display);font-weight:700;font-size:clamp(52px,17vw,84px);line-height:.95;margin:0 0 10px;letter-spacing:-.02em}
+#title h1 span{color:var(--lamp)}
+#title p{margin:0 0 22px;max-width:30ch;color:var(--dim)}
+#title .sky{flex:1;min-height:120px;position:relative}
+#title .lampdot{position:absolute;right:18%;top:38%;width:10px;height:10px;border-radius:50%;background:var(--lamp);box-shadow:0 0 60px 30px rgba(244,166,42,.22)}
+</style>
+<section class="scr" id="title">
+  <div class="sky"><div class="lampdot"></div></div>
+  <div class="pad">
+    <h1>Па<span>м</span>’ятай</h1>
+    <p>Ти отямився в лікарні й не пам’ятаєш шість тижнів. Тобі повернули телефон.</p>
+    <button class="btn" id="startBtn">Почати розділ 1</button>
+    <p class="small" style="margin:14px 0 0">Прототип на 10–15 хвилин. Тексти чернеткові, картинок поки що немає.</p>
+    <button type="button" id="auOn" class="small" style="margin-top:10px;min-height:44px;text-decoration:underline">Режим автора</button>
+  </div>
+</section>
+
+<style>
+#bag h2{font-family:var(--display);font-weight:500;font-size:20px;margin:0 0 4px}
+#bag ul{list-style:none;padding:0;margin:18px 0 24px;display:flex;flex-direction:column;gap:10px}
+#bag li{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;gap:12px}
+#bag li b{font-weight:500}
+#bag li span{color:var(--dim);font-size:14px;text-align:right}
+</style>
+<section class="scr" id="bag" hidden>
+  <div class="pad" style="margin-top:auto">
+    <p class="small mono">Неврологія, палата 4 · 8 грудня 2023</p>
+    <h2>Опис особистих речей</h2>
+    <p class="small">Пацієнт: Коваль Тимур, 27 років. Надійшов 28 листопада після ДТП.</p>
+    <ul>
+      <li><b>Телефон</b><span>екран розбитий, вмикається</span></li>
+      <li><b>Ключі</b><span>2 шт., брелок-медіатор</span></li>
+      <li><b>Навушники</b><span>одна чашка тріснула</span></li>
+      <li><b>Перепустка</b><span>студія звукозапису, Солом’янка</span></li>
+    </ul>
+    <button class="btn" id="bagBtn">Увімкнути телефон</button>
+  </div>
+</section>
+
+<style>
+#home{background:linear-gradient(180deg,#0d1220,#151b33 60%,#231d30)}
+#home.laptop{background:linear-gradient(180deg,#0b1020 0%,#131a34 50%,#2b2233 100%)}
+#bar{display:flex;justify-content:space-between;padding:12px 18px;font-family:var(--mono);font-size:13px;color:var(--dim)}
+#icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:18px 8px;padding:18px 14px;align-content:start;flex:1}
+.ic{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 2px;border-radius:14px;position:relative}
+.ic .sq{width:58px;height:58px;border-radius:16px;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center;font-family:var(--display);font-size:20px;color:var(--lamp)}
+.ic.off .sq{color:var(--dim);opacity:.5}
+.ic .lb{font-size:13px;text-align:center;line-height:1.25}
+.ic .dot{position:absolute;top:2px;right:calc(50% - 34px);width:12px;height:12px;border-radius:50%;background:var(--warn);border:2px solid var(--night)}
+#skyline{display:block;width:100%;height:90px;opacity:.55}
+#goal{margin:0 14px 14px;padding:10px 14px;border-radius:12px;background:rgba(244,166,42,.1);border:1px solid rgba(244,166,42,.35);font-size:14px}
+#goal b{color:var(--lamp);font-weight:600}
+#crack{position:absolute;inset:0;pointer-events:none;opacity:.35}
+</style>
+<section class="scr" id="home" hidden>
+  <div id="bar"><span id="barL">14:07</span><span id="barR">пт, 8 груд · 31%</span></div>
+  <div id="icons"></div>
+  <svg id="skyline" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90V52h28V40h22v12h30V30h14V20h10v10h18v28h26V44h40v14h22V34h30v24h20V48h34v10h26V26h12v32h30V90z" fill="#090d18"/><path d="M0 22h400M0 28h400" stroke="#3a4468" stroke-width=".6"/><path d="M60 22v-8M180 22v-8M300 22v-8" stroke="#3a4468" stroke-width="1"/></svg>
+  <div id="goal"><span><b>Що далі: </b><span id="goalT"></span></span><button id="hintB" class="hb" type="button">Підказка</button></div>
+  <div id="dock"></div>
+</section>
+<svg id="crack" viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true" hidden><path d="M78 0 62 34 71 52 40 96 52 120 18 200M62 34 100 58M40 96 0 84M71 52 88 70" fill="none" stroke="#cfd6ea" stroke-width=".35"/></svg>
+
+<style>
+#win{position:absolute;inset:0;background:var(--night);display:flex;flex-direction:column;z-index:5}
+#wh{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--panel)}
+#wback{min-width:44px;min-height:44px;border-radius:12px;font-size:22px}
+#wt{font-family:var(--display);font-weight:500;font-size:15px;margin:0;flex:1;overflow-wrap:anywhere}
+#wb{flex:1;overflow:auto;padding:14px 14px 28px}
+.row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px;border-radius:14px;background:var(--panel);border:1px solid var(--line);margin-bottom:10px;min-height:56px}
+.row .av{width:40px;height:40px;border-radius:12px;background:var(--panel2);display:grid;place-items:center;font-family:var(--display);font-size:14px;color:var(--lamp);flex:none}
+.row .tx{flex:1;min-width:0}
+.row .tx b{display:block;font-weight:500}
+.row .tx span{display:block;font-size:13px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{font-size:12px;padding:3px 9px;border-radius:999px;background:rgba(244,166,42,.14);color:var(--lamp);flex:none}
+.tag.red{background:rgba(255,122,107,.14);color:var(--warn)}
+.msgs{display:flex;flex-direction:column;gap:8px}
+.m{max-width:82%;padding:9px 13px;border-radius:16px;background:var(--panel2);align-self:flex-start;overflow-wrap:anywhere}
+.m.me{align-self:flex-end;background:#3a2c12;color:#ffe7bd}
+.m.sys{align-self:center;background:none;color:var(--dim);font-size:13px;font-family:var(--mono);text-align:center}
+.m .who{display:block;font-size:12px;color:var(--lamp);margin-bottom:2px}
+.m .tm{display:block;font-size:11px;color:var(--dim);margin-top:3px;text-align:right}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.card h3{margin:0 0 6px;font-size:16px;font-weight:600}
+.card p{margin:0 0 8px}.card p:last-child{margin:0}
+.big{font-family:var(--display);font-size:44px;font-weight:700;color:var(--lamp);line-height:1}
+.note{white-space:pre-line;font-size:17px;line-height:1.6}
+.cut{background:rgba(244,166,42,.14);color:var(--lamp);border-radius:6px;padding:1px 5px}
+.trk{display:grid;grid-template-columns:86px 1fr;gap:8px;align-items:center;margin-bottom:8px;font-family:var(--mono);font-size:12px;color:var(--dim)}
+.trk i{display:block;height:22px;border-radius:6px;background:repeating-linear-gradient(90deg,var(--panel2) 0 14px,#2d3860 14px 18px)}
+.trk i.a{background:repeating-linear-gradient(90deg,#5a3f10 0 22px,#f4a62a 22px 26px)}
+#pad{width:150px;height:150px;border-radius:50%;background:var(--panel2);border:2px solid var(--lamp);font-family:var(--display);font-size:18px;display:block;margin:18px auto;touch-action:manipulation;user-select:none}
+#pad:active{background:#3a2c12}
+input[type=text],input[type=password],input[type=search],input[type=number]{width:100%;min-height:50px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit}
+input[type=range]{width:100%;accent-color:var(--lamp);height:36px}
+.err{color:var(--warn);font-size:14px;min-height:22px;margin:6px 0}
+.sug{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.sug button{text-align:left;padding:10px 12px;border-radius:10px;background:var(--panel);color:var(--dim);font-size:15px}
+</style>
+<section id="win" hidden>
+  <div id="wh"><button id="wback" aria-label="Назад">‹</button><h2 id="wt"></h2></div>
+  <div id="wb"></div>
+  <div id="wgoal"><span><b>Що далі: </b><span id="wgoalT"></span></span><button id="hintW" class="hb" type="button">Підказка</button></div>
+</section>
+
+<style>
+#llock{align-items:center;justify-content:center;text-align:center;background:linear-gradient(180deg,#0b1020,#1a1f3a)}
+#llock .ava{width:84px;height:84px;border-radius:24px;background:var(--panel2);display:grid;place-items:center;font-family:var(--display);font-size:26px;color:var(--lamp);margin:0 auto 12px}
+#llock form{width:min(320px,100% - 40px);display:flex;flex-direction:column;gap:10px}
+#bridge .opt{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+#bridge .opt b{display:block;font-weight:600;margin-bottom:2px}
+#bridge .qr{width:92px;height:92px;border-radius:10px;float:right;margin-left:12px;background:repeating-conic-gradient(#eef0f6 0 25%,#0d1220 0 50%) 0 0/23px 23px;border:6px solid #eef0f6}
+</style>
+<section class="scr" id="bridge" hidden>
+  <div class="pad" style="margin-top:auto">
+    <p class="small mono">Медсестра занесла сумку</p>
+    <h2 style="font-family:var(--display);font-weight:500;font-size:20px;margin:0 0 14px">Ноутбук у тебе в палаті</h2>
+    <div class="opt"><div class="qr" aria-hidden="true"></div><b>Відкрити на комп’ютері</b><span class="small">На великому екрані студія і монтаж зручніші. У грі тут буде код: наводиш камеру телефона і продовжуєш із того самого місця.</span><p class="small" style="margin:8px 0 0;clear:both"><span class="tag">макет, у прототипі не працює</span></p></div>
+    <div class="opt"><b>Нагадати ввечері</b><span class="small">Соня напише в телеграмі, коли будеш удома.</span><p class="small" style="margin:8px 0 0"><span class="tag">макет, у прототипі не працює</span></p></div>
+    <button class="btn" id="bridgeBtn">Відкрити ноутбук тут</button>
+  </div>
+</section>
+<section class="scr" id="llock" hidden>
+  <div class="ava">ТС</div>
+  <p style="margin:0 0 14px;font-family:var(--display);font-size:17px">Тім Соло</p>
+  <form id="lform">
+    <label class="small" for="lpw">Пароль. Підказка: мій район</label>
+    <input type="text" id="lpw" autocomplete="off" autocapitalize="off" placeholder="одне слово">
+    <div class="err" id="lerr"></div>
+    <button class="btn" type="submit">Увійти</button>
+    <button class="btn ghost" type="button" id="lhelp">Не знаю пароль</button>
+  </form>
+</section>
+
+<style>
+#toasts{position:absolute;top:8px;left:8px;right:8px;z-index:20;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast{pointer-events:auto;text-align:left;background:#242d4b;border:1px solid var(--line);border-radius:14px;padding:10px 14px;width:100%;animation:drop .35s ease-out}
+.toast b{display:block;font-size:13px;color:var(--lamp);font-weight:600}
+@keyframes drop{from{transform:translateY(-16px);opacity:0}to{transform:none;opacity:1}}
+#flash{position:absolute;inset:0;z-index:30;background:#05070d;display:flex;flex-direction:column;justify-content:center;padding:20px;opacity:0;transition:opacity 1.6s ease}
+#flash.on{opacity:1}
+#snd{font-family:var(--mono);font-size:14px;color:var(--dim);min-height:84px;margin:0 0 12px}
+#snd div{opacity:0;transition:opacity 1.2s}#snd div.on{opacity:1}
+#cv{position:relative;height:46vh;aspect-ratio:9/16;margin:0 auto;border-radius:14px;overflow:hidden;background:#111;touch-action:none;cursor:ew-resize}
+#cv canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#cover{transition:opacity 1.5s}
+#cap{margin:14px 0;min-height:76px}
+#cap p{margin:0 0 6px}
+#end{background:linear-gradient(180deg,#0d1220,#231d30)}
+#end h2{font-family:var(--display);font-size:26px;margin:0 0 6px}
+#end ol{padding-left:20px;margin:8px 0 18px}
+#end li{margin-bottom:6px}
+</style>
+<style>
+#ad{position:absolute;inset:0;z-index:25;background:linear-gradient(180deg,#1d0f4a 0%,#5b2bd0 62%,#c9781d 100%);display:flex;flex-direction:column;padding:18px 20px 22px;opacity:0;transition:opacity .8s}
+#ad.on{opacity:1}
+#adVid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+#ad::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(5,8,20,.55),rgba(5,8,20,0) 22%,rgba(5,8,20,0) 45%,rgba(5,8,20,.8));pointer-events:none}
+#ad>*:not(#adVid){position:relative;z-index:1}
+#adLines p{text-shadow:0 2px 14px rgba(0,0,0,.75)}
+#adTop{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:13px;color:rgba(255,255,255,.8)}
+#adTop button{min-height:40px;padding:6px 12px;border-radius:10px;background:rgba(0,0,0,.28);color:#fff;font-size:13px}
+#adLines{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding-bottom:10px}
+#adLines p{font-size:clamp(22px,6.4vw,32px)!important}
+#adBars{display:none!important}
+#adLines p{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(26px,8vw,40px);line-height:1.12;color:#fff;opacity:0;transform:translateY(10px);transition:opacity .9s,transform .9s;text-wrap:balance}
+#adLines p.on{opacity:1;transform:none}
+#adBars{display:flex;gap:6px;align-items:flex-end;height:46px;margin-bottom:14px}
+#adBars i{flex:1;border-radius:4px;background:rgba(255,255,255,.55);height:30%;transition:height .5s ease}
+#adThink{background:rgba(8,10,20,.82);border-radius:14px;padding:14px;margin-bottom:12px;opacity:0;transition:opacity 1.2s}
+#adThink.on{opacity:1}
+#adThink p{margin:0 0 4px}
+</style>
+<section id="ad" hidden>
+  <canvas id="adVid" width="252" height="448" aria-hidden="true"></canvas>
+  <div id="adTop"><span>Реклама · Вжух</span><span><button type="button" id="adSnd">Звук: увімк</button> <button type="button" id="adSkip">Пропустити</button></span></div>
+  <div id="adLines"><p>Вжух, і ти на місці.</p><p>Шо по біту? Погнали.</p><p>Доїдеш швидше, ніж подумаєш.</p></div>
+  <div id="adBars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <p class="small" style="color:rgba(255,255,255,.85);margin:0 0 12px">Голос у рекламі: Тім Соло.</p>
+  <div id="adThink"><p><b>Це твій голос.</b></p><p>Здається, ти це записував. Ти репер. Тебе звати Тім Соло.</p></div>
+  <button class="btn" id="adOk" hidden>Закрити рекламу</button>
+  <p id="adAi">створено за допомогою ШІ</p>
+</section>
+<style>
+#auBar{position:relative;z-index:60;flex:none;display:flex;align-items:center;gap:8px;padding:8px 22px;background:#2a2108;border-bottom:1px solid rgba(244,166,42,.5)}
+#frame[data-au="1"] #win,#frame[data-au="1"] #flash,#frame[data-au="1"] #ad,#frame[data-au="1"] #au,#frame[data-au="1"] #crack{top:61px}
+#frame[data-au="1"] #toasts{top:69px}
+#auBar{height:61px}
+#auBar b{font-size:13px;color:var(--lamp);font-weight:600;margin-right:auto}
+#auBar button{min-height:44px;padding:8px 14px;border-radius:12px;background:var(--lamp);color:var(--lampink);font-weight:600;font-size:15px}
+#au{position:absolute;inset:0;z-index:50;background:var(--night);display:flex;flex-direction:column}
+#auH{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel)}
+#auH b{font-family:var(--display);font-weight:500;font-size:15px}
+#auH button{min-height:44px;padding:0 12px;color:var(--lamp);font-weight:600}
+#auB{flex:1;overflow:auto;padding:14px 14px 30px;display:flex;flex-direction:column;gap:10px}
+#auB textarea{width:100%;min-height:84px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;resize:vertical}
+.jump{display:flex;gap:8px;flex-wrap:wrap}
+.jump button{flex:1;min-height:44px;padding:8px 10px;border-radius:12px;background:var(--panel2);font-size:14px}
+.nt{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+.nt .small{margin:0 0 6px}
+.nt button{color:var(--warn);font-size:14px;min-height:40px}
+</style>
+<section id="au" hidden><div id="auH"><b>Режим автора</b><button type="button" id="auX">Закрыть</button></div><div id="auB"></div></section>
+<style>
+#wb{min-height:0}
+.feed{flex:1;min-height:0;overflow-y:auto;scroll-snap-type:y mandatory}
+.clip{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:flex-end;padding:16px 76px 18px 16px;overflow:hidden}
+.clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.clip .ph{position:absolute;left:24px;right:84px;top:26%;text-align:center;font-size:14px;color:rgba(255,255,255,.62);border:1px dashed rgba(255,255,255,.3);border-radius:12px;padding:14px}
+.clip .tg{position:absolute;left:16px;top:14px;font-size:12px;padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.4);color:#fff}
+.clip .side{position:absolute;right:10px;bottom:22px;display:flex;flex-direction:column;gap:14px;align-items:center}
+.clip .side button,.clip .side div{width:54px;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;color:#fff;border-radius:14px;background:rgba(0,0,0,.32)}
+.clip .side svg{width:24px;height:24px}
+.clip .au{position:relative;font-weight:600;color:#fff}
+.clip .cp{position:relative;margin:2px 0 0;color:#fff;font-size:15px}
+.clip .vw{position:relative;font-size:12px;color:rgba(255,255,255,.75);margin-top:4px}
+.clip .snd{position:relative;align-self:flex-start;margin-top:10px;min-height:44px;padding:8px 14px;border-radius:12px;background:rgba(255,255,255,.92);color:#1a1030;font-weight:600;font-size:14px}
+.cm{padding:10px 2px;border-bottom:1px solid var(--line)}
+.cm b{display:block;font-size:13px;color:var(--dim);font-weight:500}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:6px}
+.gal div{aspect-ratio:1/1;border-radius:8px;display:flex;align-items:flex-end;padding:6px;font-size:11px;color:rgba(255,255,255,.85)}
+#boot{background:#05070c;justify-content:center;padding:28px 24px;font-family:var(--mono);font-size:14px;color:#9fb0d0}
+#bootL div{margin-bottom:8px;opacity:0;transition:opacity .6s}
+#bootL div.on{opacity:1}
+#bootL div.w{color:var(--lamp)}
+#end1{background:linear-gradient(180deg,#0d1220,#231d30)}
+#end1 h2{font-family:var(--display);font-size:24px;margin:0 0 6px;text-wrap:balance}
+#end1 ul,#end1 ol{padding-left:20px;margin:6px 0 14px}
+#end1 li{margin-bottom:5px}
+</style>
+<section class="scr" id="end1" hidden>
+  <div class="pad" style="margin-top:auto">
+    <p class="small mono">Кінець розділу 1</p>
+    <h2>Ноутбук лежить на тумбочці</h2>
+    <p>Соня просила його не відкривати. Ти не пам’ятаєш, що в ньому. Вона пам’ятає.</p>
+    <div class="card"><h3>Що ти згадав і дізнався</h3><ul><li>Ти репер Тім Соло. Твій голос звучить у рекламі самокатів.</li><li>У 2015 році ти впав на батлі. Фраза стала мемом.</li><li>У закритому альбомі лежать повна таблетниця і нічне листування.</li><li>28 листопада ти взяв дві шаурми і самокат. Поїздка обірвалася на перехресті.</li></ul></div>
+    <div class="card"><h3>Твоє проходження</h3><p>Час: <b id="e1Time"></b>. Підказок узято: <b id="e1Hints"></b>.</p></div>
+    <p><b>Тестеру.</b> Розкажи автору три речі:</p>
+    <ol><li>Де ти застряг?</li><li>Де стало нудно?</li><li>Хочеш відкрити ноутбук?</li></ol>
+    <button class="btn" id="go2" type="button">Розділ 2: відкрити ноутбук (чернетка)</button>
+    <button class="btn ghost" id="again1" type="button" style="margin-top:10px">Пройти заново</button>
+  </div>
+</section>
+<section class="scr" id="boot" hidden>
+  <div id="bootL"></div>
+  <button class="btn ghost" id="bootSkip" type="button" style="margin-top:20px;font-family:var(--body)">Пропустити завантаження</button>
+</section>
+<div id="toasts"></div>
+<section id="flash" hidden>
+  <div id="snd"></div>
+  <div id="cv"><canvas id="scene" width="360" height="640"></canvas><canvas id="cover" width="600" height="400"></canvas></div>
+  <div id="cap"><p class="small" id="capHint">Веди пальцем по кадру праворуч, щоб згадати.</p></div>
+  <button class="btn ghost" id="flashSkip">Проявити без пальця</button>
+  <button class="btn" id="flashOk" hidden>Повернутися</button>
+</section>
+<section class="scr" id="end" hidden>
+  <div class="pad" style="margin-top:auto">
+    <p class="small mono">Кінець розділу 2, чернетка</p>
+    <h2>Немо не існує в цьому ноутбуці</h2>
+    <p>Ні контакту, ні чату. Тільки закритий проєкт із його ім’ям і Соня, яка знає, що ти відкрив папку.</p>
+    <div class="card"><h3>Що далі</h3><p>У другому розділі поки що немає свого спалаху пам’яті й галереї з лупою. Це чернетка з першої версії прототипу.</p></div>
+    <div class="card"><h3>Твоє проходження</h3><p>Час: <b id="endTime"></b>. Підказок узято: <b id="endHints"></b>.</p></div>
+    <p><b>Тестеру.</b> Розкажи автору три речі:</p>
+    <ol><li>Де ти застряг?</li><li>Де стало нудно?</li><li>Хочеш другий розділ?</li></ol>
+    <button class="btn ghost" id="again">Пройти заново</button>
+  </div>
+</section>
+</div>
+
+<style>
+.sq svg{width:30px;height:30px;display:block}
+#goal,#wgoal{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.hb{flex:none;min-height:40px;padding:6px 12px;border-radius:10px;background:var(--lamp);color:var(--lampink);font-weight:600;font-size:14px}
+#wgoal{padding:10px 14px;background:#1c1a14;border-top:1px solid rgba(244,166,42,.35);font-size:14px}
+#wgoal b{color:var(--lamp);font-weight:600}
+.ic.hl .sq{box-shadow:0 0 0 3px var(--night),0 0 0 6px var(--lamp)}
+.choices{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.choices p{margin:0;text-align:right}
+.choices button{align-self:flex-end;max-width:90%;text-align:left;padding:10px 14px;min-height:44px;border-radius:16px;border:1px solid var(--blue);color:#cfe0ff}
+#dock{display:none}
+.phone #icons{grid-template-columns:repeat(4,1fr);gap:22px 6px;padding:26px 16px}
+.phone .ic .sq{width:60px;height:60px;border-radius:17px;border:0;color:#fff}
+.phone .ic.off .sq{color:#fff;opacity:.35}
+.phone #dock{display:flex;justify-content:space-around;gap:6px;margin:0 12px 14px;padding:12px 8px;border-radius:28px;background:rgba(255,255,255,.12)}
+.phone #dock .lb{display:none}
+.phone #skyline{display:none}
+.phone #wh{background:var(--night);border:0}
+.phone #wback{color:var(--blue);font-size:17px;padding:0 8px}
+.phone #wt{font-family:var(--body);font-weight:600;font-size:17px;text-align:center;padding-right:76px}
+.phone .m.me{background:var(--blue);color:#fff}
+.phone .m.me .tm{color:rgba(255,255,255,.75)}
+.lt{font-weight:600;font-size:30px;line-height:1.15;margin:2px 2px 14px;text-wrap:balance}
+.grp{background:var(--panel);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.grp button{display:block;width:100%;text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);min-height:58px}
+.grp button:last-child{border-bottom:0}
+.grp b{display:block;font-weight:600}
+.grp span{display:block;font-size:14px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ndate{text-align:center;font-size:13px;color:var(--dim);margin:0 0 10px}
+.nbody{white-space:pre-line;font-size:17px;line-height:1.65;margin:0 2px 14px}
+.link{display:block;color:var(--lamp);font-weight:500;padding:10px 2px;min-height:44px;text-align:left}
+.res{display:block;width:100%;text-align:left;padding:12px 2px;border-bottom:1px solid var(--line)}
+.res i{display:block;font-style:normal;font-size:12px;color:var(--dim);font-family:var(--mono);overflow-wrap:anywhere}
+.res b{display:block;color:#8ab4ff;font-weight:500;font-size:17px}
+.res span{display:block;font-size:14px;color:var(--dim)}
+.sec{font-size:13px;color:var(--dim);margin:18px 2px 8px}
+#map{position:relative;width:100%;aspect-ratio:1/1;border-radius:16px;overflow:hidden;background:#141a2c;margin-bottom:12px}
+#map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;display:grid;place-items:center}
+.pin i{width:18px;height:18px;border-radius:50%;background:#5b6276;border:3px solid #141a2c;display:block}
+.pin.on i{background:var(--lamp)}
+.pin.sel i{box-shadow:0 0 0 2px #fff}
+.pin span{position:absolute;top:34px;font-size:11px;white-space:nowrap;color:var(--dim)}
+.pin.on span{color:var(--ink)}
+/* стиль «Ночь»: ночной город в расфокусе, капли дождя на стекле, один салатовый акцент */
+#home,#home.laptop{background:linear-gradient(180deg,rgba(4,8,22,.35),rgba(4,8,22,.05) 45%,rgba(4,8,22,.45)),url('wall.jpg') center bottom/cover no-repeat #060b18}
+.ic .sq,.phone .ic .sq{background:rgba(10,16,30,.45)!important;border:1px solid rgba(255,255,255,.16);color:var(--lamp);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.phone .ic.off .sq{color:var(--lamp);opacity:.3}
+.phone #dock{background:rgba(10,16,30,.45);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.ic .lb{text-shadow:0 1px 4px rgba(0,0,0,.9)}
+.stp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.stc{position:relative;border-radius:12px;overflow:hidden;background:var(--panel2);border:1px solid var(--line);padding:0 0 8px;text-align:center;font-size:12.5px;line-height:1.25;min-height:150px}
+.stc canvas{display:block;width:100%;height:auto;filter:grayscale(1) brightness(.8)}
+.stc span{display:block;padding:6px 4px 0}
+.stc i{position:absolute;top:6px;left:6px;width:24px;height:24px;border-radius:50%;background:var(--lamp);color:var(--lampink);font-style:normal;font-weight:700;display:none;place-items:center}
+.stc.ok{border-color:var(--lamp)}.stc.ok canvas{filter:none}.stc.ok i{display:grid}
+.stc.no{border-color:var(--warn)}
+.stc.emp{display:grid;place-items:center;border-style:dashed;color:var(--dim)}
+.zpic{text-align:center;line-height:1.1;margin:10px 0 4px}
+.zname{text-align:center;font-weight:700;margin:0 0 12px}
+.zrow{display:flex;gap:8px;margin:10px 0}.zrow .btn{flex:1}
+#adAi{position:absolute!important;right:10px;bottom:6px;margin:0;font-size:10px;color:rgba(255,255,255,.55);font-family:var(--mono)}
+</style>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var F={},dev='phone',stage='title',t0=0,hints=0,stack=[],timers=[];
+function later(fn,ms){timers.push(setTimeout(fn,ms))}
+var SCR=['title','bag','home','bridge','llock','end','end1','boot'];
+function show(id){stage=id;SCR.forEach(function(s){$(s).hidden=s!==id});$('win').hidden=true;stack=[]}
+function setDev(d){dev=d;$('frame').className=d;$('home').className='scr '+(d==='laptop'?'laptop':'');$('crack').hidden=d!=='phone';$('barL').textContent=d==='phone'?'14:07':'Ноутбук Тимура';$('barR').textContent=d==='phone'?'LTE · 31%':'пт, 8 груд · 14:52';$('wback').textContent=d==='phone'?'‹ Назад':'‹'}
+
+var C={
+sonya:{name:'Соня',av:'С',msgs:[['sys','27 листопада'],['them','ти їв сьогодні?','19:02'],['me','їв','19:40'],['them','що','19:40'],['me','шаурму. вчора','19:41'],['them','Тім.','19:41'],['sys','28 листопада'],['them','заїду на студію об 11, додому разом','22:10'],['me','ок','22:31'],['sys','10 днів без повідомлень'],['them','ти в мережі??','14:05'],['them','блін. тобі віддали телефон','14:05']]},
+mama:{name:'Мама',av:'М',msgs:[['sys','20 листопада'],['them','Тимурчику, ти таблетки п’єш?','09:15'],['me','мам так','11:02'],['them','Я серйозно. Лікар сказав не пропускати.','11:03'],['me','п’ю п’ю','11:03'],['them','Голосове повідомлення, 7:12','11:20'],['me','мам я на студії, напиши текстом','13:44'],['sys','сьогодні'],['them','Синочку, я в суботу приїду. Соня каже, тобі вже краще. Люблю.','10:30']]},
+katya:{name:'Катя',av:'К',msgs:[['sys','14 березня 2019'],['me','ти забрала зарядку?','21:10'],['them','так. ключі в поштовій скриньці','21:34'],['me','ок','21:35'],['sys','понад 4 роки без повідомлень']]},
+dom:{name:'Наш дім 14А',av:'Д',msgs:[['sys','22 листопада'],['Людмила, кв. 45','З 47-ї знову бубонить о четвертій ранку. Ми взагалі-то спимо.','04:12'],['Олег, кв. 52','Це той, що «шо по біту»?','08:01'],['Людмила, кв. 45','Мені байдуже, хто він. Третій тиждень поспіль.','08:03'],['me','вибачте, куплю навушники','12:20'],['Голова ОСББ','Нагадую: генератор заводимо, тільки якщо світла немає більше 4 годин.','12:45']]},
+fav:{name:'Збережене',av:'★',msgs:[['me','дахи як клавіші, потяг як метроном',''],['me','рима до солом’янки: полом’янка, соломинка. ну таке',''],['me','темп першого треку не міняти. це я',''],['me','стати легендою (перенесено 14 разів)','']]}
+};
+var NOTES=[
+{t:'якщо ти забув',now:'тебе звати тимур. ти тім соло\nти пишеш альбом. це головне'},
+{t:'що приймати',ch:1,now:'пий воду\nспи хоч інколи\nїж не тільки шаурму',old:'пий воду\nспи хоч інколи\nїж не тільки шаурму\n',cut:'і не бери нічого в Суші'},
+{t:'люди',now:'соня. вона краща, ніж ти заслуговуєш\nмама дзвонить. передзвони\nарсен на студії, він свій'},
+{t:'альбом',now:'12 треків. дедлайн 1 грудня\nтемп першого не чіпай'},
+{t:'якщо стане страшно',ch:1,now:'нічого страшного не було\nти просто втомився',old:'',cut:'спитай немо. він знає, що було тієї ночі'}
+];
+
+function toast(title,text,fn){var b=el('button','toast');b.appendChild(el('b',null,title));b.appendChild(el('span',null,text));b.onclick=function(){b.remove();if(fn&&stage==='home')fn()};$('toasts').appendChild(b);later(function(){b.remove()},7000)}
+function addMsg(id,arr,quiet){arr.forEach(function(m){C[id].msgs.push(m)});if(quiet){if(!$('win').hidden)render();return}F['un_'+id]=1;var last=arr[arr.length-1];toast(C[id].name,last[1],function(){stack=[];openChat(id)});if(stage==='home'&&$('win').hidden)drawHome();else if(!$('win').hidden)render()}
+
+function push(title,fn){stack.push({t:title,fn:fn});render()}
+function render(){var top=stack[stack.length-1];$('win').hidden=false;$('wt').textContent=top.t;var b=$('wb');b.replaceChildren();b.style.cssText='';top.fn(b);b.scrollTop=top.bottom?b.scrollHeight:0}
+function back(){stack.pop();if(stack.length)render();else{$('win').hidden=true;drawHome()}}
+$('wback').onclick=back;
+
+function row(av,title,sub,tag,fn,red){var r=el('button','row');r.appendChild(el('span','av',av));var tx=el('span','tx');tx.appendChild(el('b',null,title));if(sub)tx.appendChild(el('span',null,sub));r.appendChild(tx);if(tag)r.appendChild(el('span','tag'+(red?' red':''),tag));r.onclick=fn;return r}
+function card(h,ps){var c=el('div','card');if(h)c.appendChild(el('h3',null,h));ps.forEach(function(p){c.appendChild(el('p',null,p))});return c}
+
+function chatList(ids){return function(b){ids.forEach(function(id){var c=C[id],last=c.msgs[c.msgs.length-1];b.appendChild(row(c.av,c.name,last[1],F['un_'+id]?'нове':'',function(){openChat(id)},true))})}}
+function openChat(id){F['un_'+id]=0;F['chat_'+id]=1;stack.push({t:C[id].name,bottom:true,fn:function(b){var w=el('div','msgs');C[id].msgs.forEach(function(m){var d;if(m[0]==='sys'){d=el('div','m sys',m[1])}else{d=el('div','m'+(m[0]==='me'?' me':''));if(m[0]!=='me'&&m[0]!=='them')d.appendChild(el('span','who',m[0]));d.appendChild(document.createTextNode(m[1]));if(m[2])d.appendChild(el('span','tm',m[2]))}w.appendChild(d)});b.appendChild(w);var R=C[id].reply;if(R){var ch=el('div','choices');ch.appendChild(el('p','small','Обери, що відповісти:'));R.opts.forEach(function(o){var bt=el('button',null,o[0]);bt.onclick=function(){C[id].reply=null;C[id].msgs.push(['me',o[0],'']);F.replied=1;render();later(function(){if(o[1].length)addMsg(id,o[1],true);if(R.done)R.done(o)},1500)};ch.appendChild(bt)});b.appendChild(ch)}}});render();check()}
+
+var IC={
+msg:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.6 1.6 4.9 4 6.3L5.2 21l4.3-2.2c.8.1 1.6.2 2.5.2 5.5 0 10-3.6 10-8s-4.5-8-10-8z"/></svg>',
+web:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="currentColor"/></svg>',
+note:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 7h12M6 12h12M6 17h7"/></svg>',
+map:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>',
+sc:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>',
+lap:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M2.5 19h19"/></svg>',
+fold:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+wave:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4M8 6v12M12 9v6M16 4v16M20 10v4"/></svg>',
+clip:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',
+gal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M4 16l5-5 4 4 3-3 4 4"/></svg>',
+tag:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 4h8l10 10-8 8L3 12zm5 3.5A1.5 1.5 0 1 0 8 10.5a1.5 1.5 0 0 0 0-3z"/></svg>',
+chan:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm6 3.5v7l6-3.5z"/></svg>',
+mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>',
+cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>',
+find:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M16 16l4.5 4.5"/></svg>'};
+function A(lb,ic,bg,fn,o){o=o||{};return{lb:lb,ic:ic,bg:bg,fn:fn,badge:o.badge,off:o.off,dock:o.dock}}
+function unread(){return F.un_sonya||F.un_mama}
+var adCtx=null,adGain=null,adT=[],adOn=true;
+function adBeat(){try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;adCtx=new AC();adGain=adCtx.createGain();adGain.gain.value=adOn?0.5:0;adGain.connect(adCtx.destination);var spb=60/92,t0=adCtx.currentTime+0.15;
+for(var i=0;i<16;i++){var t=t0+i*spb;var o=adCtx.createOscillator(),g=adCtx.createGain();o.frequency.setValueAtTime(i%4===2?190:120,t);o.frequency.exponentialRampToValueAtTime(45,t+0.16);g.gain.setValueAtTime(0.9,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.22);o.connect(g);g.connect(adGain);o.start(t);o.stop(t+0.25);
+var h=adCtx.createOscillator(),hg=adCtx.createGain();h.type='square';h.frequency.value=6200;hg.gain.setValueAtTime(0.05,t+spb/2);hg.gain.exponentialRampToValueAtTime(0.001,t+spb/2+0.05);h.connect(hg);hg.connect(adGain);h.start(t+spb/2);h.stop(t+spb/2+0.06)}}catch(e){adCtx=null}}
+var adAu=null,adImg=null,adRaf=0;
+function adStop(){adT.forEach(clearTimeout);adT=[];cancelAnimationFrame(adRaf);try{if(adAu)adAu.pause()}catch(e){}try{if(adCtx)adCtx.close()}catch(e){}adCtx=null}
+function adFrame(f){var c=$('adVid').getContext('2d');if(adImg&&adImg.complete&&adImg.naturalWidth)c.drawImage(adImg,(f%10)*252,Math.floor(f/10)*448,252,448,0,0,252,448)}
+function adPlay(){if(!adImg){adImg=new Image();adImg.onload=function(){adFrame(0)};adImg.src='ad.jpg'}adFrame(0);var t0=performance.now();(function tick(t){var f=Math.min(99,Math.floor((t-t0)/100));adFrame(f);if(f<99)adRaf=requestAnimationFrame(tick)})(t0);
+try{if(!adAu){adAu=new Audio('vzhuh.mp3');adAu.preload='auto'}adAu.currentTime=0;adAu.muted=!adOn;var pr=adAu.play();if(pr&&pr.catch)pr.catch(function(){adBeat()})}catch(e){adBeat()}}
+function showAd(done){var a=$('ad'),ls=a.querySelectorAll('#adLines p'),bars=a.querySelectorAll('#adBars i');
+Array.prototype.forEach.call(ls,function(p){p.classList.remove('on')});$('adThink').classList.remove('on');$('adOk').hidden=true;$('adSkip').hidden=false;
+a.hidden=false;requestAnimationFrame(function(){a.classList.add('on')});adPlay();
+function at(fn,ms){adT.push(setTimeout(fn,ms))}
+[600,3600,6800].forEach(function(ms,i){at(function(){ls[i].classList.add('on')},ms)});
+for(var k=0;k<16;k++)(function(k){at(function(){Array.prototype.forEach.call(bars,function(b,j){b.style.height=(25+((k*3+j*5)%7)*11)+'%'})},150+k*652)})(k);
+function think(){$('adThink').classList.add('on');$('adOk').hidden=false;$('adSkip').hidden=true;Array.prototype.forEach.call(ls,function(p){p.classList.add('on')})}
+at(think,10300);
+$('adSkip').onclick=function(){adStop();think()};
+$('adSnd').onclick=function(){adOn=!adOn;$('adSnd').textContent='Звук: '+(adOn?'увімк':'вимк');if(adGain)adGain.gain.value=adOn?0.5:0;if(adAu)adAu.muted=!adOn};
+$('adOk').onclick=function(){adStop();a.classList.remove('on');later(function(){a.hidden=true},800);done()}}
+function vzhuhApp(){F.vzhuh=1;push('Вжух',function(b){b.appendChild(el('h3','lt','Прокат самокатів'));b.appendChild(card('Остання поїздка',['28 листопада, старт о 23:36 біля студії.','Зв’язок із самокатом зник о 23:41 на перехресті.','Статус: не завершена. Самокат не повернено.']));b.appendChild(card('Штраф',['1 200 грн за покинутий самокат.','Нагадуємо: їздити вдвох на одному самокаті заборонено.']));var m=el('button','link','Показати останню точку на карті');m.onclick=function(){F.pmap=1;push('Карти',mapView)};b.appendChild(m);b.appendChild(el('p','small','«Доїдеш швидше, ніж подумаєш». Голос у рекламі: Тім Соло.'))});check()}
+function openVzhuh(){vzhuhApp()}
+var TAGS=[['Тимур шо по біту','41 людина'],['Тім Соло репер, на весілля не кликати','3 людини'],['Тимур Вжух реклама','2 людини'],['Тимур винен 800','1 людина'],['Синочок','1 людина'],['Клієнт. Ніч','1 людина'],['Тимур НЕ БРАТИ ТРУБКУ після 3 ночі','1 людина']];
+function openTags(){F.tags=1;push('GetTag',function(b){b.appendChild(el('h3','lt','Як тебе записали'));b.appendChild(el('p','small','Твій номер є в 63 телефонах.'));TAGS.forEach(function(x){var d=el('div','cm');d.appendChild(el('b',null,x[0]));d.appendChild(document.createTextNode(x[1]));b.appendChild(d)});b.appendChild(card('Ще 3 теги приховано',['Н███','С███ ██ ██████','██ ████████ ███','Відкрити можна в платній версії.']))});check()}
+function known(){var a=['Мене звати Тимур. Здається.'],q=[];
+if(F.ad)a.push('Я репер. Тім Соло. У мене була реклама самокатів.');
+if(F.comm)a.push('Я мем. «Шо по біту». Мене так знає все місто.');
+if(F.flash)a.push('Батл, 2015 рік. Я завис. Що було потім, не пам’ятаю.');
+if(F.tags)a.push('Для сорока людей я «шо по біту». Для когось «клієнт. ніч».');
+if(F.web_shaurma)a.push('28 листопада взяв дві шаурми. Друга кому?');
+if(F.album)a.push('Я пив таблетки. Здається, перестав.');
+if(F.vzhuh)a.push('28 листопада, 23:41. Самокат. Зв’язок зник.');
+if(F.katya)a.push('Катя. Ми не говоримо чотири роки. Я думав, це було вчора.');
+if(F.zname)a.push('У мене є жаба. Її звати '+F.zname+'.');
+q.push('Чому Соня не хотіла, щоб мені віддали телефон?');
+if(!F.flash)q.push('Чому мене знають за однією фразою?');
+if(F.web_shaurma)q.push('Хто був зі мною тієї ночі?');
+if(F.tags)q.push('Що в трьох прихованих тегах?');
+return a.join('\n')+'\n\n'+'Не розумію:'+'\n'+q.join('\n')}
+var CHAN=[
+{t:'Привіт, я той самий чувак',d:'2016 рік, 312 тис. переглядів',x:['Перший випуск шоу «Шо по біту».','«Привіт! Я той самий чувак. Можете не питати: біту досі нема. Зате є шоу».','Верхній коментар: «він хоча б сміється з себе, поважаю».']},
+{t:'Пишу куплет за 10 хвилин',d:'2017 рік, 41 тис. переглядів',x:['Ти пишеш куплет на час.','Рима: «Солом’янка, поламанка». Таймер закінчується на другому рядку.','Верхній коментар: «краще, ніж у мене за рік».']},
+{t:'Розбираю свій батл по кроках',d:'2018 рік, 9 тис. переглядів',task:1},
+{t:'Гість не прийшов',lock:'Приховано автором'},
+{t:'Пілот. Новий співведучий',lock:'Видалено вночі, о 04:12'},
+{t:'28.11',lock:'Завантажено з іншого телефона. Видалено за годину'}];
+function chanApp(){F.chan=1;push('Канал',function(b){b.appendChild(el('h3','lt','Шо по біту'));b.appendChild(el('p','small','Твій канал. Три випуски приховано від глядачів.'));var g=el('div','grp');CHAN.forEach(function(v){var r=el('button');r.appendChild(el('b',null,(v.lock?'🔒 ':'')+v.t));r.appendChild(el('span',null,v.lock||v.d));r.onclick=function(){if(v.lock){push('Канал',function(b){b.appendChild(card(v.t,[v.lock,'Відкрити поки не можна.']))})}else if(v.task){stepsTask()}else push('Канал',function(b){b.appendChild(el('p','ndate',v.d));b.appendChild(card(v.t,v.x))})};g.appendChild(r)});b.appendChild(g)});check()}
+var STEPS=[['Вийшов у коло',0],['Пообіцяв його поховати',12],['Завис',27],['Спитав «шо по біту»',40]];
+function flThumb(cv,f){function d(){cv.getContext('2d').drawImage(flImg,(f%8)*360,Math.floor(f/8)*640,360,640,0,0,90,160)}if(!flImg){flImg=new Image();flImg.src='flash1.jpg'}if(flImg.complete&&flImg.naturalWidth)d();else flImg.addEventListener('load',d)}
+function stepsTask(){var order=[];push('Канал',function(b){b.appendChild(el('h3','lt','Розбираю свій батл по кроках'));b.appendChild(el('p','small',F.flash?'Ти вже згадав цей вечір.':'Ти сам колись намагався згадати той вечір. Натискай кроки по порядку.'));var box=el('div','stp'),msg=el('p','small','');
+[2,0,3,1].forEach(function(i){var st=STEPS[i],bt=el('button','stc'+(F.flash?' ok':'')),cv=document.createElement('canvas');cv.width=90;cv.height=160;bt.appendChild(cv);bt.appendChild(el('span',null,st[0]));var n=el('i',null,F.flash?String(i+1):'');bt.appendChild(n);flThumb(cv,st[1]);
+bt.onclick=function(){if(F.flash||F.stepsDone||bt.classList.contains('ok'))return;if(i===order.length){order.push(i);bt.classList.add('ok');n.textContent=String(order.length);msg.textContent='';if(order.length===4){F.stepsDone=1;msg.textContent='П’ятого кроку нема. Далі ти не пам’ятаєш.';later(startFlash,1800)}}else{msg.textContent='Не так. Що було раніше?';bt.classList.add('no');setTimeout(function(){bt.classList.remove('no')},600)}};box.appendChild(bt)});
+var last=el('div','stc emp');last.appendChild(el('span',null,'далі не пам’ятаю'));box.appendChild(last);b.appendChild(box);b.appendChild(msg)})}
+var RECS=[['Новий запис 41','22 листопада, 03:12','так, так, слухай. рима: «Солом’янка, колисанка». ні. «Солом’янка, поламанка». блін. геніально. запиши. а, я ж записую.'],['Новий запис 44','25 листопада, 04:40','Немо каже, другий куплет слабкий. Немо правий. Немо завжди правий. я перепишу.'],['Новий запис 47','28 листопада, 23:20','альбом готовий. чуєш? готовий. зараз Соню проведу і…']];
+function recApp(){F.rec=1;push('Диктофон',function(b){b.appendChild(el('h3','lt','Диктофон'));RECS.forEach(function(r,i){var c=card(r[0],[r[2]]);c.insertBefore(el('p','ndate',r[1]),c.children[1]);if(i===2)c.appendChild(el('p','small','Запис обривається.'));b.appendChild(c)});b.appendChild(el('p','small','Розшифровку зроблено автоматично.'))});check()}
+function calApp(){F.cal=1;push('Календар',function(b){b.appendChild(el('h3','lt','Календар'));b.appendChild(card('2 грудня',['Концерт. «Тім Соло × Вжух». Початок о 19:00.']));b.appendChild(card('29 листопада',['Здати альбом. Крайній термін.']));b.appendChild(card('Невролог',['Перенесено шість разів. Востаннє 14 листопада.']));b.appendChild(card('Щодня, 9:00',['Таблетки.','Нагадування вимкнено 26 жовтня.']))});check()}
+function zhFlies(){var n=0;['ad','comm','flash','tags','web_shaurma','album','vzhuh','chan'].forEach(function(k){if(F[k])n++});return n-(F.zfed||0)}
+function zhabaChat(){F.zh=1;push('Жабка',function(b){var lvl=Math.min(4,Math.floor((F.zfed||0)/2)),pic=el('div','zpic',lvl===4?'🐸👑':'🐸');pic.style.fontSize=(56+lvl*16)+'px';b.appendChild(pic);
+b.appendChild(el('p','zname',F.zname?F.zname:'Жабка'));
+b.appendChild(card('Жаб’ячий бот',['Серія: 212 днів поспіль. Обірвалася 28 листопада.',F.zname?'Вона тебе впізнала.':'Жабка сумувала. Нагадай, як її звати?']));
+if(!F.zname){var f=el('form'),inp=el('input');inp.id='zin';inp.maxLength=20;inp.placeholder='Ім’я жаби';f.appendChild(inp);var ok=el('button','btn','Згадати');ok.type='submit';f.appendChild(ok);f.onsubmit=function(e){e.preventDefault();var v=inp.value.trim();if(!v)return;F.zname=v.slice(0,20);try{localStorage.setItem('pomni_zh',F.zname)}catch(err){}render()};b.appendChild(f)}
+else{var m=zhFlies(),rw=el('div','zrow'),fd=el('button','btn','Нагодувати'),pt=el('button','btn ghost','Погладити'),out=el('p','small',m>0?'Мух у запасі: '+m:'Мух нема. Вони з’являються, коли ти щось згадуєш.');
+fd.onclick=function(){if(zhFlies()>0){F.zfed=(F.zfed||0)+1;render()}};pt.onclick=function(){out.textContent='Ква.'};rw.appendChild(fd);rw.appendChild(pt);b.appendChild(rw);b.appendChild(out);b.appendChild(el('p','small','Рівень: '+(lvl+1)+' із 5'))}})}
+var CLIPS=[
+{id:'ad',au:'@vzhuh.kyiv',cap:'Доїдеш швидше, ніж подумаєш',tag:'Реклама',likes:'1 204',ad:1,bg:'linear-gradient(180deg,#1d0f4a,#5b2bd0 60%,#c9781d)',ph:'Тут буде ролик: хлопець їде на самокаті нічним містом',cm:[['@vzhuh.kyiv','Голос у рекламі: Тім Соло'],['@vzhuh.kyiv','так, це той самий «шо по біту»']]},
+{id:'cat',au:'@kotiky.ua',cap:'понеділок',likes:'412 тис.',views:'3,8 млн переглядів',bg:'linear-gradient(180deg,#2a2412,#4a3a18)',ph:'Тут буде ролик: кіт не дострибує до шафи',cm:[['@ira_k','це я по життю']]},
+{id:'news',au:'@kyiv.novyny',cap:'Солом’янка: таксі збило пару на самокаті. Постраждалий виявився героєм старого мему',tag:'29 листопада',likes:'86 тис.',views:'1,2 млн переглядів',bg:'linear-gradient(180deg,#0f1c2e,#1d3350)',ph:'Тут буде ролик: нічна вулиця, мигалки вдалині, самокат на асфальті. Без різких спалахів',cm:[['@olenka_7','це ж той самий «шо по біту»!'],['@taxi_kyiv','водія затримали. а пишуть, він взагалі не гнав'],['@lesyk','Тіме, одужуй'],['@marko.d','а хто був за кермом самоката? ніде не пишуть']]},
+{id:'meme',key:1,au:'@memoteka',cap:'«Шо по біту» на батлі без біту. Легенда 2015 року. Тім, тримайся',tag:'30 листопада',likes:'214 тис.',views:'2,1 млн переглядів',bg:'linear-gradient(180deg,#201326,#3a2230)',ph:'Тут буде ролик: хлопець обіцяє суперника «поховати», замовкає і тихо питає «шо по біту». Суперник відповідає: «біта нема, братан». Кадр обривається',cm:[['@kyiv_rap','шо по біту — це я, коли спитали, де звіт'],['@lesyk','батл акапельний. біта нема. він питає про біт. вісім років кричу'],['@dasha.mk','його ж після цього в рекламу самокатів взяли. «шо по біту? погнали»'],['@nata.vin','а що з ним тоді було? він же впав, там за кадром чути'],['@podval_battle','у ролик не ввійшло. кажуть, викликали швидку'],['@granit_mc','біта досі нема, братан. одужуй, реванш за мною']]},
+{id:'shau',au:'@yizha.kyiv',cap:'Як крутять шаурму біля ринку на Солом’янці',likes:'17 тис.',views:'240 тис. переглядів',bg:'linear-gradient(180deg,#2e1a0c,#57300f)',ph:'Тут буде ролик: руки загортають шаурму',cm:[['@tim.solo','п’ять зірок. єдине стабільне в моєму житті']]},
+{id:'rmx',au:'@office.humor',cap:'Коли на співбесіді спитали про слабкі сторони',likes:'38 тис.',views:'410 тис. переглядів',bg:'linear-gradient(180deg,#10261f,#1e3a35)',ph:'Тут буде ролик: кадр із мему з зумом і підписом',cm:[['@hr_olya','взяли б одразу']]},
+{id:'granit',au:'@granit_mc',cap:'Фінал сезону. Дякую всім, хто був у залі',likes:'52 тис.',views:'600 тис. переглядів',bg:'linear-gradient(180deg,#1c1c22,#34343f)',ph:'Тут буде ролик: інший репер на сцені, повна зала',cm:[['@podval_battle','чемпіон'],['@anon_4471','а пам’ятаєш, з кого ти починав?']]},
+{id:'own',au:'@tim.solo',cap:'ДАХИ. новий трек скоро',tag:'12 листопада',likes:'9',views:'14 переглядів',bg:'linear-gradient(180deg,#0e1a33,#27304f)',ph:'Тут буде ролик: Тимур читає реп на даху, знято на телефон',cm:[['@mama_olga','Синочку, дуже гарно! Тільки шапку вдягни']]},
+{id:'son',au:'@sonya.smm',cap:'нічна зміна на студії. він не спить третю добу',tag:'27 листопада',likes:'61',views:'820 переглядів',bg:'linear-gradient(180deg,#2a1a10,#4a2c18)',ph:'Тут буде ролик: ніч на студії, він за пультом, вона знімає',cm:[['@arsen.sound','скажи йому, хай іде додому'],['@sonya.smm','казала']]}
+];
+var feedIdx=0;
+function openCm(c){if(c.key)F.comm=1;push('Коментарі',function(b){b.appendChild(el('p','small',c.au+' · '+c.cap));c.cm.forEach(function(x){var d=el('div','cm');d.appendChild(el('b',null,x[0]));d.appendChild(document.createTextNode(x[1]));b.appendChild(d)})});check()}
+function feed(b){b.style.cssText='padding:0;display:flex;flex-direction:column;overflow:hidden';var f=el('div','feed');
+CLIPS.forEach(function(c){var s=el('section','clip');s.style.background=c.bg;
+if(c.src){var v=el('video');v.src=c.src;v.loop=true;v.muted=true;v.playsInline=true;v.autoplay=true;s.appendChild(v)}else s.appendChild(el('div','ph',c.ph));
+if(c.tag)s.appendChild(el('span','tg',c.tag));
+var side=el('div','side');var lk=el('div');lk.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';lk.appendChild(el('span',null,c.likes));side.appendChild(lk);
+var cb=el('button');cb.innerHTML=IC.msg;cb.appendChild(el('span',null,String(c.cm.length)));cb.setAttribute('aria-label','Коментарі: '+c.cap);cb.onclick=function(){openCm(c)};side.appendChild(cb);s.appendChild(side);
+s.appendChild(el('div','au',c.au));s.appendChild(el('p','cp',c.cap));if(c.views)s.appendChild(el('div','vw',c.views));
+if(c.ad){var sn=el('button','snd','Дивитися зі звуком');sn.onclick=function(){showAd(function(){})};s.appendChild(sn)}
+f.appendChild(s)});
+f.onscroll=function(){if(f.clientHeight)feedIdx=Math.round(f.scrollTop/f.clientHeight)};
+b.appendChild(f);requestAnimationFrame(function(){f.scrollTop=feedIdx*f.clientHeight})}
+function openClips(){if(F.ad){push('Кліпи',feed);check()}else showAd(function(){F.ad=1;push('Кліпи',feed);check()})}
+var albFail=0;
+function albumView(b){b.appendChild(el('h3','lt','Приховане'));b.appendChild(card('Фото, 17 жовтня',['Таблетниця на тиждень. Усі комірки повні.']));b.appendChild(card('Скриншот листування, 19 жовтня, 02:48',['Контакт «Суші»: «буду о 2. виходь до гаражів».']));b.appendChild(card('Підпис до альбому',['не показувати соні']))}
+function albumLock(b){b.appendChild(card('Альбом закрито',['Потрібен код із чотирьох цифр.']));var f=el('form'),i=el('input');i.type='text';i.inputMode='numeric';i.maxLength=4;i.id='alb';i.placeholder='Код';i.autocomplete='off';var er=el('div','err');var s=el('button','btn','Відкрити');s.type='submit';f.appendChild(i);f.appendChild(er);f.appendChild(s);
+f.onsubmit=function(e){e.preventDefault();var v=i.value.trim();if(!v){er.textContent='Введи чотири цифри.';return}if(v==='2015'){F.album=1;stack.pop();push('Приховане',albumView);check()}else{albFail++;er.textContent=albFail<2?'Не той код. Ти записував його в «Нотатках».':'У нотатці «паролі» написано: рік моєї ганьби. Рік є під роликом із мемом.'}};b.appendChild(f)}
+function gallery(b){b.appendChild(el('h3','lt','Галерея'));var g=el('div','gal');[['дахи','#27304f'],['студія','#4a2c18'],['шаурма біля ринку','#3a2f12'],['соня','#3a2230'],['пацани, 2019','#1e3a35'],['я','#2b2f3d']].forEach(function(x){var d=el('div',null,x[0]);d.style.background=x[1];g.appendChild(d)});b.appendChild(g);b.appendChild(el('p','small','Тут будуть фото. Поки що це заглушки.'));
+b.appendChild(el('p','sec','Альбоми'));var a=el('div','grp');var r=el('button');r.appendChild(el('b',null,'Приховане'));r.appendChild(el('span',null,F.album?'3 об’єкти':'Закрито кодом'));r.onclick=function(){F.galSeen=1;if(F.album)push('Приховане',albumView);else push('Приховане',albumLock);check()};a.appendChild(r);b.appendChild(a)}
+var bootT=[];
+function bootSeq(){$('toasts').replaceChildren();setDev('laptop');show('boot');var L=$('bootL');L.replaceChildren();bootT.forEach(clearTimeout);bootT=[];
+function ln(t,ms,w){var d=el('div',w?'w':'',t);L.appendChild(d);bootT.push(setTimeout(function(){d.classList.add('on')},ms));return d}
+ln('TS-book. Запуск…',200);ln('Перевірка диска: в порядку',1100);ln('Відновлення сесії від 28 листопада, 22:58',2000);
+var sy=ln('Синхронізація з хмарою: 0 із 214 файлів',2900);for(var k=1;k<=10;k++)(function(k){bootT.push(setTimeout(function(){sy.textContent='Синхронізація з хмарою: '+Math.round(131*k/10)+' із 214 файлів'},2900+k*260))})(k);
+ln('Синхронізацію призупинено. Решта завтра',5900,1);ln('Папку «ДЛЯ МЕНЕ» захищено власником',6700,1);
+bootT.push(setTimeout(bootEnd,8200))}
+function bootEnd(){bootT.forEach(clearTimeout);bootT=[];show('llock')}
+
+function openLaptop(){if(F.laptop)show('bridge');else toast('Ноутбук','Він лишився вдома. З телефона до нього не підключитися.')}
+var APPS={
+phone:[
+A('Кліпи','clip','#e11d74',openClips),
+A('Галерея','gal','#0ea5b7',function(){push('Галерея',gallery)}),
+A('Вжух','sc','#7c3aed',openVzhuh),
+A('GetTag','tag','#2563eb',openTags),
+A('Канал','chan','#c0392b',chanApp),
+A('Диктофон','mic','#b45309',recApp),
+A('Календар','cal','#be123c',calApp),
+A('Карти','map','#0f9d6b',function(){F.pmap=1;push('Карти',mapView);check()}),
+A('Ноутбук','lap','#475069',openLaptop,{off:function(){return !F.laptop}}),
+A('Повідомлення','msg','#22a559',function(){push('Повідомлення',function(b){chatList(['sonya','mama','dom'])(b);b.appendChild(row('🐸','Жабка',F.zname?'ква':'голодна 14 днів','',zhabaChat,true));chatList(['katya'])(b)})},{dock:1,badge:unread}),
+A('Браузер','web','#3b82f6',function(){F.pweb=1;push('Браузер',browser);check()},{dock:1}),
+A('Нотатки','note','#d99a12',function(){F.pnotes=1;push('Нотатки',notesP);check()},{dock:1})
+],
+laptop:[
+A('Чати','msg',null,function(){push('Чати',chatList(['sonya','mama','fav','dom']))},{badge:unread}),
+A('Файли','fold',null,function(){push('Файли',files)}),
+A('Студія','wave',null,function(){push('Студія',studio)}),
+A('Пошук','find',null,function(){push('Пошук',search)}),
+A('Карта','map',null,function(){push('Карта пам’яті',mapView)})
+]};
+function drawHome(){var g=$('icons'),d=$('dock');g.replaceChildren();d.replaceChildren();APPS[dev].forEach(function(a){var off=a.off&&a.off();var b=el('button','ic'+(off?' off':'')+(target===a.lb?' hl':''));var sq=el('span','sq');sq.innerHTML=IC[a.ic];if(a.bg)sq.style.background=a.bg;b.appendChild(sq);b.appendChild(el('span','lb',a.lb));if(a.badge&&a.badge())b.appendChild(el('span','dot'));b.setAttribute('aria-label',a.lb);b.onclick=a.fn;(a.dock&&dev==='phone'?d:g).appendChild(b)})}
+
+var PN=[
+{t:'Рейтинг шаурми Солом’янки',d:'21 листопада, 02:14',map:1,x:'1. Біля ринку. П’ять зірок. Там пам’ятають моє замовлення\n2. Біля вокзалу. Чотири. Соус вогонь, черга пекло\n3. Біля студії. Одна зірка. Сухо і соромно, як мій перший батл\n\nвсе одно ходжу в третю. вона ближче'},
+{t:'Плани',d:'2 листопада, 03:30',x:'○ стати легендою (перенесено 14 разів)\n○ купити навушники, бо сусіди вб’ють\n○ передзвонити мамі\n● дописати альбом'},
+{t:'Рими до «Солом’янка»',d:'30 жовтня, 04:02',x:'полом’янка\nсоломинка\nзапам’ятай-ка\n\nну таке'},
+{t:'паролі',d:'давно',x:'ноут: мій район. як завжди\nпапка: темп першого. не забудь, ідіоте\nприхований альбом: рік моєї ганьби'}
+];
+function notesP(b){b.appendChild(el('h3','lt','Нотатки'));var g=el('div','grp');[{t:'Що я знаю',d:'сьогодні',x:known()}].concat(PN).forEach(function(n){var r=el('button');r.appendChild(el('b',null,n.t));r.appendChild(el('span',null,n.d+'  '+n.x.split('\n')[0]));r.onclick=function(){push('Нотатки',function(b){b.appendChild(el('p','ndate',n.d));b.appendChild(el('h3','lt',n.t));b.appendChild(el('p','nbody',n.x));if(n.map){var l=el('button','link','Показати ці місця на карті');l.onclick=function(){F.pmap=1;push('Карти',mapView)};b.appendChild(l)}})};g.appendChild(r)});b.appendChild(g);b.appendChild(el('p','small','5 нотаток'))}
+
+var PAGES={
+mem:{u:'memoteka.example/sho-po-bitu',t:'«Шо по біту»: звідки мем',s:'Фраза з реп-батлу 2015 року, 2 млн переглядів',p:['Фраза з акапельного реп-батлу 2015 року в Києві. Учасник під ніком Тім Соло пообіцяв «поховати» суперника, замовк і спитав діджея «шо по біту». Біту на батлі не було.','Суперник відповів: «біта нема, братан». Фразу пишуть, коли нема чого сказати.','Оглядове шоу показало цей момент у випуску, який зібрав 2 млн переглядів.','Що було за секунду після фрази, у ролик не потрапило.']},
+vzhuh:{u:'vzhuh.example/pravila',t:'Вжух: правила прокату',s:'Один самокат, одна людина',p:['Один самокат, одна людина.','Не сідай за кермо втомленим або після безсонної ночі.','Поїздку треба завершити на парковці, інакше штраф.','Голос реклами: Тім Соло. «Доїдеш швидше, ніж подумаєш».']},
+liga:{u:'podval-battle.example/tim-solo',t:'Тім Соло, профіль у батл-лізі',s:'Перемог: 3. Поразок: 7',p:['Перемог: 3. Поразок: 7.','Останній батл: 2019 рік.','Заявку на реванш із Гранітом відхилено: «учасник не вийшов на зв’язок».']},
+shaurma:{u:'otzyvy.example/shaurma-u-studii',t:'Шаурма біля студії: відгуки',s:'Тім С., одна зірка',map:1,p:['Тім С., одна зірка: «сухо і соромно, як мій перший батл».','Відповідь власника: «Тимуре, ви в нас щовечора. 28-го були о 22:47 і взяли дві. Друга кому?»']},
+epi:{u:'forum-zdorovya.example/tema/4471',t:'Чи можна кинути таблетки, якщо два роки без нападів',s:'Питання від користувача solo_92',p:['solo_92: «пишу альбом, таблетки глушать голову. два роки чисто. можна кинути?»','Відповідь лікаря: «Тільки разом із вашим неврологом і поступово. Різко кидати не можна».','solo_92: «зрозумів, дякую». Автор теми більше не заходив.']}
+};
+var KEYS=[[['мем','шо по','біт','плат'],'mem'],[['вжух','самокат','прокат'],'vzhuh'],[['батл','ліга','соло','реп','граніт'],'liga'],[['шаурм','відгук'],'shaurma'],[['епілеп','таблет','напад','флоу'],'epi']];
+var HIST=[['шо по біту мем оригінал відео','5 листопада, 03:12'],['скільки платять за мем','5 листопада, 03:20'],['репер у 27 це пізно','2 листопада, 03:05'],['як прибрати друге підборіддя на обкладинці','29 жовтня, 02:40'],['чи можна кинути таблетки якщо два роки без нападів','17 жовтня, 23:10'],['шаурма біля студії відгуки','12 жовтня, 22:15']];
+function openPage(id){var P=PAGES[id];F['web_'+id]=1;push('Браузер',function(b){b.appendChild(el('p','small mono',P.u));b.appendChild(el('h3','lt',P.t));P.p.forEach(function(x){b.appendChild(el('p',null,x))});if(P.map){var l=el('button','link','Відкрити це місце на карті');l.onclick=function(){F.pmap=1;push('Карти',mapView)};b.appendChild(l)}});check()}
+function webResults(q){push('Браузер',function(b){var lq=q.toLowerCase(),ids=[];KEYS.forEach(function(k){if(k[0].some(function(w){return lq.indexOf(w)>=0})&&ids.indexOf(k[1])<0)ids.push(k[1])});
+b.appendChild(el('p','small','Результати за запитом «'+q+'»'));
+ids.forEach(function(id){var P=PAGES[id],r=el('button','res');r.appendChild(el('i',null,P.u));r.appendChild(el('b',null,P.t));r.appendChild(el('span',null,P.s));r.onclick=function(){openPage(id)};b.appendChild(r)});
+if(lq.indexOf('немо')>=0)b.appendChild(card('«Немо»',['З цього телефона ти жодного разу не шукав це слово.']));
+if(!ids.length)b.appendChild(card('Сторінка не завантажилася',['У палаті слабкий інтернет. Відкриваються тільки сторінки, які ти вже дивився.','Спробуй слова: мем, самокат, батл, шаурма, таблетки.']))})}
+function browser(b){var f=el('form'),i=el('input');i.type='search';i.id='url';i.placeholder='Пошук або адреса сайту';f.appendChild(i);var er=el('div','err');f.appendChild(er);f.onsubmit=function(e){e.preventDefault();var q=i.value.trim();if(q.length<2){er.textContent='Напиши, що шукати.';return}webResults(q)};b.appendChild(f);
+b.appendChild(el('p','sec','Часто відкриваєш'));var g=el('div','grp');['mem','liga','vzhuh'].forEach(function(id){var r=el('button');r.appendChild(el('b',null,PAGES[id].t));r.appendChild(el('span',null,PAGES[id].u));r.onclick=function(){openPage(id)};g.appendChild(r)});b.appendChild(g);
+b.appendChild(el('p','sec','Історія'));var h=el('div','grp');HIST.forEach(function(x){var r=el('button');r.appendChild(el('b',null,x[0]));r.appendChild(el('span',null,x[1]));r.onclick=function(){webResults(x[0])};h.appendChild(r)});b.appendChild(h)}
+
+var PINS=[
+{id:'r1',x:35,y:47,lb:'Шаурма біля ринку',on:1,tx:['П’ять зірок у твоєму рейтингу.','Це ти пам’ятаєш. Їжу ти пам’ятаєш завжди.']},
+{id:'r2',x:83,y:29,lb:'Шаурма біля вокзалу',on:1,tx:['Чотири зірки. Соус вогонь, черга пекло.']},
+{id:'r3',x:38,y:91,lb:'Шаурма біля студії',on:1,page:'shaurma',tx:['Одна зірка, але ходив ти саме сюди.']},
+{id:'st',x:29,y:84,lb:'Студія',tx:['Перепустка на студію лежала в описі речей.','Ти тут працював. Більше нічого не згадується.']},
+{id:'hm',x:51,y:19,lb:'Дім',tx:['Дім 14А. У чаті будинку на тебе скаржаться сусіди.']},
+{id:'cl',x:61,y:34,lb:'Клуб',flag:'flash',tx:['Тут щось було. Давно.'],txOn:['Батл, 2015 рік. «Шо по біту».','Це місце ти згадав.']},
+{id:'x',x:72,y:38,lb:'?',flag2:'vzhuh',tx2:['Тут 28 листопада о 23:41 зник зв’язок із самокатом.','Більше ти нічого не пам’ятаєш.'],tx:['Порожнє перехрестя.','Дивитися сюди чомусь не хочеться.']}
+];
+function mapView(b){b.appendChild(el('p','small',dev==='phone'?'Солом’янка. Половину місць ти не впізнаєш.':'Кольорові місця ти пам’ятаєш. Сірі поки що ні.'));
+var m=el('div');m.id='map';m.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M16.1 65.1 L15.2 63.8 L15.3 63.5 L15.4 63.4 L15.2 63.0 L15.0 63.1 L14.8 63.1 L14.4 62.7 L27.0 43.9 L29.8 45.5 L31.8 46.7 L33.5 47.8 L31.6 50.1 L31.0 49.7 L30.7 50.1 L30.1 49.6 L29.7 50.3 L28.9 51.4 L29.5 51.8 L28.8 52.7 L29.3 53.1 L28.0 54.8 L28.8 56.0 L16.1 65.1ZM43.8 24.8 L43.6 24.8 L43.2 24.6 L41.6 24.2 L40.0 23.8 L39.2 23.6 L39.2 23.5 L39.1 23.6 L40.6 21.1 L41.3 19.9 L44.4 15.1 L44.5 15.0 L44.7 14.9 L44.8 15.0 L44.9 15.1 L44.9 15.4 L44.5 18.0 L44.5 19.0 L44.3 20.8 L43.9 23.1 L43.9 24.0 L43.8 24.8Z" fill="#1b2a2a" stroke="none"/><path d="M11.5 65.2 L12.1 65.6M26.9 102.8 L26.4 102.5 L23.3 100.1 L23.3 100.0 L21.4 98.6 L18.5 96.2 L18.1 95.9 L17.5 95.4 L15.4 93.7M79.5 65.4 L79.4 65.0 L79.3 64.6 L77.3 57.6 L77.2 57.3 L76.9 56.5 L76.5 55.0 L75.9 52.8 L75.7 52.0 L75.1 49.8 L74.6 47.7 L74.2 46.4 L73.5 43.8 L73.3 43.0 L73.1 42.5 L73.0 42.1 L73.0 41.9 L72.9 41.6 L72.8 41.4 L72.3 39.3 L72.3 39.1 L72.0 38.2M-28.3 68.9 L-27.8 68.6 L-26.5 68.5 L-24.8 68.4 L-24.2 68.4 L-23.6 68.4 L-22.0 68.3 L-21.2 68.2 L-20.6 68.2 L-19.5 68.2 L-19.1 68.1 L-18.5 68.1 L-18.3 68.1 L-17.3 68.1 L-10.6 68.1 L-9.9 68.1 L-5.6 68.1 L-2.1 68.1M44.5 82.4 L44.6 82.5 L45.5 83.1 L49.8 86.1 L50.4 86.6 L53.5 88.9 L54.8 89.8 L55.1 90.0 L56.6 91.1 L57.1 91.7 L57.6 92.4M49.5 104.6 L49.7 104.4 L49.9 104.1 L50.6 103.1 L52.0 101.2 L52.2 100.9 L54.2 97.9 L55.8 95.6 L57.2 93.4 L57.5 92.9 L57.6 92.4M9.3 88.2 L9.0 88.4 L7.3 89.8 L5.8 91.1 L4.6 92.1 L3.9 92.7 L2.2 95.1 L0.2 97.9 L-1.0 99.6 L-1.3 100.1M41.8 97.9 L41.9 97.6 L42.5 96.8 L43.5 95.3 L44.7 93.5 L46.2 91.2 L47.1 89.9 L47.4 89.4 L49.8 86.1M47.9 7.6 L47.3 7.3 L44.4 5.4 L35.6 -0.2 L32.0 -2.5 L30.8 -3.1 L30.2 -3.4 L27.5 -4.4 L26.6 -4.6 L24.9 -4.6 L21.7 -4.5 L21.1 -4.4 L18.3 -3.6 L15.4 -2.8 L14.8 -2.6 L14.4 -2.4M11.5 65.2 L10.8 65.0 L7.4 63.7 L4.2 62.6 L3.6 62.4 L2.4 61.9 L2.1 61.7 L1.7 61.6 L1.4 61.4 L1.2 61.4 L0.4 61.1 L-3.1 59.8 L-3.4 59.6 L-5.0 59.1 L-6.6 58.5 L-9.4 57.4 L-9.9 57.2 L-10.2 57.1 L-10.6 57.0 L-11.7 56.6 L-14.1 55.7 L-16.1 54.9 L-18.2 54.1 L-20.2 53.4 L-21.6 52.9 L-21.7 52.8 L-25.6 51.3 L-26.4 50.9 L-27.5 50.5 L-29.5 49.8M13.2 62.4 L13.8 62.8M59.7 30.2 L61.8 28.5 L64.9 26.0 L68.7 22.6 L70.7 21.0 L71.8 20.1 L74.2 17.9 L74.5 17.6 L75.0 17.3 L75.3 17.1 L75.9 17.1 L76.3 17.4M89.0 24.5 L89.5 24.1 L95.3 19.5 L96.8 18.2 L98.6 16.6 L99.0 16.4 L100.7 14.9 L101.4 14.3 L102.8 13.1 L104.1 12.1 L105.9 10.7 L107.6 9.3 L109.4 7.9 L109.7 7.7M80.9 2.6 L81.0 2.6 L85.3 7.8 L86.0 8.5M101.4 14.3 L101.1 14.1 L97.8 10.6 L92.7 5.4M108.6 61.7 L109.1 62.1 L111.2 62.4 L113.3 62.8 L116.0 63.1 L119.9 63.6 L124.0 64.0M35.6 91.4 L35.9 91.6 L38.3 94.3 L38.6 94.6 L39.1 95.1 L39.9 95.9 L40.1 96.1 L41.8 97.9 L45.3 101.0 L46.0 101.6 L46.8 102.4 L49.5 104.6M13.8 62.8 L14.0 63.1 L15.5 65.4 L15.7 65.6 L17.4 68.4 L19.1 70.9 L19.3 71.1 L26.3 80.9 L29.2 84.6 L29.3 84.9 L35.4 91.1 L35.6 91.4M86.2 8.8 L90.0 13.4 L91.1 14.6 L92.1 15.6 L95.3 19.5M77.8 4.2 L78.4 4.2 L78.9 4.1 L79.4 3.7 L80.9 2.6 L83.3 0.2 L83.7 -0.7 L84.1 -1.6 L85.0 -2.7 L87.7 -5.1M64.8 47.1 L64.7 47.1 L62.9 47.5 L60.4 47.9 L58.8 48.1 L55.1 48.9M42.1 38.4 L43.4 29.9 L43.5 29.2 L44.0 25.3 L45.0 18.1 L45.1 17.6M89.5 27.3 L89.0 27.4 L88.3 27.6 L86.6 28.0 L84.4 28.6 L82.6 29.0 L80.4 29.6 L80.0 29.7 L79.6 29.8 L78.6 30.1 L77.3 30.4 L76.6 30.5 L75.1 30.9 L72.1 31.5 L69.7 32.1 L68.5 32.4 L67.4 32.6 L66.7 32.7 L64.4 33.2 L61.4 33.9M109.1 62.1 L109.7 62.9 L109.8 63.0 L112.3 66.9 L113.9 68.9M14.4 -2.4 L14.6 -2.1 L17.8 4.6 L18.9 7.1 L19.3 7.9 L19.9 9.1 L20.0 9.3 L20.3 9.9 L21.3 11.5 L21.9 12.1 L23.6 13.2 L24.6 13.9 L26.2 14.9 L26.6 15.1 L27.3 15.6 L28.6 16.4 L29.0 16.6 L30.7 17.7 L32.4 18.8 L33.0 19.2 L35.2 20.6 L35.4 20.6 L37.8 22.2 L38.5 22.7M50.2 5.7 L50.3 5.8 L50.8 6.1 L51.4 6.4 L52.9 7.9 L53.6 8.4 L53.9 8.7 L55.5 10.6 L58.0 13.4 L58.6 14.1 L59.2 14.8 L60.4 16.1 L60.6 16.4M57.6 92.4 L58.3 92.0 L60.3 91.0 L61.0 90.6M-23.5 18.3 L-23.0 17.4 L-22.0 15.4 L-20.5 12.1 L-19.6 10.4 L-19.1 9.7 L-18.7 9.2 L-15.8 6.6 L-14.7 6.0 L-13.0 5.2 L-12.4 5.0 L-12.2 4.9 L-11.1 4.6 L-10.9 4.6 L-10.8 4.5 L-9.1 4.1 L-5.8 3.1 L-3.9 2.6 L-1.0 1.7 L2.1 0.9 L2.8 0.7 L5.6 -0.1 L6.9 -0.4 L7.0 -0.4 L7.2 -0.5 L8.8 -0.9 L9.8 -1.2 L10.6 -1.4 L13.4 -2.1 L13.7 -2.3 L14.2 -2.4 L14.4 -2.4M63.5 39.4 L63.6 40.2 L63.6 40.3 L64.0 42.6 L64.2 43.7 L64.3 44.1 L64.8 47.1M56.9 19.1 L57.8 18.4 L58.0 18.2 L60.6 16.4 L61.1 15.9 L64.8 13.1 L67.4 11.1 L68.6 10.2M45.1 17.6 L45.5 17.6 L49.6 18.2 L50.0 18.3 L53.6 18.8 L54.4 18.9 L55.8 19.1 L56.9 19.1M75.7 52.0 L75.2 52.1 L68.9 53.4M61.4 33.9 L62.0 36.0 L62.3 36.9 L62.6 38.4 L62.7 38.5 L62.9 39.5M61.4 33.9 L60.9 33.9 L60.6 33.7 L60.4 33.4 L59.7 30.2M44.5 12.9 L45.2 13.3M45.2 42.0 L44.1 41.0 L44.0 40.9 L43.9 40.9 L42.6 39.6 L42.4 39.4 L42.2 39.1 L42.1 38.8 L42.1 38.4M45.1 17.6 L45.4 15.1 L45.4 14.1 L45.4 13.7 L45.2 13.3M68.6 10.2 L68.8 10.1 L71.6 7.9 L75.6 4.7 L76.3 4.5 L77.3 4.1 L77.8 4.2M15.4 93.7 L14.9 93.2M14.9 93.2 L10.7 89.6 L9.6 88.5 L9.5 88.4 L9.3 88.2 L9.1 87.9 L6.2 83.5 L3.3 79.4 L2.1 77.4 L1.0 76.1 L0.8 75.7M41.8 97.9 L41.6 98.1 L40.4 99.9 L40.3 100.0 L39.8 100.8" fill="none" stroke="#252d45" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M107.5 61.4 L107.0 61.5 L106.2 61.6 L105.7 61.5 L105.0 61.4 L104.5 61.4 L102.5 61.0 L99.0 60.5 L96.4 60.4 L94.9 60.6 L92.8 61.1 L92.4 61.2 L92.0 61.4 L88.6 62.4 L88.0 62.6 L86.2 63.2 L82.9 64.2 L81.9 64.6 L81.5 64.7 L80.4 65.1 L79.5 65.4 L78.5 65.6 L76.9 66.2 L71.8 67.9 L71.2 68.1 L71.0 68.1 L68.7 68.9 L66.6 69.6 L66.1 69.9 L65.2 70.1 L64.1 70.6 L61.8 71.4 L58.7 73.1 L57.7 73.6 L56.8 74.1 L55.4 75.0 L54.8 75.4M110.6 8.4 L110.4 7.8 L110.2 7.2 L109.8 6.3 L108.8 4.2 L108.0 2.4 L107.7 1.7 L107.2 1.0M77.8 4.2 L78.4 4.9 L82.8 9.9 L82.9 9.9 L83.8 11.0 L84.5 11.7 L85.0 12.3 L85.4 12.7 L86.2 14.1 L86.4 14.5 L86.7 15.2 L86.9 15.6 L87.4 17.2 L87.7 18.3 L88.0 19.6 L88.4 21.6 L88.8 23.9 L89.0 24.5 L89.5 27.3 L89.6 27.8 L90.6 31.5 L90.7 31.8 L91.0 32.7M52.6 1.1 L53.3 1.8M104.5 3.9 L106.2 4.7 L107.0 5.3 L108.0 6.0 L109.7 7.7M96.8 -4.9 L99.3 -1.9 L100.5 -0.6 L102.8 2.2 L103.7 3.1 L104.1 3.6 L104.5 3.9M25.7 -30.5 L26.3 -30.5 L26.6 -30.4 L27.4 -29.7 L28.4 -28.3 L29.2 -26.7 L29.9 -25.2 L31.0 -22.1 L31.6 -20.4 L31.8 -19.8 L32.0 -19.1 L32.7 -18.3 L33.3 -17.6 L34.2 -16.7 L38.1 -12.9 L42.5 -8.6 L42.7 -8.4 L43.4 -7.7 L46.3 -5.0 L49.8 -1.7 L52.4 0.8 L52.6 1.1M109.7 7.7 L110.1 8.0 L110.6 8.4M107.2 1.0 L105.8 -0.7 L104.7 -1.9M65.3 -10.0 L65.7 -9.5 L67.3 -7.8 L68.6 -6.3 L73.9 -0.5 L74.0 -0.4 L74.2 -0.1 L74.3 0.0 L74.6 0.3 L74.8 0.5 L75.7 1.7 L77.3 3.6 L77.8 4.2M20.4 111.1 L21.1 110.3 L22.7 108.2 L24.4 106.0 L26.9 102.8 L27.1 102.4 L27.9 101.5 L29.1 100.0M45.7 81.6 L46.8 80.9 L49.1 79.3 L50.6 78.2 L51.0 78.0 L52.4 77.0 L54.3 75.7 L54.8 75.4M40.6 85.1 L41.3 84.6 L42.3 83.9 L42.8 83.6 L44.4 82.6 L44.5 82.4 L45.7 81.6M36.7 89.9 L38.6 87.6 L40.6 85.1M35.8 91.2 L35.9 91.1 L36.0 90.9M36.0 90.9 L36.7 89.9M119.4 28.8 L118.0 30.6 L116.8 32.1 L116.5 32.5 L116.1 32.9 L114.6 34.8 L113.9 35.8 L113.1 37.2 L112.7 38.9 L112.2 40.4 L112.1 41.1 L111.8 42.0 L111.6 43.0 L111.2 44.6 L110.3 48.0 L110.3 48.3 L110.2 48.4 L109.9 49.6 L109.9 49.8 L109.6 51.9 L109.3 54.9 L109.1 56.7 L108.7 58.7 L108.6 59.4 L108.6 60.0 L108.5 60.2 L108.4 60.6 L108.3 60.8M29.1 100.0 L30.1 98.6M30.1 98.6 L32.4 95.6 L32.6 95.4 L35.3 91.8 L35.4 91.6 L35.6 91.4 L35.7 91.2 L35.8 91.2" fill="none" stroke="#2c3552" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.4 42.1 L27.0 42.4M36.7 49.1 L37.1 49.7M115.0 13.7 L113.9 14.6 L109.1 18.6M62.9 39.5 L61.2 39.7M53.9 40.8 L53.7 40.9M45.2 42.0 L45.0 42.1M30.4 44.5 L34.3 46.9M54.8 75.4 L55.0 75.8 L55.7 77.6 L55.9 77.9M61.9 92.9 L63.0 94.6M61.0 90.6 L61.2 91.1 L61.9 92.9M35.6 47.9 L36.3 48.4 L36.7 49.1M34.3 46.9 L35.1 47.5M48.1 64.9 L52.3 70.9M45.0 42.1 L42.5 42.5 L41.5 42.9 L40.5 43.4M66.2 98.1 L67.5 99.1M63.9 95.7 L64.2 96.1 L65.6 97.6 L66.2 98.1M77.9 36.6 L73.5 37.8 L72.6 38.1 L72.0 38.2M90.3 33.1 L89.7 33.3 L87.0 34.1M48.7 41.6 L45.2 42.0M37.1 49.7 L37.6 50.4M37.6 50.4 L38.5 51.6 L39.3 52.7M39.3 52.7 L39.6 53.0 L39.7 53.1M42.1 56.5 L42.6 57.2M44.5 59.9 L48.1 64.9M63.5 39.4 L62.9 39.5M51.1 41.2 L49.5 41.4M53.7 40.9 L51.1 41.2M54.4 40.7 L53.9 40.8M66.3 39.0 L63.5 39.4M58.5 84.4 L59.0 85.8 L59.8 87.7 L60.9 90.4 L61.0 90.6M63.0 94.6 L63.9 95.7M67.5 99.1 L72.4 102.4M109.1 18.6 L107.8 19.7M96.0 29.3 L93.8 30.9 L92.3 31.9 L91.0 32.7M40.5 43.4 L40.0 43.9 L37.5 47.9 L37.4 47.9 L36.7 49.1M39.7 53.1 L39.8 53.3M42.6 57.2 L44.5 59.9M107.8 19.7 L104.4 22.5M104.4 22.5 L104.1 22.8 L101.7 24.6 L101.6 24.8 L96.0 29.3M61.2 39.7 L60.3 39.8M58.1 83.4 L58.5 84.4M56.6 79.7 L58.1 83.4M60.3 39.8 L54.4 40.7M49.5 41.4 L49.3 41.5 L48.9 41.6M72.0 38.2 L71.4 38.3 L69.9 38.5 L66.3 39.0M48.9 41.6 L48.8 41.6 L48.7 41.6M39.8 53.3 L42.1 56.5M35.1 47.5 L35.6 47.9M87.0 34.1 L77.9 36.6M91.0 32.7 L90.3 33.1M55.9 77.9 L56.6 79.7M27.0 42.4 L27.5 42.7 L30.4 44.5M52.3 70.9 L54.1 73.8 L54.5 74.7 L54.8 75.4" fill="none" stroke="#343e60" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-2.9 98.9 L-4.6 97.4 L-5.1 97.1 L-6.7 95.9 L-9.6 94.0 L-11.5 92.7 L-13.5 91.4M-19.1 94.9 L-17.6 93.1 L-17.0 92.6 L-16.5 92.3 L-15.9 92.3 L-15.2 92.4 L-14.7 92.6 L-13.1 93.7 L-11.3 94.9 L-8.1 97.1 L-5.5 98.6 L-4.1 99.2 L-3.9 99.3 L-3.3 99.5M-13.8 92.5 L-3.3 99.5M-1.3 100.1 L-2.9 98.9M-3.3 99.5 L-1.5 100.8M-2.9 98.9 L-13.7 92.0M23.9 45.8 L14.8 60.0 L13.2 62.4M27.0 42.4 L30.4 37.0 L33.3 32.3 L35.8 28.4 L36.6 27.1 L38.7 23.7 L38.8 23.6 L38.8 23.6 L39.1 23.1M39.1 23.1 L41.2 19.8 L41.4 19.6 L43.6 16.1 L44.3 14.9 L45.2 13.3M38.5 22.7 L38.1 23.3 L37.7 24.0 L35.8 27.0 L33.7 30.5 L29.8 36.6 L26.4 42.1M11.5 65.2 L10.6 66.4 L10.2 67.0 L9.5 68.1 L9.0 68.5 L7.7 69.6 L6.6 70.4 L1.4 74.2 L-0.4 75.6 L-0.8 75.9 L-4.8 78.8 L-11.2 83.4M64.6 -10.6 L64.1 -9.9 L62.1 -7.9 L56.4 -2.4 L53.5 0.3 L53.0 0.7 L52.6 1.1M52.6 1.1 L52.3 1.4 L51.3 2.5 L50.0 4.2 L47.9 7.6M53.3 1.8 L53.7 1.4 L54.2 1.0 L61.7 -6.1 L63.0 -7.4 L64.7 -9.3 L65.3 -10.0M44.5 12.9 L43.6 14.4 L38.7 22.4 L38.5 22.7M13.8 62.8 L23.5 47.8 L26.4 43.4 L27.0 42.4M0.8 75.7 L2.8 74.3 L8.3 70.2 L9.8 68.9 L11.0 67.4 L11.3 66.9 L12.1 65.6M13.2 62.4 L11.5 65.2M26.4 42.1 L25.8 42.9 L25.0 44.1 L23.9 45.8M45.2 13.3 L48.6 8.1 L50.2 5.7 L50.8 4.7 L52.0 3.3 L53.0 2.1 L53.3 1.8M47.9 7.6 L44.5 12.9" fill="none" stroke="#3d486e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path id="rt" style="display:none" d="M29.2 84.6 L29.3 84.9 L35.4 91.1 L35.6 91.4 L35.8 91.2 L36.0 90.9 L36.7 89.9 L38.6 87.6 L40.6 85.1 L41.3 84.6 L42.3 83.9 L42.8 83.6 L44.4 82.6 L44.5 82.4 L45.7 81.6 L46.8 80.9 L49.1 79.3 L50.6 78.2 L51.0 78.0 L52.4 77.0 L54.3 75.7 L54.8 75.4 L55.4 75.0 L56.8 74.1 L57.7 73.6 L58.7 73.1 L61.8 71.4 L64.1 70.6 L65.2 70.1 L66.1 69.9 L66.6 69.6 L68.7 68.9 L71.0 68.1 L71.2 68.1 L71.8 67.9 L76.9 66.2 L78.5 65.6 L79.5 65.4 L79.4 65.0 L79.3 64.6 L77.3 57.6 L77.2 57.3 L76.9 56.5 L76.5 55.0 L75.9 52.8 L75.7 52.0 L75.1 49.8 L74.6 47.7 L74.2 46.4 L73.5 43.8 L73.3 43.0 L73.1 42.5 L73.0 42.1 L73.0 41.9 L72.9 41.6 L72.8 41.4 L72.3 39.3 L72.3 39.1 L72.0 38.2" fill="none" stroke="#b8e62e" stroke-width="0.9" stroke-dasharray="1.6 1.6" stroke-linecap="round"/><text x="3.1" y="76.4" transform="rotate(-45 3.1 76.4)" font-size="2.3" fill="#5b6688" font-family="system-ui,sans-serif">просп. Повітряних Сил</text><text x="43.3" y="60.0" transform="rotate(50 43.3 60.0)" font-size="2.3" fill="#5b6688" font-family="system-ui,sans-serif">вул. Соломʼянська</text><text x="78.4" y="35.4" transform="rotate(-12 78.4 35.4)" font-size="2.3" fill="#5b6688" font-family="system-ui,sans-serif">вул. Липківського</text><text x="78.7" y="60.0" transform="rotate(70 78.7 60.0)" font-size="2.3" fill="#5b6688" font-family="system-ui,sans-serif">вул. Кавказька</text><text x="17.2" y="69.6" transform="rotate(52 17.2 69.6)" font-size="2.3" fill="#5b6688" font-family="system-ui,sans-serif">вул. Преображенська</text><text x="28.2" y="37.9" transform="rotate(0 28.2 37.9)" font-size="2.3" fill="#5b6688" font-family="system-ui,sans-serif">Соломʼянська площа</text><text x="83.0" y="62.9" transform="rotate(-11 83.0 62.9)" font-size="2.3" fill="#5b6688" font-family="system-ui,sans-serif">вул. Шаповала</text></svg>';if(F.vzhuh){var rt=m.querySelector('#rt');if(rt)rt.style.display=''}
+var info=el('div','card');info.appendChild(el('p','small','Натисни на точку.'));var osm=el('p','small','Мапа: © учасники OpenStreetMap');
+PINS.forEach(function(p){var on=p.on||(p.flag&&F[p.flag]);var t=el('button','pin'+(on?' on':''));t.style.left=p.x+'%';t.style.top=p.y+'%';t.appendChild(el('i'));t.appendChild(el('span',null,p.lb));t.setAttribute('aria-label',p.lb);
+t.onclick=function(){F['pin_'+p.id]=1;Array.prototype.forEach.call(m.querySelectorAll('.pin'),function(x){x.classList.remove('sel')});t.classList.add('sel');info.replaceChildren();info.appendChild(el('h3',null,p.lb==='?'?'Не пам’ятаю':p.lb));((p.flag&&F[p.flag]&&p.txOn)||(p.flag2&&F[p.flag2]&&p.tx2)||p.tx).forEach(function(x){info.appendChild(el('p',null,x))});if(p.page){var l=el('button','link','Відкрити відгуки в браузері');l.onclick=function(){openPage(p.page)};info.appendChild(l)}};m.appendChild(t)});
+b.appendChild(m);b.appendChild(info);b.appendChild(osm)}
+
+function files(b){
+b.appendChild(row('TXT','Записка лікаря.txt','від лікаря','',function(){F.doc=1;push('Записка лікаря',function(b){b.appendChild(card(null,['Тимуре, це ваш ноутбук. 28 листопада ви потрапили в аварію і вдарилися головою.','Ви не пам’ятаєте останні тижні. Так буває. Пам’ять повертається острівцями.','Відкривайте знайоме: музику, листування, свої записи. Не поспішайте.','Відділення неврології']))});check()}));
+b.appendChild(row('▣','податки 2019','3 файли','',function(){F.memes=1;push('податки 2019',function(b){b.appendChild(card('мем_1.jpg',['Кадр із батлу. Підпис: «коли спитали, чи готовий ти до дорослого життя: шо по біту»']));b.appendChild(card('мем_2.jpg',['Той самий кадр. Підпис: «я на співбесіді»']));b.appendChild(card('чому_я_це_зберігаю.txt',['бо це єдине, що в мене подивилися 2 млн разів']))});check()}));
+b.appendChild(row('▣','Замовлення','реклама, зведення','',function(){push('Замовлення',function(b){b.appendChild(card('Вжух_джингл_ФІНАЛ_точно.txt',['Вжух, і ти на місці.','Шо по біту? Погнали.','Доїдеш швидше, ніж подумаєш.']));b.appendChild(el('p','small','Лист менеджера: «Зроби як у мемі, тільки з самокатом».'))})}));
+b.appendChild(row('▣','ДЛЯ МЕНЕ',F.open?'5 нотаток':'закрито',F.open?'':'замок',function(){if(F.open)push('ДЛЯ МЕНЕ',notes);else{F.lockSeen=1;push('ДЛЯ МЕНЕ',lock);check()}}));
+}
+function studio(b){
+b.appendChild(row('♪','Дахи','перший трек, 2019','',function(){F.bpm=1;push('Дахи',function(b){var c=el('div','card');c.appendChild(el('p','small','Темп проєкту'));c.appendChild(el('div','big','92'));c.appendChild(el('p','small','ударів на хвилину'));b.appendChild(c);[['бочка',1],['снейр',0],['бас',0],['вокал',1],['беки',0]].forEach(function(t){var r=el('div','trk');r.appendChild(el('span',null,t[0]));r.appendChild(el('i',t[1]?'a':''));b.appendChild(r)})});check()}));
+b.appendChild(row('♪','альбом_фінал_НЕМО_НЕ_ЧІПАЙ','проєкт закрито','замок',function(){toast('Студія','Проєкт захищено. Відкриється в наступних розділах.')}));
+}
+function lock(b){
+b.appendChild(card('Папку закрито',['Підказка від себе: «темп мого першого треку».','Настукай ритм по колу або введи число.']));
+var out=el('div','small mono','ударів: 0');out.style.textAlign='center';
+var pad=el('button',null,'стукай');pad.id='pad';var taps=[];
+pad.onclick=function(){var n=performance.now();if(taps.length&&n-taps[taps.length-1]>2000)taps=[];taps.push(n);if(taps.length>8)taps.shift();if(taps.length<2){out.textContent='ударів: 1';return}var d=(taps[taps.length-1]-taps[0])/(taps.length-1),bpm=Math.round(60000/d);out.textContent='ударів: '+taps.length+' · темп '+bpm;if(taps.length>=6){if(bpm>=84&&bpm<=100)unlock();else er.textContent=bpm<84?'Надто повільно. Треба швидше.':'Надто швидко. Треба повільніше.'}};
+b.appendChild(pad);b.appendChild(out);
+var f=el('form');f.style.marginTop='16px';var i=el('input');i.type='number';i.id='bpmIn';i.placeholder='або введи темп числом';var er=el('div','err');var s=el('button','btn ghost','Відкрити');s.type='submit';
+f.appendChild(i);f.appendChild(er);f.appendChild(s);f.onsubmit=function(e){e.preventDefault();var v=+i.value;if(!v){er.textContent='Введи число або настукай ритм.';return}if(v===92)unlock();else{er.textContent='Не той темп. Подивись проєкт першого треку в Студії.'}};
+b.appendChild(f);
+}
+function unlock(){F.open=1;stack.pop();push('ДЛЯ МЕНЕ',notes);toast('Файли','Папку «ДЛЯ МЕНЕ» відкрито');check()}
+function notes(b){NOTES.forEach(function(n,i){b.appendChild(row(String(i+1),n.t,n.now.split('\n')[0],n.ch?'змінено':'',function(){openNote(i)}))})}
+function openNote(i){var n=NOTES[i];F['note'+i]=1;push(n.t,function(b){
+var body=el('div','card note');b.appendChild(body);
+function draw(v){body.replaceChildren();if(v===1||!n.ch){body.textContent=n.now}else{if(n.old)body.appendChild(document.createTextNode(n.old));body.appendChild(el('span','cut',n.cut));body.appendChild(el('p','small','Цей рядок стерли вранці.'))}}
+draw(1);
+if(n.ch){var w=el('div','card');w.appendChild(el('p','small','Історія версій. Тягни вліво, щоб побачити нічний варіант.'));var r=el('input');r.type='range';r.min=0;r.max=1;r.step=1;r.value=1;r.id='ver'+i;r.setAttribute('aria-label','Версія нотатки');var lb=el('p','small mono','ранок, 09:12');
+r.oninput=function(){var v=+r.value;lb.textContent=v?'ранок, 09:12':'ніч, 03:41';draw(v);if(!v){F['old'+i]=1;check()}};w.appendChild(r);w.appendChild(lb);b.appendChild(w)}
+else b.appendChild(el('p','small','У цієї нотатки одна версія.'))});check()}
+
+var IDX=null;
+function buildIdx(){IDX=[];['sonya','mama','fav','dom'].forEach(function(id){C[id].msgs.forEach(function(m){if(m[0]!=='sys')IDX.push({a:'Чат: '+C[id].name,x:m[1],go:function(){openChat(id)}})})});
+IDX.push({a:'Файл',x:'Записка лікаря.txt аварія пам’ять',go:function(){push('Файли',files)}});
+IDX.push({a:'Студія',x:'альбом_фінал_НЕМО_НЕ_ЧІПАЙ (проєкт закрито)',go:function(){push('Студія',studio)}});
+IDX.push({a:'Студія',x:'Дахи, перший трек, темп',go:function(){push('Студія',studio)}});
+if(F.open)NOTES.forEach(function(n,i){IDX.push({a:'Нотатка',x:n.t+': '+n.now.replace(/\n/g,'. '),go:function(){openNote(i)}})})}
+function search(b){var i=el('input');i.type='search';i.id='q';i.placeholder='Шукати в ноутбуці';b.appendChild(i);
+var sg=el('div','sug');b.appendChild(sg);var res=el('div');b.appendChild(res);
+sg.appendChild(el('p','small','Ти шукав раніше:'));[['як зрозуміти, що божеволієш','14 листопада, 04:20'],['репер у 27 це пізно','2 листопада, 03:05'],['суші доставка вночі','19 жовтня, 02:48'],['що буде, якщо пропустити таблетки','17 жовтня, 23:10']].forEach(function(q){var s=el('button',null,q[0]);s.onclick=function(){F.hist=1;res.replaceChildren();res.appendChild(card('Запит з історії',['«'+q[0]+'»','Ти шукав це '+q[1]+'.']))};sg.appendChild(s)});
+function run(){var q=i.value.trim().toLowerCase();res.replaceChildren();if(q.length<2)return;buildIdx();var hit=IDX.filter(function(r){return r.x.toLowerCase().indexOf(q)>=0});
+res.appendChild(el('p','small','Знайдено: '+hit.length));hit.slice(0,12).forEach(function(r){res.appendChild(row('→',r.x,r.a,'',r.go))});
+if(q.indexOf('немо')>=0){res.appendChild(card('Контакти і чати',['Контактів з ім’ям «Немо»: 0.','Чатів: 0. Листів: 0.']));if(F.old4&&!F.nemo){F.nemo=1;check()}}}
+i.oninput=run}
+
+var BA={opts:[['так. що сталося?',[['them','Ти потрапив в аварію. Лікар просив тебе не вантажити.',''],['them','Я просила поки не віддавати тобі телефон. Ну добре.',''],['them','Відпочивай. Я приїду ввечері.','']]],['соню, я нічого не пам’ятаю',[['them','Я знаю. Лікар казав, що так буде.',''],['them','Я просила поки не віддавати тобі телефон.',''],['them','Не лізь у ньому нікуди, добре? Я приїду ввечері.','']]]]};
+var BK={opts:[['привіт. я в лікарні, приїдеш?',[['them','Тимуре?',''],['them','Ми чотири роки не розмовляли. Ти в порядку?',''],['them','Я заміжня. Напиши Соні, вона знає, що робити.','']]],['помилився чатом',[['them','нічого. бережи себе','']]]],done:function(){F.katya=1}};C.katya.reply=BK;
+var BB={opts:[['чому?',[['them','Просто дочекайся мене.','']]],['ок',[['them','Дякую. Правда.','']]]]};
+var BC={opts:[['так',[]],['ні',[]],['хто такий немо?',[]]],done:function(){C.sonya.msgs.push(['sys','Соня друкує…']);if(!$('win').hidden)render();later(finish,3500)}};
+var hl=0,lastStep='',stuckT=0,target=null;
+function step(){
+if(dev==='phone'){
+ if(!F.chat_sonya)return{id:'p1',g:'Тобі хтось написав.',h:'Натисни зелену іконку «Повідомлення» внизу і відкрий чат із Сонею.',t:'Повідомлення'};
+ if(!F.ad)return{id:'p2',g:'Подивись, що ти зазвичай дивився в телефоні.',h:'Відкрий рожевий застосунок «Кліпи».',t:'Кліпи'};
+ if(!F.comm)return{id:'p3',g:'Гортай стрічку. Один ролик там про тебе.',h:'У «Кліпах» гортай вниз. Четвертий ролик називається «Шо по біту». Натисни кнопку коментарів праворуч від нього.',t:'Кліпи'};
+ if(!F.flash)return{id:'p3b',g:'У тебе був свій канал. Там ти сам розбирав той вечір.',h:'Відкрий застосунок «Канал», випуск «Розбираю свій батл по кроках». Порядок: вийшов, пообіцяв, завис, спитав.',t:'Канал'};
+ if(!F.tags)return{id:'p4',g:'Хто ти для інших людей?',h:'Відкрий синій застосунок «GetTag».',t:'GetTag'};
+ if(!F.web_shaurma)return{id:'p5',g:'Що ти робив 28 листопада? Почни з нотаток.',h:'Відкрий «Нотатки», «Рейтинг шаурми», натисни «Показати на карті», потім точку «Шаурма біля студії» і «Відкрити відгуки».',t:'Нотатки'};
+ if(!F.album)return{id:'p6',g:'У галереї є закритий альбом.',h:'Відкрий «Галерею», альбом «Приховане». Код записано в нотатці «паролі»: рік твоєї ганьби.',a:'Код 2015. Це рік батлу з ролика з мемом.',t:'Галерея'};
+ if(!F.vzhuh)return{id:'p7',g:'Куди ти їхав тієї ночі?',h:'Відкрий фіолетовий застосунок «Вжух».',t:'Вжух'};
+ if(!F.laptop)return{id:'p8',g:'Соня щось пише…',h:'Робити нічого не треба, повідомлення прийде за кілька секунд.'};
+ return{id:'p9',g:'Тобі привезли ноутбук.',h:'Розділ закінчується за пару секунд.'}}
+if(!F.doc)return{id:'doc',g:'На ноутбуці є записка лікаря.',h:'Відкрий «Файли» і натисни «Записка лікаря.txt».',t:'Файли'};
+if(!F.lockSeen)return{id:'lk',g:'У «Файлах» є папка для тебе.',h:'Відкрий «Файли» і натисни папку «ДЛЯ МЕНЕ».',t:'Файли'};
+if(!F.open)return{id:'bpm',g:'Папці потрібен темп твого першого треку.',h:'Відкрий «Студію», проєкт «Дахи». Там велике число.',a:'Темп 92. Відкрий «Файли», папку «ДЛЯ МЕНЕ», введи 92 і натисни «Відкрити».',t:F.bpm?'Файли':'Студія'};
+if(!F.old1)return{id:'n1',g:'Прочитай нотатки. На двох стоїть позначка «змінено».',h:'У папці «ДЛЯ МЕНЕ» відкрий нотатку «що приймати» і посунь повзунок вліво.',t:'Файли'};
+if(!F.flash)return{id:'fl',g:'Щось згадується…',h:'Зачекай пару секунд.'};
+if(!F.old4)return{id:'n4',g:'Одну змінену нотатку ще не перевірено.',h:'У папці «ДЛЯ МЕНЕ» відкрий «якщо стане страшно» і посунь повзунок вліво.',t:'Файли'};
+if(!F.nemo)return{id:'nm',g:'Хто такий Немо? Пошукай його.',h:'Відкрий «Пошук» і напиши слово: немо.',t:'Пошук'};
+if(!F.ask)return{id:'w',g:'…',h:'Зачекай пару секунд.'};
+if(!C.sonya.reply)return{id:'w2',g:'Соня друкує…',h:'Зачекай пару секунд.'};
+return{id:'ans',g:'Соня написала. Відповідай їй.',h:'Відкрий «Чати», чат із Сонею, і обери відповідь унизу.',t:'Чати'}}
+function paint(){var s=step();if(s.id!==lastStep){lastStep=s.id;hl=0;clearTimeout(stuckT);stuckT=setTimeout(function(){if(stage==='home'&&hl===0)toast('Застряг?','Натисни жовту кнопку «Підказка» внизу екрана')},45000)}
+var txt=hl===0?s.g:(hl===1?s.h:(s.a||s.h));$('goalT').textContent=txt;$('wgoalT').textContent=txt;
+var lab=hl===0?'Підказка':(hl===1&&s.a?'Відповідь':'Ще раз');$('hintB').textContent=lab;$('hintW').textContent=lab;
+target=hl>0?s.t:null;if(stage==='home'&&$('win').hidden)drawHome()}
+function hint(){if(hl<2){hl++;hints++}paint()}
+$('hintB').onclick=hint;$('hintW').onclick=hint;
+function check(){
+if(dev==='phone'){
+ if(F.ad&&!F.znote){F.znote=1;later(function(){if(!F.zh)toast('Жабка','Голодна 14 днів. Зайди, будь ласка.',function(){stack=[];zhabaChat()})},12000)}
+ if(F.vzhuh&&F.album&&F.web_shaurma&&F.tags&&F.flash&&!F.q1){F.q1=1;later(function(){C.sonya.reply=BB;addMsg('sonya',[['them','Мама везе тобі ноут.','14:21'],['them','Не відкривай його, поки я не приїду.','14:21']]);later(function(){F.laptop=1;toast('Палата 4','Вам передали сумку з ноутбуком');check();later(finish1,3500)},5000)},4000)}
+}else{
+ if(F.open&&F.old1&&!F.flash&&!F.q2){F.q2=1;later(startFlash,1600)}
+ if(F.old4&&F.nemo&&!F.q3){F.q3=1;later(function(){C.sonya.reply=BC;F.ask=1;addMsg('sonya',[['them','Ти відкрив папку?','15:06']]);check();later(finish,40000)},2500)}
+}
+paint()}
+
+function drawScene(){var c=$('scene').getContext('2d'),w=600,h=400;c.fillStyle='#161020';c.fillRect(0,0,w,h);
+c.fillStyle='rgba(244,166,42,.16)';c.beginPath();c.moveTo(300,0);c.lineTo(150,330);c.lineTo(450,330);c.closePath();c.fill();
+c.fillStyle='#241a2c';c.fillRect(60,300,480,40);
+c.fillStyle='#f4a62a';c.beginPath();c.arc(300,188,22,0,7);c.fill();c.fillRect(280,212,40,92);c.fillRect(322,222,34,8);
+c.strokeStyle='#cfd6ea';c.lineWidth=3;c.beginPath();c.moveTo(366,226);c.lineTo(366,304);c.stroke();c.fillStyle='#cfd6ea';c.beginPath();c.arc(366,220,7,0,7);c.fill();
+c.fillStyle='#0a0810';for(var i=0;i<13;i++){var x=24+i*46+(i%2)*10;c.beginPath();c.arc(x,372-(i%3)*8,24,0,7);c.fill();c.fillRect(x-22,372-(i%3)*8,44,60)}
+for(var j=0;j<5;j++){c.fillStyle='#cfd6ea';c.fillRect(70+j*110,330-(j%2)*10,16,26)}}
+var covering=false,poll=0;
+var flImg=null,flP=0,flRaf=0;
+function flDraw(){var cv=$('scene'),c=cv.getContext('2d');if(flImg&&flImg.complete&&flImg.naturalWidth){var f=Math.round(flP*47);c.drawImage(flImg,(f%8)*360,Math.floor(f/8)*640,360,640,0,0,360,640)}else{c.fillStyle='#161020';c.fillRect(0,0,360,640)}cv.style.filter='grayscale('+Math.max(0,1-flP*1.25)+') brightness('+(0.7+0.3*flP)+')'}
+function flTo1(){cancelAnimationFrame(flRaf);var p0=flP,t0=performance.now();(function tick(t){var u=Math.min(1,(t-t0)/(1800*(1-p0)+300));flP=p0+(1-p0)*u*u*(3-2*u);flDraw();if(u<1)flRaf=requestAnimationFrame(tick)})(t0)}
+function startFlash(){if(F.flash)return;$('win').hidden=true;stack=[];var f=$('flash');f.hidden=false;requestAnimationFrame(function(){f.classList.add('on')});
+var cv=$('scene');cv.width=360;cv.height=640;flP=0;if(!flImg){flImg=new Image();flImg.onload=flDraw;flImg.src='flash1.jpg'}flDraw();$('cover').style.display='none';
+var s=$('snd');s.replaceChildren();['звук: гул зали, людей двісті','звук: тиша. біта нема','голос ведучого: «раунд третій, Тім Соло»','твій голос: «шо по біту»'].forEach(function(t,k){var d=el('div',null,t);s.appendChild(d);later(function(){d.classList.add('on')},900+k*1300)});
+$('flashOk').hidden=true;$('flashSkip').hidden=false;$('capHint').hidden=false;covering=true;clearInterval(poll);
+var box=$('cv'),sx=0,sp=0,dn=false;
+box.onpointerdown=function(e){if(!covering)return;dn=true;sx=e.clientX;sp=flP;box.setPointerCapture(e.pointerId)};
+box.onpointermove=function(e){if(!dn||!covering)return;flP=Math.min(1,Math.max(0,sp+(e.clientX-sx)/(box.clientWidth*1.6)));flDraw();if(flP>=0.98)reveal()};
+box.onpointerup=box.onpointercancel=function(){dn=false}}
+function reveal(){if(!covering)return;covering=false;clearInterval(poll);flTo1();$('flashSkip').hidden=true;$('capHint').hidden=true;var cap=$('cap');
+['Клуб на Солом’янці, 2015 рік. Тобі 19.','Ти обіцяв його поховати, завис і спитав «шо по біту». Біту не було. Потім ти впав.','Падіння вирізали. Фразу побачили два мільйони людей.'].forEach(function(t){cap.appendChild(el('p',null,t))});
+cap.appendChild(el('p','small','На карті пам’яті проявився клуб.'));$('flashOk').hidden=false}
+$('flashSkip').onclick=reveal;
+$('flashOk').onclick=function(){var f=$('flash');f.classList.remove('on');later(function(){f.hidden=true;var cap=$('cap');while(cap.children.length>1)cap.lastChild.remove()},1200);F.flash=1;drawHome();check()};
+
+function finish(){if(F.ended)return;F.ended=1;clearTimeout(stuckT);var s=Math.round((Date.now()-t0)/1000);$('endTime').textContent=Math.floor(s/60)+' хв '+(s%60)+' с';$('endHints').textContent=hints;$('toasts').replaceChildren();show('end')}
+
+function finish1(){if(F.end1||dev!=='phone')return;F.end1=1;clearTimeout(stuckT);var s=Math.round((Date.now()-t0)/1000);$('e1Time').textContent=Math.floor(s/60)+' хв '+(s%60)+' с';$('e1Hints').textContent=hints;$('toasts').replaceChildren();show('end1')}
+$('go2').onclick=function(){show('bridge')};
+$('bootSkip').onclick=function(){bootEnd()};
+$('startBtn').onclick=function(){t0=Date.now();show('bag')};
+$('bagBtn').onclick=function(){C.sonya.reply=BA;setDev('phone');show('home');F.un_sonya=1;drawHome();check();later(function(){toast('Соня','блін. тобі віддали телефон',function(){openChat('sonya')})},900)};
+$('bridgeBtn').onclick=function(){bootSeq()};
+$('lform').onsubmit=function(e){e.preventDefault();var v=$('lpw').value.trim().toLowerCase().replace(/ё/g,'е').replace(/['’ʼ`]/g,'');
+if(['соломенка','соломянка','solomenka','solomyanka','соломенский','соломянский'].indexOf(v)>=0){enterLaptop()}
+else{hints++;$('lerr').textContent=hints<2?'Не підходить. Згадай, де ти живеш.':'Підказка: район Києва на літеру С. Він був у застосунку «Вжух» і в описі речей.'}};
+function enterLaptop(){show('home');drawHome();check();if(!F.mamaL){F.mamaL=1;later(function(){addMsg('mama',[['them','Синочку, ноут я лишила на посту в медсестри. Тобі передали?','14:50']])},3500)}}
+$('lhelp').onclick=function(){hints++;$('lerr').textContent='Район з опису речей і з застосунку «Вжух»: Солом’янка.'};
+function resetAll(){timers.forEach(clearTimeout);timers=[];bootT.forEach(clearTimeout);F={};hints=0;hl=0;lastStep='';feedIdx=0;albFail=0;C.sonya.reply=null;C.sonya.msgs.length=12;C.mama.msgs.length=9;$('lpw').value='';$('lerr').textContent='';setDev('phone');show('title')}
+$('again').onclick=resetAll;$('again1').onclick=resetAll;
+
+
+var AU=false,NT=[],auWhere='';
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+try{NT=JSON.parse(ls('pomni_notes')||'[]')||[]}catch(e){NT=[]}
+function auSet(on,keep){AU=on;if(!keep)ls('pomni_au2',on?'on':'off');$('auBar').hidden=!on;$('frame').dataset.au=on?'1':'0';$('auOn').textContent=on?'Режим автора включён. Выключить':'Включить режим автора'}
+function where(){if(!$('ad').hidden)return'Реклама «Вжух»';if(!$('flash').hidden)return'Вспышка: батл';
+var N={title:'Титульный экран',bag:'Опись вещей',bridge:'Переход на ноутбук',llock:'Пароль ноутбука',end:'Финал главы 2',end1:'Финал главы 1',boot:'Загрузка ноутбука'};if(stage!=='home')return N[stage]||stage;
+return(dev==='phone'?'Телефон':'Ноутбук')+' / '+($('win').hidden?'главный экран':stack.map(function(x){return x.t}).join(' › '))+' (шаг: '+step().g+')'}
+function saveNT(){ls('pomni_notes',JSON.stringify(NT))}
+function ntText(){return'Заметки по прототипу «Помни», глава 1\n\n'+NT.map(function(n,i){return(i+1)+'. ['+n.w+']\n'+n.t}).join('\n\n')}
+function goHome(){stack=[];$('win').hidden=true;drawHome();check()}
+function toLaptop(){F.chat_sonya=F.ad=F.comm=F.q2=F.tags=F.flash=F.web_shaurma=F.album=F.vzhuh=F.q1=F.laptop=F.end1=1;$('toasts').replaceChildren();bootT.forEach(clearTimeout);setDev('laptop');enterLaptop()}
+function skip(){if(!t0)t0=Date.now();
+if(!$('ad').hidden){$('adOk').click();return}
+if(!$('flash').hidden){reveal();$('flashOk').click();return}
+if(stage==='title'){$('startBtn').click();return}if(stage==='bag'){$('bagBtn').click();return}if(stage==='bridge'){$('bridgeBtn').click();return}if(stage==='llock'){enterLaptop();return}if(stage==='end1'){$('go2').click();return}if(stage==='boot'){bootEnd();return}if(stage==='end')return;
+var id=step().id;
+if(id==='p1')F.chat_sonya=1;else if(id==='p2')F.ad=1;else if(id==='p3')F.comm=1;else if(id==='p3b'){F.q2=1;F.flash=1}else if(id==='p4')F.tags=1;else if(id==='p5')F.web_shaurma=1;else if(id==='p6')F.album=1;else if(id==='p7')F.vzhuh=1;else if(id==='p8'){F.q1=1;F.laptop=1;goHome();finish1();return}else if(id==='p9'){finish1();return}
+else if(id==='doc')F.doc=1;else if(id==='lk')F.lockSeen=1;else if(id==='bpm')F.open=1;else if(id==='n1')F.old1=1;else if(id==='fl'){F.q2=1;F.flash=1}else if(id==='n4')F.old4=1;else if(id==='nm')F.nemo=1;
+else if(id==='w'){F.q3=1;F.ask=1;C.sonya.reply=BC}else{finish();return}
+goHome()}
+function jump(k){if(!t0)t0=Date.now();if(k==='laptop'){toLaptop()}else if(k==='flash'){F.chat_sonya=F.ad=F.comm=F.q2=1;delete F.flash;if(stage!=='home'||dev!=='phone'){setDev('phone');show('home')}goHome();startFlash()}else{toLaptop();finish()}}
+function auDraw(){var b=$('auB');b.replaceChildren();
+b.appendChild(el('p','small','Сейчас: '+auWhere));
+var sk=el('button','btn','Пропустить этот шаг');sk.onclick=function(){$('au').hidden=true;skip()};b.appendChild(sk);
+var j=el('div','jump');[['К ноутбуку','laptop'],['К вспышке','flash'],['К финалу','end']].forEach(function(x){var q=el('button',null,x[0]);q.onclick=function(){$('au').hidden=true;jump(x[1])};j.appendChild(q)});b.appendChild(j);
+var lab=el('label','small','Заметка к этому месту');lab.htmlFor='auTx';b.appendChild(lab);
+var tx=el('textarea');tx.id='auTx';tx.placeholder='Что тут поправить или додумать';b.appendChild(tx);
+var er=el('div','err');b.appendChild(er);
+var sv=el('button','btn ghost','Сохранить заметку');sv.onclick=function(){var v=tx.value.trim();if(!v){er.textContent='Сначала напиши заметку.';return}NT.push({w:auWhere,t:v});saveNT();auDraw()};b.appendChild(sv);
+b.appendChild(el('p','small','Сохранено заметок: '+NT.length+'. Их можно править прямо в списке.'));
+NT.forEach(function(n,i){var c=el('div','nt');c.appendChild(el('p','small',(i+1)+'. '+n.w));var t=el('textarea');t.value=n.t;t.id='nt'+i;t.setAttribute('aria-label','Заметка '+(i+1));t.oninput=function(){n.t=t.value;saveNT()};c.appendChild(t);var d=el('button',null,'Удалить');d.onclick=function(){NT.splice(i,1);saveNT();auDraw()};c.appendChild(d);b.appendChild(c)});
+if(NT.length){var msg=el('div','small');var cp=el('button','btn','Скопировать все заметки');cp.onclick=function(){var T=ntText();function fb(){var a=el('textarea');a.value=T;a.readOnly=true;a.id='ntAll';msg.replaceChildren(el('p','small','Не получилось скопировать само. Выдели текст ниже и скопируй:'),a);a.focus();a.select()}
+try{navigator.clipboard.writeText(T).then(function(){msg.textContent='Скопировано. Вставь в чат с Claude.'},fb)}catch(e){fb()}};b.appendChild(cp);b.appendChild(msg)}
+var off=el('button','btn ghost','Выключить режим автора');off.onclick=function(){auSet(false);$('au').hidden=true};b.appendChild(off)}
+$('auNote').onclick=function(){auWhere=where();auDraw();$('au').hidden=false};
+$('auSkip').onclick=function(){$('au').hidden=true;skip()};
+$('auX').onclick=function(){$('au').hidden=true};
+$('auOn').onclick=function(){auSet(!AU)};
+auSet(ls('pomni_au2')!=='off',true);
+
+function boot(d){if(d&&d.F&&d.stage&&d.stage!=='title'){F=d.F;if(!F.laptop)delete F.q1;if(!F.flash)delete F.q2;delete F.q3;if(F.nemo&&d.stage!=='end')delete F.nemo;hints=d.hints||0;t0=d.t0||Date.now();setDev(d.dev||'phone');if(d.stage==='home'){show('home');drawHome();check()}else show(d.stage)}else{setDev('phone');show('title')}}
+var hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(function(){return{F:F,dev:dev,stage:stage,hints:hints,t0:t0}});
+if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data||{});
+})();
+</script>
+</body>
+</html>
