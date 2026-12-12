@@ -50,6 +50,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
   <div class="pad">
     <h1>По<span>м</span>ни</h1>
     <p>Ты очнулся в больнице и не помнишь шесть недель. Тебе вернули телефон.</p>
+    <button class="btn" id="contBtn" hidden>Продолжить</button>
     <button class="btn" id="startBtn">Начать главу 1</button>
     <p class="small" style="margin:14px 0 0">Прототип на 10–15 минут. Лучше со звуком.</p>
     <button type="button" id="auOn" class="small" style="margin-top:10px;min-height:44px;text-decoration:underline">Режим автора</button>
@@ -275,7 +276,7 @@ input[type=range]{width:100%;accent-color:var(--lamp);height:36px}
     <h2>Ноутбук лежит на тумбочке</h2>
     <p>Соня просила его не открывать. Ты не помнишь, что в нём. Она помнит.</p>
     <div class="card"><h3>Что ты вспомнил и узнал</h3><ul><li>Ты рэпер Тим Соло. Твой голос звучит в рекламе самокатов.</li><li>В 2015 году ты упал на батле. Фраза стала мемом.</li><li>В закрытом альбоме лежат полная таблетница и ночная переписка.</li><li>28 ноября ты взял две шаурмы и самокат. Поездка оборвалась на перекрёстке.</li></ul></div>
-    <div class="card" id="e1Dev" hidden><h3>Возьми ноутбук или планшет</h3><p>Вторая глава идёт на большом экране. Открой там этот адрес:</p><p class="mono" id="e1Url" style="word-break:break-all;color:var(--lamp)"></p><p class="small">Можно продолжить и здесь, на телефоне.</p></div>
+    <div class="card" id="e1Dev" hidden><h3>Возьми ноутбук или планшет</h3><p>Вторая глава идёт на большом экране. Открой там этот адрес:</p><p class="mono" id="e1Url" style="word-break:break-all;color:var(--lamp)"></p><button class="btn ghost" id="e1Copy" type="button">Скопировать ссылку</button><p class="small">Отправь её себе в мессенджер и открой на большом экране. Можно продолжить и здесь, на телефоне.</p></div>
     <div class="card"><h3>Твоё прохождение</h3><p>Время: <b id="e1Time"></b>. Подсказок взято: <b id="e1Hints"></b>.</p></div>
     <p><b>Тестеру.</b> Расскажи автору три вещи:</p>
     <ol><li>Где ты застрял?</li><li>Где стало скучно?</li><li>Хочешь открыть ноутбук?</li></ol>
@@ -371,6 +372,7 @@ input[type=range]{width:100%;accent-color:var(--lamp);height:36px}
 .zname{text-align:center;font-weight:700;margin:0 0 12px}
 .zrow{display:flex;gap:8px;margin:10px 0}.zrow .btn{flex:1}
 #adAi{position:absolute!important;right:10px;bottom:6px;margin:0;font-size:10px;color:rgba(255,255,255,.55);font-family:var(--mono)}
+.stamp{position:absolute;top:64px;left:14px;z-index:3;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:6px 10px;font-family:var(--mono);color:#fff;line-height:1.15;pointer-events:none}.stamp b{display:block;font-size:26px;letter-spacing:.04em}.stamp span{font-size:11px;opacity:.85}
 </style>
 <script>
 (function(){
@@ -498,7 +500,7 @@ var CLIPS=[
 {id:'ad',au:'@vzhuh.kyiv',cap:'Доедешь быстрее, чем подумаешь',tag:'Реклама',likes:'1 204',ad:1,bg:'linear-gradient(180deg,#1d0f4a,#5b2bd0 60%,#c9781d)',ph:'Здесь будет ролик: парень едет на самокате по ночному городу',cm:[['@vzhuh.kyiv','Голос в рекламе: Тим Соло'],['@vzhuh.kyiv','да, это тот самый «шо по биту»']]},
 {id:'cat',au:'@kotiky.ua',cap:'понедельник',likes:'412 тыс.',views:'3,8 млн просмотров',bg:'linear-gradient(180deg,#2a2412,#4a3a18)',ph:'Здесь будет ролик: кот промахивается мимо шкафа',cm:[['@ira_k','это я по жизни']]},
 {id:'news',au:'@kyiv.novyny',cap:'Соломенка: такси сбило пару на самокате. Пострадавший оказался героем старого мема',tag:'29 ноября',likes:'86 тыс.',views:'1,2 млн просмотров',bg:'linear-gradient(180deg,#0f1c2e,#1d3350)',ph:'Здесь будет ролик: ночная улица, мигалки вдалеке, самокат на асфальте. Без резких вспышек',cm:[['@olenka_7','это ж тот самый «шо по биту»!'],['@taxi_kyiv','водителя задержали. а пишут, он вообще не гнал'],['@lesyk','Тим, выздоравливай'],['@marko.d','а кто был за рулём самоката? нигде не пишут']]},
-{id:'meme',key:1,au:'@memoteka',cap:'«Шо по биту» на батле без бита. Легенда 2015 года. Тим, держись',tag:'30 ноября',likes:'214 тыс.',views:'2,1 млн просмотров',bg:'linear-gradient(180deg,#201326,#3a2230)',ph:'Здесь будет ролик: парень обещает соперника «похоронить», замолкает и тихо спрашивает «шо по биту». Соперник отвечает: «бита нет, братан». Кадр обрывается',cm:[['@kyiv_rap','шо по биту — это я, когда спросили, где отчёт'],['@lesyk','батл акапельный. бита нет. он спрашивает про бит. восемь лет ору'],['@dasha.mk','его же после этого в рекламу самокатов взяли. «шо по биту? погнали»'],['@nata.vin','а что с ним тогда было? он же упал, там за кадром слышно'],['@podval_battle','в ролик не вошло. говорят, вызывали скорую'],['@granit_mc','бита до сих пор нет, братан. поправляйся, реванш за мной']]},
+{id:'meme',key:1,au:'@memoteka',stamp:['2015','архив · 8 лет назад'],cap:'«Шо по биту» на батле без бита. Легенда 2015 года. Тим, держись',tag:'30 ноября',likes:'214 тыс.',views:'2,1 млн просмотров',bg:'linear-gradient(180deg,#201326,#3a2230)',ph:'Здесь будет ролик: парень обещает соперника «похоронить», замолкает и тихо спрашивает «шо по биту». Соперник отвечает: «бита нет, братан». Кадр обрывается',cm:[['@kyiv_rap','шо по биту — это я, когда спросили, где отчёт'],['@lesyk','батл акапельный. бита нет. он спрашивает про бит. восемь лет ору'],['@dasha.mk','его же после этого в рекламу самокатов взяли. «шо по биту? погнали»'],['@nata.vin','а что с ним тогда было? он же упал, там за кадром слышно'],['@podval_battle','в ролик не вошло. говорят, вызывали скорую'],['@granit_mc','бита до сих пор нет, братан. поправляйся, реванш за мной']]},
 {id:'shau',au:'@yizha.kyiv',cap:'Как крутят шаурму у рынка на Соломенке',likes:'17 тыс.',views:'240 тыс. просмотров',bg:'linear-gradient(180deg,#2e1a0c,#57300f)',ph:'Здесь будет ролик: руки заворачивают шаурму',cm:[['@tim.solo','пять звёзд. единственное стабильное в моей жизни']]},
 {id:'rmx',au:'@office.humor',cap:'Когда на собеседовании спросили про слабые стороны',likes:'38 тыс.',views:'410 тыс. просмотров',bg:'linear-gradient(180deg,#10261f,#1e3a35)',ph:'Здесь будет ролик: кадр из мема с зумом и подписью',cm:[['@hr_olya','взяли бы сразу']]},
 {id:'granit',au:'@granit_mc',cap:'Финал сезона. Спасибо всем, кто был в зале',likes:'52 тыс.',views:'600 тыс. просмотров',bg:'linear-gradient(180deg,#1c1c22,#34343f)',ph:'Здесь будет ролик: другой рэпер на сцене, полный зал',cm:[['@podval_battle','чемпион'],['@anon_4471','а помнишь, с кого ты начинал?']]},
@@ -509,7 +511,7 @@ var feedIdx=0;
 function openCm(c){if(c.key)F.comm=1;push('Комментарии',function(b){b.appendChild(el('p','small',c.au+' · '+c.cap));c.cm.forEach(function(x){var d=el('div','cm');d.appendChild(el('b',null,x[0]));d.appendChild(document.createTextNode(x[1]));b.appendChild(d)})});check()}
 function feed(b){b.style.cssText='padding:0;display:flex;flex-direction:column;overflow:hidden';var f=el('div','feed');
 CLIPS.forEach(function(c){var s=el('section','clip');s.style.background=c.bg;
-if(c.src){var v=el('video');v.src=c.src;v.loop=true;v.muted=true;v.playsInline=true;v.autoplay=true;s.appendChild(v)}else s.appendChild(el('div','ph',c.ph));
+if(c.src){var v=el('video');v.src=c.src;v.loop=true;v.muted=true;v.playsInline=true;v.autoplay=true;s.appendChild(v)}else if(c.id==='meme'){var mc=document.createElement('canvas');mc.width=360;mc.height=640;mc.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover';s.appendChild(mc);(function(){if(!flImg){flImg=new Image();flImg.src='flash1.jpg'}var f=0,x=mc.getContext('2d');var iv=setInterval(function(){if(!mc.isConnected){clearInterval(iv);return}if(flImg.complete&&flImg.naturalWidth){x.drawImage(flImg,(f%8)*360,Math.floor(f/8)*640,360,640,0,0,360,640);f=(f+1)%42}},125)})()}else s.appendChild(el('div','ph',c.ph));if(c.stamp){var st=el('div','stamp');st.appendChild(el('b',null,c.stamp[0]));st.appendChild(el('span',null,c.stamp[1]));s.appendChild(st)}
 if(c.tag)s.appendChild(el('span','tg',c.tag));
 var side=el('div','side');var lk=el('div');lk.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';lk.appendChild(el('span',null,c.likes));side.appendChild(lk);
 var cb=el('button');cb.innerHTML=IC.msg;cb.appendChild(el('span',null,String(c.cm.length)));cb.setAttribute('aria-label','Комментарии: '+c.cap);cb.onclick=function(){openCm(c)};side.appendChild(cb);s.appendChild(side);
@@ -771,6 +773,14 @@ $('auX').onclick=function(){$('au').hidden=true};
 $('auOn').onclick=function(){auSet(!AU)};
 if(/^https?:/.test(location.protocol)&&!/claude/.test(location.host)){$('e1Dev').hidden=false;$('e1Url').textContent=location.host+location.pathname.replace(/index\.html$/,'')+'#2'}
 if(location.hash==='#2'){F.chat_sonya=F.ad=F.comm=F.q2=F.tags=F.flash=F.web_shaurma=F.album=F.vzhuh=F.q1=F.laptop=F.end1=1;t0=Date.now();setTimeout(function(){show('bridge')},50)}
+var SK='pomni_save2';
+function saveG(){if(stage==='title'||stage==='bag'||!t0)return;var f={};for(var k in F){if(!/^(q1|q2|q3|znote|mamaL|ask)$/.test(k))f[k]=F[k]}ls(SK,JSON.stringify({F:f,dev:dev,ch2:!!F.end1,t:Date.now()-t0,h:hints}))}
+setInterval(saveG,1500);
+function loadG(){var d=null;try{d=JSON.parse(ls(SK)||'null')}catch(e){}return d&&d.F?d:null}
+function resumeG(d){F=d.F;hints=d.h||0;t0=Date.now()-(d.t||0);if(F.replied)C.sonya.reply=null;if(F.katya)C.katya.reply=null;if(d.ch2||d.dev==='laptop'){F.end1=1;show('bridge')}else{setDev('phone');show('home');drawHome();check()}}
+(function(){var d=loadG();if(d&&location.hash!=='#2'){var c=$('contBtn');c.hidden=false;c.onclick=function(){resumeG(d)};$('startBtn').className='btn ghost';$('startBtn').textContent='Начать сначала'}})();
+$('startBtn').addEventListener('click',function(){ls(SK,'')});
+$('e1Copy').onclick=function(){var u=location.origin+location.pathname.replace(/index\.html$/,'')+'#2',b=this;function ok(){b.textContent='Скопировано'}function fb(){var a=document.createElement('textarea');a.value=u;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}document.body.removeChild(a)}if(navigator.share){navigator.share({url:u}).catch(function(){})}else if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,fb);else fb()};
 auSet(ls('pomni_au2')==='on',true);$('auOn').hidden=!AU;(function(){var n=0,t=0,h=document.querySelector('#title h1');h.onclick=function(){var w=Date.now();n=(w-t<700)?n+1:1;t=w;if(n>=5){n=0;auSet(!AU);$('auOn').hidden=!AU}}})();
 
 function boot(d){if(d&&d.F&&d.stage&&d.stage!=='title'){F=d.F;if(!F.laptop)delete F.q1;if(!F.flash)delete F.q2;delete F.q3;if(F.nemo&&d.stage!=='end')delete F.nemo;hints=d.hints||0;t0=d.t0||Date.now();setDev(d.dev||'phone');if(d.stage==='home'){show('home');drawHome();check()}else show(d.stage)}else{setDev('phone');show('title')}}
