@@ -13,5 +13,15 @@
   "id": "test_mama",
   "voice": "mama",
   "text": "Синочку, я в суботу приїду. Соня каже, тобі вже краще. Люблю."
+ },
+ {
+  "id": "test_granit_a",
+  "voice": "granit",
+  "text": "[deadpan] Бі́та нема, братан."
+ },
+ {
+  "id": "test_granit_b",
+  "voice": "granit",
+  "text": "[chuckles] Бі́ту нема, братан. [short pause] Нема бі́ту."
  }
 ]
