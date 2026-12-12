@@ -1,7 +1,11 @@
 {
- "time": "2026-12-12 09:45 UTC",
+ "time": "2026-12-12 13:00 UTC",
  "key_present": true,
  "done": [
+  "clone_mama",
+  "clone_dom"
+ ],
+ "skipped": [
   "test_sonya",
   "test_granit",
   "test_mama",
@@ -12,9 +16,7 @@
   "test2_granit_liam",
   "test2_timur_liam",
   "test2_granit_charlie",
-  "test2_timur_charlie"
- ],
- "skipped": [
+  "test2_timur_charlie",
   "timur_rec1",
   "timur_rec2",
   "timur_rec3",
