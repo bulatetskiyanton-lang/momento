@@ -51,7 +51,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
     <h1>По<span>м</span>ни</h1>
     <p>Ты очнулся в больнице и не помнишь шесть недель. Тебе вернули телефон.</p>
     <button class="btn" id="startBtn">Начать главу 1</button>
-    <p class="small" style="margin:14px 0 0">Прототип на 10–15 минут. Тексты черновые, картинок пока нет.</p>
+    <p class="small" style="margin:14px 0 0">Прототип на 10–15 минут. Лучше со звуком.</p>
     <button type="button" id="auOn" class="small" style="margin-top:10px;min-height:44px;text-decoration:underline">Режим автора</button>
   </div>
 </section>
@@ -275,6 +275,7 @@ input[type=range]{width:100%;accent-color:var(--lamp);height:36px}
     <h2>Ноутбук лежит на тумбочке</h2>
     <p>Соня просила его не открывать. Ты не помнишь, что в нём. Она помнит.</p>
     <div class="card"><h3>Что ты вспомнил и узнал</h3><ul><li>Ты рэпер Тим Соло. Твой голос звучит в рекламе самокатов.</li><li>В 2015 году ты упал на батле. Фраза стала мемом.</li><li>В закрытом альбоме лежат полная таблетница и ночная переписка.</li><li>28 ноября ты взял две шаурмы и самокат. Поездка оборвалась на перекрёстке.</li></ul></div>
+    <div class="card" id="e1Dev" hidden><h3>Возьми ноутбук или планшет</h3><p>Вторая глава идёт на большом экране. Открой там этот адрес:</p><p class="mono" id="e1Url" style="word-break:break-all;color:var(--lamp)"></p><p class="small">Можно продолжить и здесь, на телефоне.</p></div>
     <div class="card"><h3>Твоё прохождение</h3><p>Время: <b id="e1Time"></b>. Подсказок взято: <b id="e1Hints"></b>.</p></div>
     <p><b>Тестеру.</b> Расскажи автору три вещи:</p>
     <ol><li>Где ты застрял?</li><li>Где стало скучно?</li><li>Хочешь открыть ноутбук?</li></ol>
@@ -768,7 +769,9 @@ $('auNote').onclick=function(){auWhere=where();auDraw();$('au').hidden=false};
 $('auSkip').onclick=function(){$('au').hidden=true;skip()};
 $('auX').onclick=function(){$('au').hidden=true};
 $('auOn').onclick=function(){auSet(!AU)};
-auSet(ls('pomni_au2')!=='off',true);
+if(/^https?:/.test(location.protocol)&&!/claude/.test(location.host)){$('e1Dev').hidden=false;$('e1Url').textContent=location.host+location.pathname.replace(/index\.html$/,'')+'#2'}
+if(location.hash==='#2'){F.chat_sonya=F.ad=F.comm=F.q2=F.tags=F.flash=F.web_shaurma=F.album=F.vzhuh=F.q1=F.laptop=F.end1=1;t0=Date.now();setTimeout(function(){show('bridge')},50)}
+auSet(ls('pomni_au2')==='on',true);$('auOn').hidden=!AU;(function(){var n=0,t=0,h=document.querySelector('#title h1');h.onclick=function(){var w=Date.now();n=(w-t<700)?n+1:1;t=w;if(n>=5){n=0;auSet(!AU);$('auOn').hidden=!AU}}})();
 
 function boot(d){if(d&&d.F&&d.stage&&d.stage!=='title'){F=d.F;if(!F.laptop)delete F.q1;if(!F.flash)delete F.q2;delete F.q3;if(F.nemo&&d.stage!=='end')delete F.nemo;hints=d.hints||0;t0=d.t0||Date.now();setDev(d.dev||'phone');if(d.stage==='home'){show('home');drawHome();check()}else show(d.stage)}else{setDev('phone');show('title')}}
 var hot=window.claude&&window.claude.hot;

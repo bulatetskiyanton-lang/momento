@@ -3,7 +3,7 @@ import json, os, sys, urllib.request, urllib.error, time
 KEY = os.environ.get('ELEVENLABS_API_KEY', '').strip()
 API = 'https://api.elevenlabs.io'
 D = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(D, '..', 'audio', 'voice')
+OUT = os.path.join(D, '..', 'public', 'audio', 'voice')
 status = {'time': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()), 'key_present': bool(KEY), 'done': [], 'skipped': [], 'errors': []}
 
 def call(path, body=None):
