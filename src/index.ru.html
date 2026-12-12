@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Помни: глава 1</title>
 <meta name="claude:search" content="Играбельный прототип первой главы детективной игры «Помни». Игрок листает телефон и ноутбук рэпера, который потерял память после аварии: читает чаты, настукивает ритм как пароль, тянет ползунок версий в заметках и проявляет воспоминание пальцем. Тёмный ночной интерфейс с янтарным акцентом, похож на игры-симуляторы чужого компьютера вроде KNOT и Her Story.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,7 +12,7 @@
 --night:#070c1a;--panel:#111a2c;--panel2:#18233a;--ink:#eef0f6;--dim:#8f98b3;--lamp:#b8e62e;--lampink:#16210a;--warn:#ff7a6b;--blue:#3b82f6;--line:rgba(255,255,255,.1);
 --display:'Unbounded','Arial Black',sans-serif;--body:'Golos Text',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;color-scheme:dark}
 *{box-sizing:border-box}
-html,body{height:100%;margin:0}
+html,body{height:100%;margin:0;touch-action:manipulation;overscroll-behavior:none}
 body{background:#070a12;color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--lamp);outline-offset:2px}
@@ -282,10 +282,9 @@ input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;bac
     <p>Сообщение от Н. написано за полчаса до аварии. С твоего второго номера.</p>
     <div class="card"><h3>Что ты вспомнил и узнал</h3><ul><li>Ты рэпер Тим Соло. Твой голос звучит в рекламе самокатов.</li><li>В 2015 году ты упал на батле. Фраза стала мемом.</li><li>В закрытом альбоме лежат полная таблетница и ночная переписка.</li><li>28 ноября ты взял две шаурмы и самокат. Поездка оборвалась на перекрёстке.</li></ul></div>
     <div class="card"><h3>Твоё прохождение</h3><p>Время: <b id="e1Time"></b>. Подсказок взято: <b id="e1Hints"></b>.</p></div>
-    <p><b>Тестеру.</b> Расскажи автору три вещи:</p>
-    <ol><li>Где ты застрял?</li><li>Где стало скучно?</li><li>Хочешь открыть ноутбук?</li></ol>
     <button class="btn" id="go2" type="button">Открыть ноутбук</button>
     <div class="card" id="e1Dev" hidden><h3>Есть рядом ноутбук или планшет?</h3><p>На большом экране вторая глава удобнее. Это не обязательно. Адрес:</p><p class="mono" id="e1Url" style="word-break:break-all;color:var(--lamp)"></p><button class="btn ghost" id="e1Copy" type="button">Скопировать ссылку</button><p class="small">Отправь её себе в мессенджер и открой там.</p></div>
+    <div class="card fb"><h3>Скажи автору, как тебе</h3><p class="small">Где застряла или застрял? Где стало скучно? Хочется дальше? Нажми микрофон на клавиатуре и просто наговори.</p><textarea class="fbT" rows="4" placeholder="Говори или пиши сюда"></textarea><button class="btn fbSend" type="button">Отправить автору</button><p class="small fbOk" hidden>Текст скопирован. Вставь его в сообщение автору.</p></div>
     <button class="btn ghost" id="again1" type="button" style="margin-top:10px">Пройти заново</button>
   </div>
 </section>
@@ -308,8 +307,7 @@ input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;bac
     <p>Ни контакта, ни чата. Только закрытый проект с его именем и Соня, которая знает, что ты открыл папку.</p>
     <div class="card"><h3>Что дальше</h3><p>Во второй главе пока нет своей вспышки памяти и галереи с лупой. Это черновик из первой версии прототипа.</p></div>
     <div class="card"><h3>Твоё прохождение</h3><p>Время: <b id="endTime"></b>. Подсказок взято: <b id="endHints"></b>.</p></div>
-    <p><b>Тестеру.</b> Расскажи автору три вещи:</p>
-    <ol><li>Где ты застрял?</li><li>Где стало скучно?</li><li>Хочешь вторую главу?</li></ol>
+    <div class="card fb"><h3>Скажи автору, как тебе</h3><p class="small">Где застряла или застрял? Где стало скучно? Хочется дальше? Нажми микрофон на клавиатуре и просто наговори.</p><textarea class="fbT" rows="4" placeholder="Говори или пиши сюда"></textarea><button class="btn fbSend" type="button">Отправить автору</button><p class="small fbOk" hidden>Текст скопирован. Вставь его в сообщение автору.</p></div>
     <button class="btn ghost" id="again">Пройти заново</button>
   </div>
 </section>
@@ -381,6 +379,9 @@ input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;bac
 .cmpv{position:absolute;left:12px;right:84px;top:132px;z-index:3;text-align:left;background:rgba(0,0,0,.62);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:9px 11px;font-size:13.5px;line-height:1.3;color:#fff}.cmpv span{display:block;margin-top:5px;color:var(--lamp);font-size:12.5px}
 @keyframes cpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}.pulse{animation:cpulse 1.6s ease-in-out infinite;outline:2px solid var(--lamp);outline-offset:2px;border-radius:14px}
 @media (prefers-reduced-motion:reduce){.pulse{animation:none}}
+.fbT{width:100%;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink);font:inherit;padding:10px 12px;margin:6px 0 10px;resize:vertical}
+#rotB{position:absolute;left:14px;right:14px;bottom:204px;z-index:30;background:var(--lamp);color:var(--lampink);border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;font-size:14px;line-height:1.25;font-weight:600}
+#rotB button{flex:none;background:var(--lampink);color:var(--lamp);border-radius:10px;padding:9px 11px;font-size:13px;min-height:40px}
 </style>
 <script>
 (function(){
@@ -668,7 +669,7 @@ if(dev==='phone'){
  if(!F.ad)return{id:'p2',g:'Посмотри, что ты обычно смотрел в телефоне.',h:'Открой приложение «Клипы» на главном экране.',t:'Клипы'};
  if(!F.comm)return{id:'p3',g:'Листай ленту. Один ролик там про тебя.',h:'В «Клипах» листай вниз. Четвёртый ролик называется «Шо по биту». Нажми кнопку комментариев справа от него.',t:'Клипы'};
  if(!F.flash)return{id:'p3b',g:'У тебя был свой канал. Там ты сам разбирал тот вечер.',h:'Открой приложение «Канал», выпуск «Разбираю свой батл по шагам». Порядок: вышел, пообещал, завис, спросил.',t:'Канал'};
- if(!F.tags)return{id:'p4',g:'Кто ты для других людей?',h:'Открой синее приложение «GetTag».',t:'GetTag'};
+ if(!F.tags)return{id:'p4',g:'Кто ты для других людей?',h:'Открой приложение «GetTag» на главном экране.',t:'GetTag'};
  if(!F.web_shaurma)return{id:'p5',g:'Что ты делал 28 ноября? Начни с заметок.',h:'Открой «Заметки», «Рейтинг шаурмы», нажми «Показать на карте», потом точку «Шаурма возле студии» и «Открыть отзывы».',t:'Заметки'};
  if(!F.album)return{id:'p6',g:'В галерее есть закрытый альбом.',h:'Открой «Галерею», альбом «Скрытое». Код записан в заметке «пароли»: год твоего позора.',a:'Код 2015. Это год батла из ролика с мемом.',t:'Галерея'};
  if(!F.vzhuh)return{id:'p7',g:'Куда ты ехал в ту ночь?',h:'Открой приложение «Вжух» на главном экране.',t:'Вжух'};
@@ -736,7 +737,7 @@ $('bridgeBtn').onclick=function(){bootSeq()};
 $('lform').onsubmit=function(e){e.preventDefault();var v=$('lpw').value.trim().toLowerCase().replace(/ё/g,'е').replace(/['’ʼ`]/g,'');
 if(['соломенка','соломянка','solomenka','solomyanka','соломенский','соломянский'].indexOf(v)>=0){enterLaptop()}
 else{hints++;$('lerr').textContent=hints<2?'Не подходит. Вспомни, где ты живёшь.':'Подсказка: район Киева на букву С. Он был в приложении «Вжух» и в описи вещей.'}};
-function enterLaptop(){show('home');drawHome();check();if(!F.mamaL){F.mamaL=1;later(function(){addMsg('mama',[['them','Сыночек, ноут я оставила на посту у медсестры. Тебе передали?','14:50']])},3500)}}
+function enterLaptop(){F.lapOn=1;show('home');drawHome();check();setTimeout(orient,30);if(!F.mamaL){F.mamaL=1;later(function(){addMsg('mama',[['them','Сыночек, ноут я оставила на посту у медсестры. Тебе передали?','14:50']])},3500)}}
 $('lhelp').onclick=function(){hints++;$('lerr').textContent='Район из описи вещей и из приложения «Вжух»: Соломенка.'};
 function resetAll(){timers.forEach(clearTimeout);timers=[];bootT.forEach(clearTimeout);F={};hints=0;hl=0;lastStep='';feedIdx=0;albFail=0;C.sonya.reply=null;C.sonya.msgs.length=12;C.mama.msgs.length=9;$('lpw').value='';$('lerr').textContent='';setDev('phone');show('title')}
 $('again').onclick=resetAll;$('again1').onclick=resetAll;
@@ -782,6 +783,12 @@ $('auX').onclick=function(){$('au').hidden=true};
 $('auOn').onclick=function(){auSet(!AU)};
 if(/^https?:/.test(location.protocol)&&!/claude/.test(location.host)){$('e1Dev').hidden=false;$('e1Url').textContent=location.host+location.pathname.replace(/index\.html$/,'')+'#2'}
 if(location.hash==='#2'){F.chat_sonya=F.ad=F.comm=F.q2=F.tags=F.flash=F.web_shaurma=F.album=F.vzhuh=F.q1=F.laptop=F.end1=1;t0=Date.now();setTimeout(function(){show('bridge')},50)}
+function isTouch(){return ('ontouchstart' in window)||(window.matchMedia&&matchMedia('(pointer:coarse)').matches)}
+function rotBar(){var b=$('rotB');if(!b){b=el('div');b.id='rotB';b.appendChild(el('span',null,'Ноутбук рядом. Поверни телефон набок, чтобы открыть его.'));var x=el('button',null,'Открыть здесь');x.type='button';x.onclick=function(){F.noRot=1;setDev('laptop');goHome();rotBar()};b.appendChild(x);$('frame').appendChild(b)}b.hidden=!(F.lapOn&&!F.noRot&&dev==='phone'&&stage==='home')}
+function orient(){if(!F.lapOn||F.noRot||!isTouch()||stage!=='home'){if($('rotB'))rotBar();return}var want=window.innerWidth>window.innerHeight?'laptop':'phone';if(want!==dev){setDev(want);goHome()}rotBar()}
+window.addEventListener('resize',function(){setTimeout(orient,60)});window.addEventListener('orientationchange',function(){setTimeout(orient,250)});
+document.addEventListener('gesturestart',function(e){e.preventDefault()});document.addEventListener('dblclick',function(e){e.preventDefault()});
+Array.prototype.forEach.call(document.querySelectorAll('.fb'),function(c){var t=c.querySelector('.fbT'),b=c.querySelector('.fbSend'),ok=c.querySelector('.fbOk');b.onclick=function(){var ms=t0?Math.round((Date.now()-t0)/60000):0,txt='Пам’ятай, відгук\n'+(t.value.trim()||'(без тексту)')+'\n\n'+'час: '+ms+' хв, підказок: '+hints+', розділ: '+(F.end1?2:1)+', жаба: '+(F.zname||'нема');function cp(){var a=document.createElement('textarea');a.value=txt;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a);ok.hidden=false}if(navigator.share){navigator.share({text:txt}).catch(function(){cp()})}else if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(function(){ok.hidden=false},cp);else cp()}});
 var SK='pomni_save2';
 function saveG(){if(stage==='title'||stage==='bag'||!t0)return;var f={};for(var k in F){if(!/^(q1|q2|q3|znote|mamaL|ask)$/.test(k))f[k]=F[k]}ls(SK,JSON.stringify({F:f,dev:dev,ch2:!!F.end1,t:Date.now()-t0,h:hints}))}
 setInterval(saveG,1500);
