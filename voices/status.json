@@ -1,7 +1,20 @@
 {
- "time": "2026-12-12 09:32 UTC",
+ "time": "2026-12-12 09:45 UTC",
  "key_present": true,
  "done": [
+  "test_sonya",
+  "test_granit",
+  "test_mama",
+  "test_granit_a",
+  "test_granit_b",
+  "test2_granit_will",
+  "test2_timur_will",
+  "test2_granit_liam",
+  "test2_timur_liam",
+  "test2_granit_charlie",
+  "test2_timur_charlie"
+ ],
+ "skipped": [
   "timur_rec1",
   "timur_rec2",
   "timur_rec3",
@@ -20,19 +33,6 @@
   "guest_2",
   "sfx_laugh",
   "sfx_murmur"
- ],
- "skipped": [
-  "test_sonya",
-  "test_granit",
-  "test_mama",
-  "test_granit_a",
-  "test_granit_b",
-  "test2_granit_will",
-  "test2_timur_will",
-  "test2_granit_liam",
-  "test2_timur_liam",
-  "test2_granit_charlie",
-  "test2_timur_charlie"
  ],
  "errors": []
 }
