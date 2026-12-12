@@ -382,6 +382,10 @@ input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;bac
 .fbT{width:100%;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink);font:inherit;padding:10px 12px;margin:6px 0 10px;resize:vertical}
 #rotB{position:absolute;left:14px;right:14px;bottom:204px;z-index:30;background:var(--lamp);color:var(--lampink);border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;font-size:14px;line-height:1.25;font-weight:600}
 #rotB button{flex:none;background:var(--lampink);color:var(--lamp);border-radius:10px;padding:9px 11px;font-size:13px;min-height:40px}
+input:not([type=range]):not([type=checkbox]),textarea{width:100%;min-height:54px;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(184,230,46,.6);background:#101a36;color:var(--ink);font:inherit;font-size:17px;margin:0 0 10px;-webkit-appearance:none;appearance:none}
+input::placeholder,textarea::placeholder{color:#93a0c2;opacity:1}
+input:not([type=range]):focus,textarea:focus{outline:2px solid var(--lamp);outline-offset:1px;border-color:var(--lamp)}
+.inlab{display:block;font-size:13px;color:var(--lamp);margin:10px 2px 6px;font-weight:600}
 </style>
 <script>
 (function(){
@@ -409,7 +413,7 @@ var NOTES=[
 {t:'если станет страшно',ch:1,now:'ничего страшного не было\nты просто устал',old:'',cut:'спроси немо. он знает, что было в ту ночь'}
 ];
 
-function toast(title,text,fn){var b=el('button','toast');b.appendChild(el('b',null,title));b.appendChild(el('span',null,text));b.onclick=function(){b.remove();if(fn&&stage==='home')fn()};$('toasts').appendChild(b);later(function(){b.remove()},7000)}
+function toast(title,text,fn){var b=el('button','toast');b.appendChild(el('b',null,title));b.appendChild(el('span',null,text));b.onclick=function(){b.remove();if(fn&&stage==='home')fn()};$('toasts').appendChild(b);later(function(){b.remove()},4500)}
 function addMsg(id,arr,quiet){arr.forEach(function(m){C[id].msgs.push(m)});if(quiet){if(!$('win').hidden)render();return}F['un_'+id]=1;var last=arr[arr.length-1];toast(C[id].name,last[1],function(){stack=[];openChat(id)});if(stage==='home'&&$('win').hidden)drawHome();else if(!$('win').hidden)render()}
 
 function push(title,fn){stack.push({t:title,fn:fn});render()}
@@ -503,7 +507,7 @@ function zhFlies(){var n=0;['ad','comm','flash','tags','web_shaurma','album','vz
 function zhabaChat(){F.zh=1;push('Жабка',function(b){var lvl=Math.min(4,Math.floor((F.zfed||0)/2)),pic=el('div','zpic',lvl===4?'🐸👑':'🐸');pic.style.fontSize=(56+lvl*16)+'px';b.appendChild(pic);
 b.appendChild(el('p','zname',F.zname?F.zname:'Жабка'));
 b.appendChild(card('Жабий бот',['Серия: 212 дней подряд. Оборвалась 28 ноября.',F.zname?'Она тебя узнала.':'Жабка скучала. Напомни, как её зовут?']));
-if(!F.zname){var f=el('form'),inp=el('input');inp.id='zin';inp.maxLength=20;inp.placeholder='Имя жабы';f.appendChild(inp);var ok=el('button','btn','Вспомнить');ok.type='submit';f.appendChild(ok);f.onsubmit=function(e){e.preventDefault();var v=inp.value.trim();if(!v)return;F.zname=v.slice(0,20);try{localStorage.setItem('pomni_zh',F.zname)}catch(err){}render()};b.appendChild(f)}
+if(!F.zname){var f=el('form'),inp=el('input');inp.id='zin';inp.type='text';inp.setAttribute('autocomplete','off');f.appendChild(el('label','inlab','Напиши имя жабы сюда'));inp.maxLength=20;inp.placeholder='Имя жабы';f.appendChild(inp);var ok=el('button','btn','Вспомнить');ok.type='submit';f.appendChild(ok);f.onsubmit=function(e){e.preventDefault();var v=inp.value.trim();if(!v)return;F.zname=v.slice(0,20);try{localStorage.setItem('pomni_zh',F.zname)}catch(err){}render()};b.appendChild(f)}
 else{var m=zhFlies(),rw=el('div','zrow'),fd=el('button','btn','Покормить'),pt=el('button','btn ghost','Погладить'),out=el('p','small',m>0?'Мух в запасе: '+m:'Мух нет. Они появляются, когда ты что-то вспоминаешь.');
 fd.onclick=function(){if(zhFlies()>0){F.zfed=(F.zfed||0)+1;render()}};pt.onclick=function(){out.textContent='Ква.'};rw.appendChild(fd);rw.appendChild(pt);b.appendChild(rw);b.appendChild(out);b.appendChild(el('p','small','Уровень: '+(lvl+1)+' из 5'))}})}
 var CLIPS=[
