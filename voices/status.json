@@ -1,20 +1,38 @@
 {
- "time": "2026-12-12 09:29 UTC",
+ "time": "2026-12-12 09:32 UTC",
  "key_present": true,
  "done": [
-  "test2_granit_will",
-  "test2_timur_will",
-  "test2_granit_liam",
-  "test2_timur_liam",
-  "test2_granit_charlie",
-  "test2_timur_charlie"
+  "timur_rec1",
+  "timur_rec2",
+  "timur_rec3",
+  "timur_battle1",
+  "timur_battle2",
+  "timur_show",
+  "timur_podcast",
+  "sonya_1",
+  "sonya_2",
+  "mama_1",
+  "granit_battle",
+  "granit_voice",
+  "news_1",
+  "brand_1",
+  "guest_1",
+  "guest_2",
+  "sfx_laugh",
+  "sfx_murmur"
  ],
  "skipped": [
   "test_sonya",
   "test_granit",
   "test_mama",
   "test_granit_a",
-  "test_granit_b"
+  "test_granit_b",
+  "test2_granit_will",
+  "test2_timur_will",
+  "test2_granit_liam",
+  "test2_timur_liam",
+  "test2_granit_charlie",
+  "test2_timur_charlie"
  ],
  "errors": []
 }
