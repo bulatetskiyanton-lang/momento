@@ -163,10 +163,23 @@ input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;bac
   <div class="pad" style="margin-top:auto">
     <p class="small mono">Медсестра занесла сумку</p>
     <h2 style="font-family:var(--display);font-weight:500;font-size:20px;margin:0 0 14px">Ноутбук у тебя в палате</h2>
-    <div class="opt"><div class="qr" aria-hidden="true"></div><b>Открыть на компьютере</b><span class="small">На большом экране студия и монтаж удобнее. В игре здесь будет код: наводишь камеру телефона и продолжаешь с того же места.</span><p class="small" style="margin:8px 0 0;clear:both"><span class="tag">макет, в прототипе не работает</span></p></div>
-    <div class="opt"><b>Напомнить вечером</b><span class="small">Соня напишет в телеграме, когда будешь дома.</span><p class="small" style="margin:8px 0 0"><span class="tag">макет, в прототипе не работает</span></p></div>
+    <p style="margin:0 0 18px">Внутри пароль, файлы, студия и всё, что ты делал до аварии.</p>
     <button class="btn" id="bridgeBtn">Открыть ноутбук здесь</button>
   </div>
+</section>
+<style>
+#rot{align-items:center;justify-content:center;text-align:center;padding:24px}
+#rot svg{width:110px;height:110px;margin:0 auto 18px;animation:rotph 2.4s ease-in-out infinite}
+@keyframes rotph{0%,25%{transform:rotate(0)}55%,85%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+@media (prefers-reduced-motion:reduce){#rot svg{animation:none}}
+#rot h2{font-family:var(--display);font-weight:500;font-size:22px;margin:0 0 10px}
+#rot p{max-width:320px;margin:0 auto 22px;color:var(--dim)}
+</style>
+<section class="scr" id="rot" hidden>
+  <svg viewBox="0 0 100 100" aria-hidden="true"><rect x="30" y="10" width="40" height="80" rx="7" fill="none" stroke="#b8e62e" stroke-width="4"/><circle cx="50" cy="80" r="3" fill="#b8e62e"/></svg>
+  <h2>Поверни телефон набок</h2>
+  <p>Набок это ноутбук Тимура. Вертикально снова его телефон. Так можно переключаться всю главу.</p>
+  <button class="btn ghost" id="rotNo" type="button">Играть вертикально</button>
 </section>
 <section class="scr" id="llock" hidden>
   <div class="ava">ТС</div>
@@ -337,6 +350,7 @@ input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;bac
 .phone .m.me{background:var(--blue);color:#fff}
 .phone .m.me .tm{color:rgba(255,255,255,.75)}
 .lt{font-weight:600;font-size:30px;line-height:1.15;margin:2px 2px 14px;text-wrap:balance}
+#frame.laptop #wb{padding:10px 14px 18px;font-size:15px}#frame.laptop .lt{font-size:22px;margin-bottom:10px}#frame.laptop .row{min-height:44px;padding:7px 12px;margin-bottom:6px}#frame.laptop .row .av{width:32px;height:32px;font-size:12px}#frame.laptop .card{padding:10px 12px;margin-bottom:8px}#frame.laptop .card p{margin:4px 0}#frame.laptop .nbody{font-size:15px;line-height:1.5}#frame.laptop .grp button{min-height:46px;padding:8px 14px}#frame.laptop #wh{padding:4px 10px}
 .grp{background:var(--panel);border-radius:14px;overflow:hidden;margin-bottom:16px}
 .grp button{display:block;width:100%;text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);min-height:58px}
 .grp button:last-child{border-bottom:0}
@@ -394,7 +408,7 @@ var $=function(id){return document.getElementById(id)};
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 var F={},dev='phone',stage='title',t0=0,hints=0,stack=[],timers=[];
 function later(fn,ms){timers.push(setTimeout(fn,ms))}
-var SCR=['title','bag','home','bridge','llock','end','end1','boot'];
+var SCR=['title','bag','home','bridge','llock','end','end1','boot','rot'];
 function show(id){stage=id;SCR.forEach(function(s){$(s).hidden=s!==id});$('win').hidden=true;stack=[]}
 function setDev(d){dev=d;$('frame').className=d;$('home').className='scr '+(d==='laptop'?'laptop':'');$('crack').hidden=d!=='phone';$('barL').textContent=d==='phone'?'14:07':'Ноутбук Тимура';$('barR').textContent=d==='phone'?'LTE · 31%':'пт, 8 дек · 14:52';$('wback').textContent=d==='phone'?'‹ Назад':'‹'}
 
@@ -682,7 +696,8 @@ var BB={opts:[['почему?',[['them','Просто дождись меня.',
 var BC={opts:[['да',[]],['нет',[]],['кто такой немо?',[]]],done:function(){C.sonya.msgs.push(['sys','Соня печатает…']);if(!$('win').hidden)render();later(finish,3500)}};
 var hl=0,lastStep='',stuckT=0,target=null;
 function step(){
-if(dev==='phone'){
+if(F.lapOn&&dev==='phone')return{id:'rot',g:'Это твой телефон. Поверни его набок, чтобы вернуться к ноутбуку.',h:'Поверни телефон горизонтально. Или нажми «Открыть здесь» в жёлтой полосе.'};
+if(!F.lapOn){
  if(!F.chat_sonya)return{id:'p1',g:'Тебе кто-то написал.',h:'Нажми иконку «Сообщения» внизу экрана и открой чат с Соней.',t:'Сообщения'};
  if(!F.ad)return{id:'p2',g:'Посмотри, что ты обычно смотрел в телефоне.',h:'Открой приложение «Клипы» на главном экране.',t:'Клипы'};
  if(!F.comm)return{id:'p3',g:'Листай ленту. Один ролик там про тебя.',h:'В «Клипах» листай вниз. Четвёртый ролик называется «Шо по биту». Нажми кнопку комментариев справа от него.',t:'Клипы'};
@@ -716,7 +731,7 @@ target=k>=1?s.t:null;if(stage==='home'&&$('win').hidden)drawHome()}
 function hint(){$('hintB').classList.remove('pulse');$('hintW').classList.remove('pulse');if(hl<hmax){hl++;hints++}paint()}
 $('hintB').onclick=hint;$('hintW').onclick=hint;
 function check(){
-if(dev==='phone'){
+if(!F.lapOn){
  if(F.ad&&!F.znote){F.znote=1;later(function(){if(!F.zh)toast('Жабка','Голодна 14 дней. Зайди, пожалуйста.',function(){stack=[];zhabaChat()})},12000)}
  if(F.flash&&!F.dom1){F.dom1=1;later(function(){addMsg('dom',domNew());check()},5000)}
  if(F.mail&&F.album&&F.web_shaurma&&F.tags&&F.flash&&!F.q1){F.q1=1;later(function(){C.sonya.reply=BB;addMsg('sonya',[['them','Мама везёт тебе ноут.','14:21'],['them','Голосовое сообщение, 0:09','14:21','sonya_1']]);say(['sonya_1']);later(function(){F.laptop=1;toast('Палата 4','Вам передали сумку с ноутбуком');check();later(function(){F.unk=1;addMsg('unk',[['sys','Отложенное сообщение. Создано 28 ноября в 22:58'],['them','Если читаешь это, значит, ты ничего не помнишь.','14:23'],['them','Не верь Соне. Открой ноут.','14:23'],['them','Н.','14:23']])},3000);later(finish1,11000)},9500)},4000)}
@@ -762,7 +777,8 @@ $('bridgeBtn').onclick=function(){bootSeq()};
 $('lform').onsubmit=function(e){e.preventDefault();var v=$('lpw').value.trim().toLowerCase().replace(/ё/g,'е').replace(/['’ʼ`]/g,'');
 if(['соломенка','соломянка','solomenka','solomyanka','соломенский','соломянский'].indexOf(v)>=0){enterLaptop()}
 else{hints++;$('lerr').textContent=hints<2?'Не подходит. Вспомни, где ты живёшь.':'Подсказка: район Киева на букву С. Он был в приложении «Вжух» и в описи вещей.'}};
-function enterLaptop(){F.lapOn=1;show('home');drawHome();check();setTimeout(orient,30);if(!F.mamaL){F.mamaL=1;later(function(){addMsg('mama',[['them','Сыночек, ноут я оставила на посту у медсестры. Тебе передали?','14:50']])},3500)}}
+function enterLaptop(){F.lapOn=1;$('toasts').replaceChildren();if(isTouch()&&!F.noRot&&!F.rotSeen&&window.innerWidth<window.innerHeight){show('rot')}else{setDev('laptop');show('home');drawHome();check();setTimeout(orient,30)}if(!F.mamaL){F.mamaL=1;later(function(){if(stage==='home')addMsg('mama',[['them','Сыночек, ноут я оставила на посту у медсестры. Тебе передали?','14:50']]);else F.mamaL=0},6000)}}
+$('rotNo').onclick=function(){F.noRot=1;F.rotSeen=1;setDev('laptop');show('home');goHome();rotBar()};
 $('lhelp').onclick=function(){hints++;$('lerr').textContent='Район из описи вещей и из приложения «Вжух»: Соломенка.'};
 function resetAll(){timers.forEach(clearTimeout);timers=[];bootT.forEach(clearTimeout);F={};hints=0;hl=0;lastStep='';feedIdx=0;albFail=0;C.sonya.reply=null;for(var ck in CL)C[ck].msgs.length=CL[ck];$('lpw').value='';$('lerr').textContent='';setDev('phone');show('title')}
 $('again').onclick=resetAll;$('again1').onclick=resetAll;
@@ -786,7 +802,7 @@ if(stage==='title'){$('startBtn').click();return}if(stage==='bag'){$('bagBtn').c
 var id=step().id;
 if(id==='p1')F.chat_sonya=1;else if(id==='p2')F.ad=1;else if(id==='p3')F.comm=1;else if(id==='p3b'){F.q2=1;F.flash=1}else if(id==='pv'){if(!F.dom1){F.dom1=1;C.dom.msgs.push.apply(C.dom.msgs,domNew())}F.clone=1}else if(id==='p4')F.tags=1;else if(id==='p5')F.web_shaurma=1;else if(id==='p6')F.album=1;else if(id==='p7'){F.vzhuh=1;F.mail=1}else if(id==='p8'){F.q1=1;F.laptop=1;goHome();finish1();return}else if(id==='p9'){finish1();return}
 else if(id==='doc')F.doc=1;else if(id==='lk')F.lockSeen=1;else if(id==='bpm')F.open=1;else if(id==='n1')F.old1=1;else if(id==='fl'){F.q2=1;F.flash=1}else if(id==='n4')F.old4=1;else if(id==='nm')F.nemo=1;
-else if(id==='w'){F.q3=1;F.ask=1;C.sonya.reply=BC}else{finish();return}
+else if(id==='w'){F.q3=1;F.ask=1;C.sonya.reply=BC}else if(id==='rot'){F.noRot=1;setDev('laptop');goHome();rotBar();return}else{finish();return}
 goHome()}
 function jump(k){if(!t0)t0=Date.now();if(k==='laptop'){toLaptop()}else if(k==='flash'){F.chat_sonya=F.ad=F.comm=F.q2=1;delete F.flash;if(stage!=='home'||dev!=='phone'){setDev('phone');show('home')}goHome();startFlash()}else{toLaptop();finish()}}
 function auDraw(){var b=$('auB');b.replaceChildren();
@@ -810,7 +826,7 @@ if(/^https?:/.test(location.protocol)&&!/claude/.test(location.host)){$('e1Dev')
 if(location.hash==='#2'){F.chat_sonya=F.ad=F.comm=F.q2=F.tags=F.flash=F.web_shaurma=F.album=F.vzhuh=F.q1=F.laptop=F.end1=1;F.clone=F.mail=1;if(!F.dom1){F.dom1=1;C.dom.msgs.push.apply(C.dom.msgs,domNew())}t0=Date.now();setTimeout(function(){show('bridge')},50)}
 function isTouch(){return ('ontouchstart' in window)||(window.matchMedia&&matchMedia('(pointer:coarse)').matches)}
 function rotBar(){var b=$('rotB');if(!b){b=el('div');b.id='rotB';b.appendChild(el('span',null,'Ноутбук рядом. Поверни телефон набок, чтобы открыть его.'));var x=el('button',null,'Открыть здесь');x.type='button';x.onclick=function(){F.noRot=1;setDev('laptop');goHome();rotBar()};b.appendChild(x);$('frame').appendChild(b)}b.hidden=!(F.lapOn&&!F.noRot&&dev==='phone'&&stage==='home')}
-function orient(){if(!F.lapOn||F.noRot||!isTouch()||stage!=='home'){if($('rotB'))rotBar();return}var want=window.innerWidth>window.innerHeight?'laptop':'phone';if(want!==dev){setDev(want);goHome()}rotBar()}
+function orient(){if(stage==='rot'){if(window.innerWidth>window.innerHeight){F.rotSeen=1;setDev('laptop');show('home');goHome();rotBar()}return}if(!F.lapOn||F.noRot||!isTouch()||stage!=='home'){if($('rotB'))rotBar();return}var want=window.innerWidth>window.innerHeight?'laptop':'phone';if(want!==dev){setDev(want);goHome()}rotBar()}
 window.addEventListener('resize',function(){setTimeout(orient,60)});window.addEventListener('orientationchange',function(){setTimeout(orient,250)});
 document.addEventListener('gesturestart',function(e){e.preventDefault()});document.addEventListener('dblclick',function(e){e.preventDefault()});
 Array.prototype.forEach.call(document.querySelectorAll('.fb'),function(c){var t=c.querySelector('.fbT'),b=c.querySelector('.fbSend'),ok=c.querySelector('.fbOk');b.onclick=function(){var ms=t0?Math.round((Date.now()-t0)/60000):0,txt='Пам’ятай, відгук\n'+(t.value.trim()||'(без тексту)')+'\n\n'+'час: '+ms+' хв, підказок: '+hints+', розділ: '+(F.end1?2:1)+', жаба: '+(F.zname||'нема');function cp(){var a=document.createElement('textarea');a.value=txt;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a);ok.hidden=false}if(navigator.share){navigator.share({text:txt}).catch(function(){cp()})}else if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(function(){ok.hidden=false},cp);else cp()}});

@@ -75,7 +75,7 @@ class Bot {
       this.log.push({ label, ok: true, ms: Date.now() - t, img });
     } catch (e) {
       const img = await this.shot(label);
-      const msg = (e && e.message ? e.message : String(e)).split('\n')[0].slice(0, 300);
+      const msg = (e && e.message ? e.message : String(e)).replace(/\x1b\[[0-9;]*m/g, '').split('\n')[0].slice(0, 300);
       this.log.push({ label, ok: false, ms: Date.now() - t, img, err: msg });
       throw new Error(`Шаг «${label}» сломался: ${msg}`);
     }
@@ -167,7 +167,7 @@ function play(test, title, body) {
   test(title, async ({ page }, testInfo) => {
     const bot = new Bot(page, testInfo, title);
     let err = null;
-    try { await body(bot, page); } catch (e) { err = e.message.split('\n')[0]; }
+    try { await body(bot, page); } catch (e) { err = e.message.replace(/\x1b\[[0-9;]*m/g, '').split('\n')[0]; }
     const status = err ? 'failed' : (bot.errors.length ? 'problems' : 'passed');
     bot.save(status, err);
     if (err) throw new Error(err);

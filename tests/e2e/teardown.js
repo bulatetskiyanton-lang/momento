@@ -4,13 +4,13 @@ const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
 
-const NAMES = { static: 'Файлы', iphone: 'Айфон (Сафари)', android: 'Андроид (Хром)', laptop: 'Ноутбук' };
+const NAMES = { static: 'Файлы', iphone: 'Айфон (Сафари)', android: 'Андроид (Хром)', laptop: 'Ноутбук', 'laptop-small': 'Маленький ноутбук' };
 
 module.exports = async () => {
   const out = path.join(__dirname, '..', 'qa-out');
   const dir = path.join(out, 'runs');
   const runs = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.json')).map(f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))) : [];
-  const order = ['static', 'iphone', 'android', 'laptop'];
+  const order = ['static', 'iphone', 'android', 'laptop', 'laptop-small'];
   runs.sort((a, b) => order.indexOf(a.project) - order.indexOf(b.project) || a.title.localeCompare(b.title));
   let commit = '', msg = '';
   try { commit = execSync('git rev-parse --short HEAD', { cwd: __dirname }).toString().trim(); msg = execSync('git log -1 --pretty=%s', { cwd: __dirname }).toString().trim(); } catch (e) {}

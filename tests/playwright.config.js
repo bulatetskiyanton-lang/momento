@@ -34,5 +34,7 @@ module.exports = defineConfig({
     { name: 'iphone', testIgnore: /static\.spec\.js/, use: { ...devices['iPhone 15 Pro Max'] } },
     { name: 'android', testIgnore: /static\.spec\.js/, use: { ...devices['Pixel 7'] } },
     { name: 'laptop', testMatch: /chapter2\.spec\.js/, use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } } },
+    // типичный ноутбук 1366×768 минус панели браузера
+    { name: 'laptop-small', testMatch: /chapter2\.spec\.js/, use: { ...devices['Desktop Chrome'], viewport: { width: 1366, height: 657 } } },
   ],
 });

@@ -64,10 +64,24 @@ play(test, 'Глава 2 на ноутбуке: полное прохожден�
   await b.step('«Відкрити ноутбук тут», загрузка', async () => { await p.locator('#bridgeBtn').click(); await expect(p.locator('#boot')).toBeVisible(); });
   await b.step('Пропустил загрузку', async () => { await p.locator('#bootSkip').click(); await expect(p.locator('#llock')).toBeVisible(); });
   await b.step('Неверный пароль', async () => { await p.locator('#lpw').fill('київ'); await p.locator('#lpw').press('Enter'); await expect(p.locator('#lerr')).not.toBeEmpty(); });
-  await b.step('Пароль «Солом’янка»', async () => { await p.locator('#lpw').fill('Солом’янка'); await p.locator('#lpw').press('Enter'); await expect(p.locator('#home')).toBeVisible(); });
-  // На телефоне просят повернуть экран; тестер жмёт «Відкрити тут»
-  const rot = p.locator('#rotB button');
-  if (await rot.isVisible().catch(() => false)) await b.step('Нажал «Відкрити тут» вместо поворота', async () => { await rot.click(); });
+  await b.step('Пароль «Солом’янка»', async () => { await p.locator('#lpw').fill('Солом’янка'); await p.locator('#lpw').press('Enter'); await expect(p.locator('#home:visible, #rot:visible')).toHaveCount(1); });
+  // На телефоне игра просит повернуть его набок. Айфон-бот поворачивает, андроид-бот жмёт «Грати вертикально».
+  if (await p.locator('#rot').isVisible().catch(() => false)) {
+    await b.step('Экран «Поверни телефон набік»', async () => { await expect(p.locator('#rot h2')).toBeVisible(); });
+    if (b.project === 'iphone') {
+      await b.step('Повернул телефон набок: открылся ноутбук', async () => {
+        const v = p.viewportSize(); await p.setViewportSize({ width: v.height, height: v.width });
+        await expect(p.locator('#home.laptop')).toBeVisible();
+      });
+    } else {
+      await b.step('Нажал «Грати вертикально»', async () => { await p.locator('#rotNo').click(); await expect(p.locator('#home.laptop')).toBeVisible(); });
+    }
+  }
+  await b.step('Ноутбук открыт, подсказка из главы 2', async () => {
+    await expect(p.locator('#home.laptop')).toBeVisible();
+    await expect.poll(() => b.stepId()).toBe('doc');
+    await expect(p.locator('#toasts .toast')).toHaveCount(0);
+  });
 
   for (let guard = 0; guard < 30; guard++) {
     if (await p.locator('#end').isVisible()) break;
