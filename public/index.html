@@ -119,6 +119,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .msgs{display:flex;flex-direction:column;gap:8px}
 .m{max-width:82%;padding:9px 13px;border-radius:16px;background:var(--panel2);align-self:flex-start;overflow-wrap:anywhere}
 .m.me{align-self:flex-end;background:#3a2c12;color:#ffe7bd}
+.hlw{background:#5a4a12;color:#ffe7bd;border-radius:4px;padding:0 3px}
 .m.sys{align-self:center;background:none;color:var(--dim);font-size:13px;font-family:var(--mono);text-align:center}
 .m .who{display:block;font-size:12px;color:var(--lamp);margin-bottom:2px}
 .m .tm{display:block;font-size:11px;color:var(--dim);margin-top:3px;text-align:right}
@@ -399,12 +400,13 @@ function setDev(d){dev=d;$('frame').className=d;$('home').className='scr '+(d===
 
 var C={
 sonya:{name:'Соня',av:'С',msgs:[['sys','27 листопада'],['them','ти їв сьогодні?','19:02'],['me','їв','19:40'],['them','що','19:40'],['me','шаурму. вчора','19:41'],['them','Тім.','19:41'],['sys','28 листопада'],['them','заїду на студію об 11, додому разом','22:10'],['me','ок','22:31'],['sys','10 днів без повідомлень'],['them','ти в мережі??','14:05'],['them','блін. тобі віддали телефон','14:05']]},
-mama:{name:'Мама',av:'М',msgs:[['sys','20 листопада'],['them','Тимурчику, ти таблетки п’єш?','09:15'],['me','мам так','11:02'],['them','Я серйозно. Лікар сказав не пропускати.','11:03'],['me','п’ю п’ю','11:03'],['them','Голосове повідомлення, 7:12','11:20','mama_1'],['me','мам я на студії, напиши текстом','13:44'],['sys','сьогодні'],['them','Синочку, я в суботу приїду. Соня каже, тобі вже краще. Люблю.','10:30']]},
+mama:{name:'Мама',av:'М',msgs:[['sys','20 листопада'],['them','Тимурчику, ти таблетки п’єш?','09:15'],['me','мам так','11:02'],['them','Я серйозно. Лікар сказав не пропускати.','11:03'],['me','п’ю п’ю','11:03'],['them','Голосове повідомлення, 7:12','11:20','mama_1'],['me','мам я на студії, напиши текстом','13:44'],['sys','29 листопада'],['me','Голосове повідомлення, 0:07','10:00','clone_mama','cmp'],['them','Тимурчику?? Ти ж у реанімації','10:04'],['them','Хто це пише з його телефона?','10:05'],['them','Соня сказала, що це помилка. Не хвилюйтеся. А я однаково не спала','10:41'],['sys','сьогодні'],['them','Синочку, я в суботу приїду. Соня каже, тобі вже краще. Люблю.','10:30']]},
 unk:{name:'Невідомий номер',av:'?',msgs:[]},
 katya:{name:'Катя',av:'К',msgs:[['sys','14 березня 2019'],['me','ти забрала зарядку?','21:10'],['them','так. ключі в поштовій скриньці','21:34'],['me','ок','21:35'],['sys','понад 4 роки без повідомлень']]},
 dom:{name:'Наш дім 14А',av:'Д',msgs:[['sys','22 листопада'],['Людмила, кв. 45','З 47-ї знову бубонить о четвертій ранку. Ми взагалі-то спимо.','04:12'],['Олег, кв. 52','Це той, що «шо по біту»?','08:01'],['Людмила, кв. 45','Мені байдуже, хто він. Третій тиждень поспіль.','08:03'],['me','вибачте, куплю навушники','12:20'],['Голова ОСББ','Нагадую: генератор заводимо, тільки якщо світла немає більше 4 годин.','12:45']]},
 fav:{name:'Збережене',av:'★',msgs:[['me','дахи як клавіші, потяг як метроном',''],['me','рима до солом’янки: полом’янка, соломинка. ну таке',''],['me','темп першого треку не міняти. це я',''],['me','стати легендою (перенесено 14 разів)','']]}
 };
+var CL={};for(var ck in C)CL[ck]=C[ck].msgs.length;
 var NOTES=[
 {t:'якщо ти забув',now:'тебе звати тимур. ти тім соло\nти пишеш альбом. це головне'},
 {t:'що приймати',ch:1,now:'пий воду\nспи хоч інколи\nїж не тільки шаурму',old:'пий воду\nспи хоч інколи\nїж не тільки шаурму\n',cut:'і не бери нічого в Суші'},
@@ -425,7 +427,7 @@ function row(av,title,sub,tag,fn,red){var r=el('button','row');r.appendChild(el(
 function card(h,ps){var c=el('div','card');if(h)c.appendChild(el('h3',null,h));ps.forEach(function(p){c.appendChild(el('p',null,p))});return c}
 
 function chatList(ids){return function(b){ids.forEach(function(id){var c=C[id],last=c.msgs[c.msgs.length-1];b.appendChild(row(c.av,c.name,last[1],F['un_'+id]?'нове':'',function(){openChat(id)},true))})}}
-function openChat(id){F['un_'+id]=0;F['chat_'+id]=1;stack.push({t:C[id].name,bottom:true,fn:function(b){var w=el('div','msgs');C[id].msgs.forEach(function(m){var d;if(m[0]==='sys'){d=el('div','m sys',m[1])}else{d=el('div','m'+(m[0]==='me'?' me':''));if(m[0]!=='me'&&m[0]!=='them')d.appendChild(el('span','who',m[0]));d.appendChild(document.createTextNode(m[1]));if(m[3])d.appendChild(playBtn([m[3]]));if(m[2])d.appendChild(el('span','tm',m[2]))}w.appendChild(d)});b.appendChild(w);var R=C[id].reply;if(R){var ch=el('div','choices');ch.appendChild(el('p','small','Обери, що відповісти:'));R.opts.forEach(function(o){var bt=el('button',null,o[0]);bt.onclick=function(){C[id].reply=null;C[id].msgs.push(['me',o[0],'']);F.replied=1;render();later(function(){if(o[1].length)addMsg(id,o[1],true);if(R.done)R.done(o)},1500)};ch.appendChild(bt)});b.appendChild(ch)}}});render();check()}
+function openChat(id){F['un_'+id]=0;F['chat_'+id]=1;stack.push({t:C[id].name,bottom:true,fn:function(b){var w=el('div','msgs');C[id].msgs.forEach(function(m){var d;if(m[0]==='sys'){d=el('div','m sys',m[1])}else{d=el('div','m'+(m[0]==='me'?' me':''));if(m[0]!=='me'&&m[0]!=='them')d.appendChild(el('span','who',m[0]));d.appendChild(document.createTextNode(m[1]));if(m[3])d.appendChild(playBtn([m[3]]));if(m[4]==='cmp'){var cb=el('button','link',F.clone?'✓ Це не мій голос':'Це мій голос?');cb.onclick=function(e){e.stopPropagation();compareVoices()};d.appendChild(cb)}if(m[2])d.appendChild(el('span','tm',m[2]))}w.appendChild(d)});b.appendChild(w);var R=C[id].reply;if(R){var ch=el('div','choices');ch.appendChild(el('p','small','Обери, що відповісти:'));R.opts.forEach(function(o){var bt=el('button',null,o[0]);bt.onclick=function(){C[id].reply=null;C[id].msgs.push(['me',o[0],'']);F.replied=1;render();later(function(){if(o[1].length)addMsg(id,o[1],true);if(R.done)R.done(o)},1500)};ch.appendChild(bt)});b.appendChild(ch)}}});render();check()}
 
 var IC={
 msg:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.6 1.6 4.9 4 6.3L5.2 21l4.3-2.2c.8.1 1.6.2 2.5.2 5.5 0 10-3.6 10-8s-4.5-8-10-8z"/></svg>',
@@ -444,7 +446,7 @@ mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
 cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>',
 find:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M16 16l4.5 4.5"/></svg>'};
 function A(lb,ic,bg,fn,o){o=o||{};return{lb:lb,ic:ic,bg:bg,fn:fn,badge:o.badge,off:o.off,dock:o.dock}}
-function unread(){return F.un_sonya||F.un_mama}
+function unread(){return F.un_sonya||F.un_mama||F.un_dom}
 var adCtx=null,adGain=null,adT=[],adOn=true;
 function adBeat(){try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;adCtx=new AC();adGain=adCtx.createGain();adGain.gain.value=adOn?0.5:0;adGain.connect(adCtx.destination);var spb=60/92,t0=adCtx.currentTime+0.15;
 for(var i=0;i<16;i++){var t=t0+i*spb;var o=adCtx.createOscillator(),g=adCtx.createGain();o.frequency.setValueAtTime(i%4===2?190:120,t);o.frequency.exponentialRampToValueAtTime(45,t+0.16);g.gain.setValueAtTime(0.9,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.22);o.connect(g);g.connect(adGain);o.start(t);o.stop(t+0.25);
@@ -465,7 +467,13 @@ at(think,10300);
 $('adSkip').onclick=function(){adStop();think()};
 $('adSnd').onclick=function(){adOn=!adOn;$('adSnd').textContent='Звук: '+(adOn?'увімк':'вимк');if(adGain)adGain.gain.value=adOn?0.5:0;if(adAu)adAu.muted=!adOn};
 $('adOk').onclick=function(){adStop();a.classList.remove('on');later(function(){a.hidden=true},800);done()}}
-function vzhuhApp(){F.vzhuh=1;push('Вжух',function(b){b.appendChild(el('h3','lt','Прокат самокатів'));b.appendChild(card('Остання поїздка',['28 листопада, старт о 23:36 біля студії.','Зв’язок із самокатом зник о 23:41 на перехресті.','Статус: не завершена. Самокат не повернено.']));b.appendChild(card('Штраф',['1 200 грн за покинутий самокат.','Нагадуємо: їздити вдвох на одному самокаті заборонено.']));var m=el('button','link','Показати останню точку на карті');m.onclick=function(){F.pmap=1;push('Карти',mapView)};b.appendChild(m);b.appendChild(el('p','small','«Доїдеш швидше, ніж подумаєш». Голос у рекламі: Тім Соло.'))});check()}
+function domNew(){return[['sys','сьогодні'],['Олег, кв. 52','Тимуре, ти живий? Мені 29-го голосове від тебе прийшло. «Олеже, привіт, це Тім». Ти ж у лікарні був','14:12','clone_dom','cmp'],['Людмила, кв. 45','І мені прийшло. Хоч не о четвертій ранку, дякую','14:13'],['Голова ОСББ','Мені теж. Тимуре, ви в лікарні чи на студії? Визначтеся','14:13']]}
+var VX=[{t:'Батл, 2015',au:['timur_battle2'],x:[['Шо по',0],['біту́?',1]]},{t:'Шоу «Шо по біту», 2016',au:['timur_show'],x:[['Можете не питати:',0],['біта́',1],['досі нема.',0]]},{t:'Мамі, 29 листопада, 10:00',au:['clone_mama'],x:[['Мам, привіт, це Тім! Все добре, я на студії.',0],['Бі́та',1],['нема, зате є «Вжух». Доїдеш швидше, ніж подумаєш!',0]]}];
+function compareVoices(){F.cmpSeen=1;push('Це мій голос?',function(b){b.appendChild(el('h3','lt','Три записи твоїм голосом'));b.appendChild(el('p','small','29 листопада ти лежав у реанімації. Послухай записи або прочитай розшифровку. Один звучить не так.'));
+VX.forEach(function(v){var c=card(v.t,[]),p=el('p');v.x.forEach(function(w,i){if(i)p.appendChild(document.createTextNode(' '));p.appendChild(w[1]?el('span','hlw',w[0]):document.createTextNode(w[0]))});c.appendChild(p);c.appendChild(playBtn(v.au));b.appendChild(c)});
+if(F.clone){b.appendChild(card('Це не ти',['Ти завжди кажеш «біта́». Ще з батлу. А в голосовому мамі хтось сказав «бі́та».','Отже, хтось говорить твоїм голосом. Паролі від твоїх акаунтів знає Соня.']));return}
+var ch=el('div','choices'),msg=el('p','small','');ch.appendChild(el('p','small','Що не так із голосовим мамі?'));[['Наголос у слові «біта»',1],['Голос гучніший',0],['На фоні грає музика',0]].forEach(function(o){var bt=el('button',null,o[0]);bt.onclick=function(){if(o[1]){F.clone=1;toast('Нотатки','Додано в «Що я знаю»');render();check()}else{msg.textContent='Ні. Глянь на виділені слова і порівняй, де в них наголос.'}};ch.appendChild(bt)});ch.appendChild(msg);b.appendChild(ch)});check()}
+function vzhuhApp(){F.vzhuh=1;if(F.clone)F.mail=1;push('Вжух',function(b){b.appendChild(el('h3','lt','Прокат самокатів'));if(F.clone)b.appendChild(card('Персональна розсилка від Тім Соло',['29 листопада, 10:00. Надіслано 63 контактам із твоєї телефонної книги.','Голос: Тім Соло, синтез нейромережею. Згоду на обличчя і голос підписано 3 листопада.','Розсилку завершено. Дякуємо, що ви з «Вжух»!']));b.appendChild(card('Остання поїздка',['28 листопада, старт о 23:36 біля студії.','Зв’язок із самокатом зник о 23:41 на перехресті.','Статус: не завершена. Самокат не повернено.']));b.appendChild(card('Штраф',['1 200 грн за покинутий самокат.','Нагадуємо: їздити вдвох на одному самокаті заборонено.']));var m=el('button','link','Показати останню точку на карті');m.onclick=function(){F.pmap=1;push('Карти',mapView)};b.appendChild(m);b.appendChild(el('p','small','«Доїдеш швидше, ніж подумаєш». Голос у рекламі: Тім Соло.'))});check()}
 function openVzhuh(){vzhuhApp()}
 var TAGS=[['Тимур шо по біту','41 людина'],['Тім Соло репер, на весілля не кликати','3 людини'],['Тимур Вжух реклама','2 людини'],['Тимур винен 800','1 людина'],['Синочок','1 людина'],['Клієнт. Ніч','1 людина'],['Тимур НЕ БРАТИ ТРУБКУ після 3 ночі','1 людина']];
 function openTags(){F.tags=1;push('GetTag',function(b){b.appendChild(el('h3','lt','Як тебе записали'));b.appendChild(el('p','small','Твій номер є в 63 телефонах.'));TAGS.forEach(function(x){var d=el('div','cm');d.appendChild(el('b',null,x[0]));d.appendChild(document.createTextNode(x[1]));b.appendChild(d)});b.appendChild(card('Ще 3 теги приховано',['Н███','С███ ██ ██████','██ ████████ ███','Відкрити можна в платній версії.']))});check()}
@@ -475,6 +483,8 @@ function known(){var a=['Мене звати Тимур. Здається.'],q=[
 if(F.ad)a.push('Я репер. Тім Соло. У мене була реклама самокатів.');
 if(F.comm)a.push('Я мем. «Шо по біту». Мене так знає все місто.');
 if(F.flash)a.push('Батл, 2015 рік. Я завис. Що було потім, не пам’ятаю.');
+if(F.clone)a.push('Мамі й сусідам пішло голосове моїм голосом. Записав його не я.');
+if(F.mail)a.push('Це «Вжух». Нейромережа розіслала мій голос усім 63 контактам. Згоду я підписав сам.');
 if(F.tags)a.push('Для сорока людей я «шо по біту». Для когось «клієнт. ніч».');
 if(F.web_shaurma)a.push('28 листопада взяв дві шаурми. Друга кому?');
 if(F.album)a.push('Я пив таблетки. Здається, перестав.');
@@ -485,6 +495,8 @@ q.push('Чому Соня не хотіла, щоб мені віддали те
 if(!F.flash)q.push('Чому мене знають за однією фразою?');
 if(F.web_shaurma)q.push('Хто був зі мною тієї ночі?');
 if(F.tags)q.push('Що в трьох прихованих тегах?');
+if(F.dom1&&!F.mail)q.push('Хто говорить моїм голосом? Паролі знає тільки Соня.');
+if(F.unk)q.push('Повідомлення від Н. справжнє? Голос підробили. Текст підробити ще простіше.');
 return a.join('\n')+'\n\n'+'Не розумію:'+'\n'+q.join('\n')}
 var CHAN=[
 {t:'Привіт, я той самий чувак',d:'2016 рік, 312 тис. переглядів',au:['m:intro','timur_show'],x:['Перший випуск шоу «Шо по біту».','«Привіт! Я той самий чувак. Можете не питати: біту досі нема. Зате є шоу».','Верхній коментар: «він хоча б сміється з себе, поважаю».']},
@@ -503,7 +515,7 @@ var last=el('div','stc emp');last.appendChild(el('span',null,'далі не па
 var RECS=[['Новий запис 41','22 листопада, 03:12','так, так, слухай. рима: «Солом’янка, колисанка». ні. «Солом’янка, поламанка». блін. геніально. запиши. а, я ж записую.'],['Новий запис 44','25 листопада, 04:40','Немо каже, другий куплет слабкий. Немо правий. Немо завжди правий. я перепишу.'],['Новий запис 47','28 листопада, 23:20','альбом готовий. чуєш? готовий. зараз Соню проведу і…']];
 function recApp(){F.rec=1;push('Диктофон',function(b){b.appendChild(el('h3','lt','Диктофон'));RECS.forEach(function(r,i){var c=card(r[0],[r[2]]);c.insertBefore(el('p','ndate',r[1]),c.children[1]);c.appendChild(playBtn(['timur_rec'+(i+1)]));if(i===2)c.appendChild(el('p','small','Запис обривається.'));b.appendChild(c)});b.appendChild(el('p','small','Розшифровку зроблено автоматично.'))});check()}
 function calApp(){F.cal=1;push('Календар',function(b){b.appendChild(el('h3','lt','Календар'));b.appendChild(card('2 грудня',['Концерт. «Тім Соло × Вжух». Початок о 19:00.']));b.appendChild(card('29 листопада',['Здати альбом. Крайній термін.']));b.appendChild(card('Невролог',['Перенесено шість разів. Востаннє 14 листопада.']));b.appendChild(card('Щодня, 9:00',['Таблетки.','Нагадування вимкнено 26 жовтня.']))});check()}
-function zhFlies(){var n=0;['ad','comm','flash','tags','web_shaurma','album','vzhuh','chan'].forEach(function(k){if(F[k])n++});return n-(F.zfed||0)}
+function zhFlies(){var n=0;['ad','comm','flash','clone','tags','web_shaurma','album','mail','chan'].forEach(function(k){if(F[k])n++});return n-(F.zfed||0)}
 function zhabaChat(){F.zh=1;push('Жабка',function(b){var lvl=Math.min(4,Math.floor((F.zfed||0)/2)),pic=el('div','zpic',lvl===4?'🐸👑':'🐸');pic.style.fontSize=(56+lvl*16)+'px';b.appendChild(pic);
 b.appendChild(el('p','zname',F.zname?F.zname:'Жабка'));
 b.appendChild(card('Жаб’ячий бот',['Серія: 212 днів поспіль. Обірвалася 28 листопада.',F.zname?'Вона тебе впізнала.':'Жабка сумувала. Нагадай, як її звати?']));
@@ -674,10 +686,11 @@ if(dev==='phone'){
  if(!F.ad)return{id:'p2',g:'Подивись, що ти зазвичай дивився в телефоні.',h:'Відкрий застосунок «Кліпи» на головному екрані.',t:'Кліпи'};
  if(!F.comm)return{id:'p3',g:'Гортай стрічку. Один ролик там про тебе.',h:'У «Кліпах» гортай вниз. Четвертий ролик називається «Шо по біту». Натисни кнопку коментарів праворуч від нього.',t:'Кліпи'};
  if(!F.flash)return{id:'p3b',g:'У тебе був свій канал. Там ти сам розбирав той вечір.',h:'Відкрий застосунок «Канал», випуск «Розбираю свій батл по кроках». Порядок: вийшов, пообіцяв, завис, спитав.',t:'Канал'};
+ if(!F.clone){var dn=C.dom.msgs.length>CL.dom;return{id:'pv',g:dn?'Сусіди й мама отримали від тебе голосове 29 листопада. Ти тоді лежав у реанімації.':'Тобі пишуть сусіди…',h:dn?'Відкрий «Повідомлення», чат «Мама». Під голосовим від 29 листопада натисни «Це мій голос?»':'Зачекай пару секунд.',a:'Порівняй виділені слова. Ти завжди кажеш «біта́», а в голосовому мамі «бі́та». Обери відповідь «Наголос у слові „біта“».',t:dn?'Повідомлення':null}}
  if(!F.tags)return{id:'p4',g:'Хто ти для інших людей?',h:'Відкрий застосунок «GetTag» на головному екрані.',t:'GetTag'};
  if(!F.web_shaurma)return{id:'p5',g:'Що ти робив 28 листопада? Почни з нотаток.',h:'Відкрий «Нотатки», «Рейтинг шаурми», натисни «Показати на карті», потім точку «Шаурма біля студії» і «Відкрити відгуки».',t:'Нотатки'};
  if(!F.album)return{id:'p6',g:'У галереї є закритий альбом.',h:'Відкрий «Галерею», альбом «Приховане». Код записано в нотатці «паролі»: рік твоєї ганьби.',a:'Код 2015. Це рік батлу з ролика з мемом.',t:'Галерея'};
- if(!F.vzhuh)return{id:'p7',g:'Куди ти їхав тієї ночі?',h:'Відкрий застосунок «Вжух» на головному екрані.',t:'Вжух'};
+ if(!F.mail)return{id:'p7',g:'Хто розіслав твій голос? І куди ти їхав тієї ночі?',h:'Відкрий застосунок «Вжух» на головному екрані.',t:'Вжух'};
  if(!F.laptop)return{id:'p8',g:'Соня щось пише…',h:'Робити нічого не треба, повідомлення прийде за кілька секунд.'};
  return{id:'p9',g:'Тобі привезли ноутбук.',h:'Розділ закінчується за пару секунд.'}}
 if(!F.doc)return{id:'doc',g:'На ноутбуці є записка лікаря.',h:'Відкрий «Файли» і натисни «Записка лікаря.txt».',t:'Файли'};
@@ -699,7 +712,8 @@ $('hintB').onclick=hint;$('hintW').onclick=hint;
 function check(){
 if(dev==='phone'){
  if(F.ad&&!F.znote){F.znote=1;later(function(){if(!F.zh)toast('Жабка','Голодна 14 днів. Зайди, будь ласка.',function(){stack=[];zhabaChat()})},12000)}
- if(F.vzhuh&&F.album&&F.web_shaurma&&F.tags&&F.flash&&!F.q1){F.q1=1;later(function(){C.sonya.reply=BB;addMsg('sonya',[['them','Мама везе тобі ноут.','14:21'],['them','Голосове повідомлення, 0:09','14:21','sonya_1']]);say(['sonya_1']);later(function(){F.laptop=1;toast('Палата 4','Вам передали сумку з ноутбуком');check();later(function(){F.unk=1;addMsg('unk',[['sys','Відкладене повідомлення. Створено 28 листопада о 22:58'],['them','Якщо читаєш це, значить, ти нічого не пам’ятаєш.','14:23'],['them','Не вір Соні. Відкрий ноут.','14:23'],['them','Н.','14:23']])},3000);later(finish1,11000)},9500)},4000)}
+ if(F.flash&&!F.dom1){F.dom1=1;later(function(){addMsg('dom',domNew());check()},5000)}
+ if(F.mail&&F.album&&F.web_shaurma&&F.tags&&F.flash&&!F.q1){F.q1=1;later(function(){C.sonya.reply=BB;addMsg('sonya',[['them','Мама везе тобі ноут.','14:21'],['them','Голосове повідомлення, 0:09','14:21','sonya_1']]);say(['sonya_1']);later(function(){F.laptop=1;toast('Палата 4','Вам передали сумку з ноутбуком');check();later(function(){F.unk=1;addMsg('unk',[['sys','Відкладене повідомлення. Створено 28 листопада о 22:58'],['them','Якщо читаєш це, значить, ти нічого не пам’ятаєш.','14:23'],['them','Не вір Соні. Відкрий ноут.','14:23'],['them','Н.','14:23']])},3000);later(finish1,11000)},9500)},4000)}
 }else{
  if(F.open&&F.old1&&!F.flash&&!F.q2){F.q2=1;later(startFlash,1600)}
  if(F.old4&&F.nemo&&!F.q3){F.q3=1;later(function(){C.sonya.reply=BC;F.ask=1;addMsg('sonya',[['them','Ти відкрив папку?','15:06']]);check();later(finish,40000)},2500)}
@@ -744,7 +758,7 @@ if(['соломенка','соломянка','solomenka','solomyanka','соло
 else{hints++;$('lerr').textContent=hints<2?'Не підходить. Згадай, де ти живеш.':'Підказка: район Києва на літеру С. Він був у застосунку «Вжух» і в описі речей.'}};
 function enterLaptop(){F.lapOn=1;show('home');drawHome();check();setTimeout(orient,30);if(!F.mamaL){F.mamaL=1;later(function(){addMsg('mama',[['them','Синочку, ноут я лишила на посту в медсестри. Тобі передали?','14:50']])},3500)}}
 $('lhelp').onclick=function(){hints++;$('lerr').textContent='Район з опису речей і з застосунку «Вжух»: Солом’янка.'};
-function resetAll(){timers.forEach(clearTimeout);timers=[];bootT.forEach(clearTimeout);F={};hints=0;hl=0;lastStep='';feedIdx=0;albFail=0;C.sonya.reply=null;C.sonya.msgs.length=12;C.mama.msgs.length=9;$('lpw').value='';$('lerr').textContent='';setDev('phone');show('title')}
+function resetAll(){timers.forEach(clearTimeout);timers=[];bootT.forEach(clearTimeout);F={};hints=0;hl=0;lastStep='';feedIdx=0;albFail=0;C.sonya.reply=null;for(var ck in CL)C[ck].msgs.length=CL[ck];$('lpw').value='';$('lerr').textContent='';setDev('phone');show('title')}
 $('again').onclick=resetAll;$('again1').onclick=resetAll;
 
 
@@ -758,13 +772,13 @@ return(dev==='phone'?'Телефон':'Ноутбук')+' / '+($('win').hidden?'
 function saveNT(){ls('pomni_notes',JSON.stringify(NT))}
 function ntText(){return'Заметки по прототипу «Помни», глава 1\n\n'+NT.map(function(n,i){return(i+1)+'. ['+n.w+']\n'+n.t}).join('\n\n')}
 function goHome(){stack=[];$('win').hidden=true;drawHome();check()}
-function toLaptop(){F.chat_sonya=F.ad=F.comm=F.q2=F.tags=F.flash=F.web_shaurma=F.album=F.vzhuh=F.q1=F.laptop=F.end1=1;$('toasts').replaceChildren();bootT.forEach(clearTimeout);setDev('laptop');enterLaptop()}
+function toLaptop(){F.chat_sonya=F.ad=F.comm=F.q2=F.tags=F.flash=F.web_shaurma=F.album=F.vzhuh=F.q1=F.laptop=F.end1=1;F.clone=F.mail=1;if(!F.dom1){F.dom1=1;C.dom.msgs.push.apply(C.dom.msgs,domNew())}$('toasts').replaceChildren();bootT.forEach(clearTimeout);setDev('laptop');enterLaptop()}
 function skip(){if(!t0)t0=Date.now();
 if(!$('ad').hidden){$('adOk').click();return}
 if(!$('flash').hidden){reveal();$('flashOk').click();return}
 if(stage==='title'){$('startBtn').click();return}if(stage==='bag'){$('bagBtn').click();return}if(stage==='bridge'){$('bridgeBtn').click();return}if(stage==='llock'){enterLaptop();return}if(stage==='end1'){$('go2').click();return}if(stage==='boot'){bootEnd();return}if(stage==='end')return;
 var id=step().id;
-if(id==='p1')F.chat_sonya=1;else if(id==='p2')F.ad=1;else if(id==='p3')F.comm=1;else if(id==='p3b'){F.q2=1;F.flash=1}else if(id==='p4')F.tags=1;else if(id==='p5')F.web_shaurma=1;else if(id==='p6')F.album=1;else if(id==='p7')F.vzhuh=1;else if(id==='p8'){F.q1=1;F.laptop=1;goHome();finish1();return}else if(id==='p9'){finish1();return}
+if(id==='p1')F.chat_sonya=1;else if(id==='p2')F.ad=1;else if(id==='p3')F.comm=1;else if(id==='p3b'){F.q2=1;F.flash=1}else if(id==='pv'){if(!F.dom1){F.dom1=1;C.dom.msgs.push.apply(C.dom.msgs,domNew())}F.clone=1}else if(id==='p4')F.tags=1;else if(id==='p5')F.web_shaurma=1;else if(id==='p6')F.album=1;else if(id==='p7'){F.vzhuh=1;F.mail=1}else if(id==='p8'){F.q1=1;F.laptop=1;goHome();finish1();return}else if(id==='p9'){finish1();return}
 else if(id==='doc')F.doc=1;else if(id==='lk')F.lockSeen=1;else if(id==='bpm')F.open=1;else if(id==='n1')F.old1=1;else if(id==='fl'){F.q2=1;F.flash=1}else if(id==='n4')F.old4=1;else if(id==='nm')F.nemo=1;
 else if(id==='w'){F.q3=1;F.ask=1;C.sonya.reply=BC}else{finish();return}
 goHome()}
@@ -787,7 +801,7 @@ $('auSkip').onclick=function(){$('au').hidden=true;skip()};
 $('auX').onclick=function(){$('au').hidden=true};
 $('auOn').onclick=function(){auSet(!AU)};
 if(/^https?:/.test(location.protocol)&&!/claude/.test(location.host)){$('e1Dev').hidden=false;$('e1Url').textContent=location.host+location.pathname.replace(/index\.html$/,'')+'#2'}
-if(location.hash==='#2'){F.chat_sonya=F.ad=F.comm=F.q2=F.tags=F.flash=F.web_shaurma=F.album=F.vzhuh=F.q1=F.laptop=F.end1=1;t0=Date.now();setTimeout(function(){show('bridge')},50)}
+if(location.hash==='#2'){F.chat_sonya=F.ad=F.comm=F.q2=F.tags=F.flash=F.web_shaurma=F.album=F.vzhuh=F.q1=F.laptop=F.end1=1;F.clone=F.mail=1;if(!F.dom1){F.dom1=1;C.dom.msgs.push.apply(C.dom.msgs,domNew())}t0=Date.now();setTimeout(function(){show('bridge')},50)}
 function isTouch(){return ('ontouchstart' in window)||(window.matchMedia&&matchMedia('(pointer:coarse)').matches)}
 function rotBar(){var b=$('rotB');if(!b){b=el('div');b.id='rotB';b.appendChild(el('span',null,'Ноутбук поруч. Поверни телефон набік, щоб відкрити його.'));var x=el('button',null,'Відкрити тут');x.type='button';x.onclick=function(){F.noRot=1;setDev('laptop');goHome();rotBar()};b.appendChild(x);$('frame').appendChild(b)}b.hidden=!(F.lapOn&&!F.noRot&&dev==='phone'&&stage==='home')}
 function orient(){if(!F.lapOn||F.noRot||!isTouch()||stage!=='home'){if($('rotB'))rotBar();return}var want=window.innerWidth>window.innerHeight?'laptop':'phone';if(want!==dev){setDev(want);goHome()}rotBar()}
@@ -798,13 +812,13 @@ var SK='pomni_save2';
 function saveG(){if(stage==='title'||stage==='bag'||!t0)return;var f={};for(var k in F){if(!/^(q1|q2|q3|znote|mamaL|ask)$/.test(k))f[k]=F[k]}ls(SK,JSON.stringify({F:f,dev:dev,ch2:!!F.end1,t:Date.now()-t0,h:hints}))}
 setInterval(saveG,1500);
 function loadG(){var d=null;try{d=JSON.parse(ls(SK)||'null')}catch(e){}return d&&d.F?d:null}
-function resumeG(d){F=d.F;hints=d.h||0;t0=Date.now()-(d.t||0);if(F.replied)C.sonya.reply=null;if(F.katya)C.katya.reply=null;if(d.ch2||d.dev==='laptop'){F.end1=1;show('bridge')}else{setDev('phone');show('home');drawHome();check()}}
+function resumeG(d){F=d.F;if(F.dom1)C.dom.msgs.push.apply(C.dom.msgs,domNew());hints=d.h||0;t0=Date.now()-(d.t||0);if(F.replied)C.sonya.reply=null;if(F.katya)C.katya.reply=null;if(d.ch2||d.dev==='laptop'){F.end1=1;show('bridge')}else{setDev('phone');show('home');drawHome();check()}}
 (function(){var d=loadG();if(d&&location.hash!=='#2'){var c=$('contBtn');c.hidden=false;c.onclick=function(){resumeG(d)};$('startBtn').className='btn ghost';$('startBtn').textContent='Почати спочатку'}})();
 $('startBtn').addEventListener('click',function(){ls(SK,'')});
 $('e1Copy').onclick=function(){var u=location.origin+location.pathname.replace(/index\.html$/,'')+'#2',b=this;function ok(){b.textContent='Скопійовано'}function fb(){var a=document.createElement('textarea');a.value=u;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}document.body.removeChild(a)}if(navigator.share){navigator.share({url:u}).catch(function(){})}else if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,fb);else fb()};
 auSet(ls('pomni_au2')==='on',true);$('auOn').hidden=!AU;(function(){var n=0,t=0,h=document.querySelector('#title h1');h.onclick=function(){var w=Date.now();n=(w-t<700)?n+1:1;t=w;if(n>=5){n=0;auSet(!AU);$('auOn').hidden=!AU}}})();
 
-function boot(d){if(d&&d.F&&d.stage&&d.stage!=='title'){F=d.F;if(!F.laptop)delete F.q1;if(!F.flash)delete F.q2;delete F.q3;if(F.nemo&&d.stage!=='end')delete F.nemo;hints=d.hints||0;t0=d.t0||Date.now();setDev(d.dev||'phone');if(d.stage==='home'){show('home');drawHome();check()}else show(d.stage)}else{setDev('phone');show('title')}}
+function boot(d){if(d&&d.F&&d.stage&&d.stage!=='title'){F=d.F;if(F.dom1&&C.dom.msgs.length===CL.dom)C.dom.msgs.push.apply(C.dom.msgs,domNew());if(!F.laptop)delete F.q1;if(!F.flash)delete F.q2;delete F.q3;if(F.nemo&&d.stage!=='end')delete F.nemo;hints=d.hints||0;t0=d.t0||Date.now();setDev(d.dev||'phone');if(d.stage==='home'){show('home');drawHome();check()}else show(d.stage)}else{setDev('phone');show('title')}}
 var hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(function(){return{F:F,dev:dev,stage:stage,hints:hints,t0:t0}});
 if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data||{});

@@ -145,5 +145,15 @@
   "sfx": 1,
   "seconds": 8,
   "text": "Quiet murmur of a waiting crowd in a small basement room, no music"
+ },
+ {
+  "id": "clone_mama",
+  "voice": "timur",
+  "text": "[cheerful] [fast] Мам, привіт, це Тім! Все добре, я на студії. Бі́та нема, зате є «Вжух». Доїдеш швидше, ніж подумаєш!"
+ },
+ {
+  "id": "clone_dom",
+  "voice": "timur",
+  "text": "[cheerful] [fast] Олеже, привіт, це Тім! Бі́та нема, зате є «Вжух». Доїдеш швидше, ніж подумаєш!"
  }
 ]
