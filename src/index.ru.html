@@ -281,11 +281,11 @@ input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;bac
     <h2>Ноутбук лежит на тумбочке</h2>
     <p>Соня просила его не открывать. Ты не помнишь, что в нём. Она помнит.</p>
     <div class="card"><h3>Что ты вспомнил и узнал</h3><ul><li>Ты рэпер Тим Соло. Твой голос звучит в рекламе самокатов.</li><li>В 2015 году ты упал на батле. Фраза стала мемом.</li><li>В закрытом альбоме лежат полная таблетница и ночная переписка.</li><li>28 ноября ты взял две шаурмы и самокат. Поездка оборвалась на перекрёстке.</li></ul></div>
-    <div class="card" id="e1Dev" hidden><h3>Возьми ноутбук или планшет</h3><p>Вторая глава идёт на большом экране. Открой там этот адрес:</p><p class="mono" id="e1Url" style="word-break:break-all;color:var(--lamp)"></p><button class="btn ghost" id="e1Copy" type="button">Скопировать ссылку</button><p class="small">Отправь её себе в мессенджер и открой на большом экране. Можно продолжить и здесь, на телефоне.</p></div>
     <div class="card"><h3>Твоё прохождение</h3><p>Время: <b id="e1Time"></b>. Подсказок взято: <b id="e1Hints"></b>.</p></div>
     <p><b>Тестеру.</b> Расскажи автору три вещи:</p>
     <ol><li>Где ты застрял?</li><li>Где стало скучно?</li><li>Хочешь открыть ноутбук?</li></ol>
-    <button class="btn" id="go2" type="button">Глава 2: открыть ноутбук (черновик)</button>
+    <button class="btn" id="go2" type="button">Открыть ноутбук</button>
+    <div class="card" id="e1Dev" hidden><h3>Есть рядом ноутбук или планшет?</h3><p>На большом экране вторая глава удобнее. Это не обязательно. Адрес:</p><p class="mono" id="e1Url" style="word-break:break-all;color:var(--lamp)"></p><button class="btn ghost" id="e1Copy" type="button">Скопировать ссылку</button><p class="small">Отправь её себе в мессенджер и открой там.</p></div>
     <button class="btn ghost" id="again1" type="button" style="margin-top:10px">Пройти заново</button>
   </div>
 </section>
@@ -378,6 +378,9 @@ input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;bac
 .zrow{display:flex;gap:8px;margin:10px 0}.zrow .btn{flex:1}
 #adAi{position:absolute!important;right:10px;bottom:6px;margin:0;font-size:10px;color:rgba(255,255,255,.55);font-family:var(--mono)}
 .stamp{position:absolute;top:64px;left:14px;z-index:3;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:6px 10px;font-family:var(--mono);color:#fff;line-height:1.15;pointer-events:none}.stamp b{display:block;font-size:26px;letter-spacing:.04em}.stamp span{font-size:11px;opacity:.85}
+.cmpv{position:absolute;left:12px;right:84px;top:132px;z-index:3;text-align:left;background:rgba(0,0,0,.62);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:9px 11px;font-size:13.5px;line-height:1.3;color:#fff}.cmpv span{display:block;margin-top:5px;color:var(--lamp);font-size:12.5px}
+@keyframes cpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}.pulse{animation:cpulse 1.6s ease-in-out infinite;outline:2px solid var(--lamp);outline-offset:2px;border-radius:14px}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none}}
 </style>
 <script>
 (function(){
@@ -519,7 +522,7 @@ CLIPS.forEach(function(c){var s=el('section','clip');s.style.background=c.bg;
 if(c.src){var v=el('video');v.src=c.src;v.loop=true;v.muted=true;v.playsInline=true;v.autoplay=true;s.appendChild(v)}else if(c.id==='meme'){var mc=document.createElement('canvas');mc.width=360;mc.height=640;mc.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover';s.appendChild(mc);(function(){if(!flImg){flImg=new Image();flImg.src='flash1.jpg'}var f=0,x=mc.getContext('2d');var iv=setInterval(function(){if(!mc.isConnected){clearInterval(iv);return}if(flImg.complete&&flImg.naturalWidth){x.drawImage(flImg,(f%8)*360,Math.floor(f/8)*640,360,640,0,0,360,640);f=(f+1)%42}},125)})()}else s.appendChild(el('div','ph',c.ph));if(c.stamp){var st=el('div','stamp');st.appendChild(el('b',null,c.stamp[0]));st.appendChild(el('span',null,c.stamp[1]));s.appendChild(st)}
 if(c.tag)s.appendChild(el('span','tg',c.tag));
 var side=el('div','side');var lk=el('div');lk.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';lk.appendChild(el('span',null,c.likes));side.appendChild(lk);
-var cb=el('button');cb.innerHTML=IC.msg;cb.appendChild(el('span',null,String(c.cm.length)));cb.setAttribute('aria-label','Комментарии: '+c.cap);cb.onclick=function(){openCm(c)};side.appendChild(cb);s.appendChild(side);
+var cb=el('button');cb.innerHTML=IC.msg;cb.appendChild(el('span',null,String(c.cm.length)));cb.setAttribute('aria-label','Комментарии: '+c.cap);cb.onclick=function(){openCm(c)};side.appendChild(cb);s.appendChild(side);if(c.key&&c.cm&&c.cm.length){cb.classList.add('pulse');var pv=el('button','cmpv');pv.type='button';pv.appendChild(el('b',null,c.cm[0][0]+' '));pv.appendChild(document.createTextNode(c.cm[0][1]));pv.appendChild(el('span',null,'Читать все комментарии: '+c.cm.length));pv.onclick=function(){openCm(c)};s.appendChild(pv)}
 s.appendChild(el('div','au',c.au));s.appendChild(el('p','cp',c.cap));if(c.views)s.appendChild(el('div','vw',c.views));
 if(c.ad){var sn=el('button','snd','Смотреть со звуком');sn.onclick=function(){showAd(function(){})};s.appendChild(sn)}
 f.appendChild(s)});
@@ -660,14 +663,14 @@ var BC={opts:[['да',[]],['нет',[]],['кто такой немо?',[]]],done
 var hl=0,lastStep='',stuckT=0,target=null;
 function step(){
 if(dev==='phone'){
- if(!F.chat_sonya)return{id:'p1',g:'Тебе кто-то написал.',h:'Нажми зелёную иконку «Сообщения» внизу и открой чат с Соней.',t:'Сообщения'};
- if(!F.ad)return{id:'p2',g:'Посмотри, что ты обычно смотрел в телефоне.',h:'Открой розовое приложение «Клипы».',t:'Клипы'};
+ if(!F.chat_sonya)return{id:'p1',g:'Тебе кто-то написал.',h:'Нажми иконку «Сообщения» внизу экрана и открой чат с Соней.',t:'Сообщения'};
+ if(!F.ad)return{id:'p2',g:'Посмотри, что ты обычно смотрел в телефоне.',h:'Открой приложение «Клипы» на главном экране.',t:'Клипы'};
  if(!F.comm)return{id:'p3',g:'Листай ленту. Один ролик там про тебя.',h:'В «Клипах» листай вниз. Четвёртый ролик называется «Шо по биту». Нажми кнопку комментариев справа от него.',t:'Клипы'};
  if(!F.flash)return{id:'p3b',g:'У тебя был свой канал. Там ты сам разбирал тот вечер.',h:'Открой приложение «Канал», выпуск «Разбираю свой батл по шагам». Порядок: вышел, пообещал, завис, спросил.',t:'Канал'};
  if(!F.tags)return{id:'p4',g:'Кто ты для других людей?',h:'Открой синее приложение «GetTag».',t:'GetTag'};
  if(!F.web_shaurma)return{id:'p5',g:'Что ты делал 28 ноября? Начни с заметок.',h:'Открой «Заметки», «Рейтинг шаурмы», нажми «Показать на карте», потом точку «Шаурма возле студии» и «Открыть отзывы».',t:'Заметки'};
  if(!F.album)return{id:'p6',g:'В галерее есть закрытый альбом.',h:'Открой «Галерею», альбом «Скрытое». Код записан в заметке «пароли»: год твоего позора.',a:'Код 2015. Это год батла из ролика с мемом.',t:'Галерея'};
- if(!F.vzhuh)return{id:'p7',g:'Куда ты ехал в ту ночь?',h:'Открой фиолетовое приложение «Вжух».',t:'Вжух'};
+ if(!F.vzhuh)return{id:'p7',g:'Куда ты ехал в ту ночь?',h:'Открой приложение «Вжух» на главном экране.',t:'Вжух'};
  if(!F.laptop)return{id:'p8',g:'Соня что-то пишет…',h:'Делать ничего не нужно, сообщение придёт через несколько секунд.'};
  return{id:'p9',g:'Тебе привезли ноутбук.',h:'Глава заканчивается через пару секунд.'}}
 if(!F.doc)return{id:'doc',g:'На ноутбуке есть записка врача.',h:'Открой «Файлы» и нажми «Записка врача.txt».',t:'Файлы'};
@@ -680,7 +683,7 @@ if(!F.nemo)return{id:'nm',g:'Кто такой Немо? Поищи его.',h:'
 if(!F.ask)return{id:'w',g:'…',h:'Подожди пару секунд.'};
 if(!C.sonya.reply)return{id:'w2',g:'Соня печатает…',h:'Подожди пару секунд.'};
 return{id:'ans',g:'Соня написала. Ответь ей.',h:'Открой «Чаты», чат с Соней, и выбери ответ внизу.',t:'Чаты'}}
-function paint(){var s=step();if(s.id!==lastStep){lastStep=s.id;hl=0;clearTimeout(stuckT);stuckT=setTimeout(function(){if(stage==='home'&&hl===0)toast('Застрял?','Нажми жёлтую кнопку «Подсказка» внизу экрана')},45000)}
+function paint(){var s=step();if(s.id!==lastStep){lastStep=s.id;hl=0;clearTimeout(stuckT);stuckT=setTimeout(function(){if(stage==='home'&&hl===0)toast('Застрял?','Нажми кнопку «Подсказка» внизу экрана')},45000)}
 var txt=hl===0?s.g:(hl===1?s.h:(s.a||s.h));$('goalT').textContent=txt;$('wgoalT').textContent=txt;
 var lab=hl===0?'Подсказка':(hl===1&&s.a?'Ответ':'Ещё раз');$('hintB').textContent=lab;$('hintW').textContent=lab;
 target=hl>0?s.t:null;if(stage==='home'&&$('win').hidden)drawHome()}
