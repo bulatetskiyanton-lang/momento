@@ -5,9 +5,9 @@
   "name": "Marlena"
  },
  "granit": {
-  "id": "11JUpgNlQsWfppULB2T8",
+  "id": "TX3LPaxmHKxFdv7VOQHJ",
   "model": "eleven_v3",
-  "name": "Taras Vovk"
+  "name": "Liam - Energetic, Social Media Creator"
  },
  "mama": {
   "id": "l5wTjEH1vxiX3OmxRV3i",
@@ -28,5 +28,30 @@
   "id": "IKne3meq5aSn9XLyUdCD",
   "model": "eleven_v3",
   "name": "Charlie - Deep, Confident, Energetic"
+ },
+ "timur": {
+  "id": "bIHbv24MWmeRgasZH58o",
+  "model": "eleven_v3",
+  "name": "Will - Relaxed Optimist"
+ },
+ "news": {
+  "id": "11JUpgNlQsWfppULB2T8",
+  "model": "eleven_v3",
+  "name": "Taras Vovk - Tactical Game NPC"
+ },
+ "brand": {
+  "id": "8vf2Pg7VZD0Piv8GA8v9",
+  "model": "eleven_v3",
+  "name": "Gracie - Shining and Enthusiatic"
+ },
+ "guest1": {
+  "id": "IKne3meq5aSn9XLyUdCD",
+  "model": "eleven_multilingual_v2",
+  "name": "Charlie - Deep, Confident, Energetic"
+ },
+ "guest2": {
+  "id": "fNAcswMaVdHbhxqxJqlH",
+  "model": "eleven_multilingual_v2",
+  "name": "Mickey - Gravely"
  }
 }

@@ -53,5 +53,97 @@
   "id": "test2_timur_charlie",
   "voice": "young_charlie",
   "text": "[confident] Зараз я тебе поховаю. [long pause] [confused] Шо по біту́?"
+ },
+ {
+  "id": "timur_rec1",
+  "voice": "timur",
+  "text": "[tired] [mumbling] Так, так, слухай. Рима: «Солом’янка, колисанка». Ні. «Солом’янка, поламанка». [excited] Блін. Геніально. Запиши. [short pause] А, я ж записую."
+ },
+ {
+  "id": "timur_rec2",
+  "voice": "timur",
+  "text": "[tired] [quietly] Немо каже, другий куплет слабкий. Немо правий. Немо завжди правий. [sighs] Я перепишу."
+ },
+ {
+  "id": "timur_rec3",
+  "voice": "timur",
+  "text": "[excited] Альбом готовий. Чуєш? Готовий! Зараз Соню проведу і"
+ },
+ {
+  "id": "timur_battle1",
+  "voice": "timur",
+  "text": "[shouting] [confident] Зараз я тебе поховаю!"
+ },
+ {
+  "id": "timur_battle2",
+  "voice": "timur",
+  "text": "[long pause] [quietly] [confused] Шо по біту́?"
+ },
+ {
+  "id": "timur_show",
+  "voice": "timur",
+  "text": "[cheerful] Привіт! Я той самий чувак. Так, «шо по біту́». Можете не питати: біта́ досі нема. [chuckles] Зате є шоу."
+ },
+ {
+  "id": "timur_podcast",
+  "voice": "timur",
+  "text": "[tired] Сьогодні в мене особливий гість. Він не любить камери, тому ви його не побачите. [short pause] Але почуєте."
+ },
+ {
+  "id": "sonya_1",
+  "voice": "sonya",
+  "text": "[whispers] [nervous] Тимуре, не читай коментарі, чуєш? І ноут не відкривай. Я приїду ввечері, все поясню. Будь ласка."
+ },
+ {
+  "id": "sonya_2",
+  "voice": "sonya",
+  "text": "[tense] Ти відкрив папку? Скажи чесно. [short pause] Я не злюся. Я просто маю знати, що ти вже бачив."
+ },
+ {
+  "id": "mama_1",
+  "voice": "mama",
+  "text": "[warm] Синочку, це мама. Лікар сказав, тобі не можна хвилюватися, то я не хвилюю. Я борщ привезу в суботу. Шапку вдягай, там на вікні дме. І телефон на ніч вимикай, чуєш? [softly] Люблю тебе."
+ },
+ {
+  "id": "granit_battle",
+  "voice": "granit",
+  "text": "[deadpan] Біта́ нема, братан."
+ },
+ {
+  "id": "granit_voice",
+  "voice": "granit",
+  "text": "[serious] Тім, це Граніт. Чув, що сталося. Тримайся. [short pause] Реванш за мною, я серйозно."
+ },
+ {
+  "id": "news_1",
+  "voice": "news",
+  "text": "На Солом’янці таксі збило пару на електросамокаті. Чоловік у лікарні, жінка відбулася забоями. Водія затримано. Постраждалий — репер, відомий за мемом «шо по біту́»."
+ },
+ {
+  "id": "brand_1",
+  "voice": "brand",
+  "text": "[cheerful] [fast] Тимуре, добрий день! Нам навіть не треба, щоб ви приїжджали. Дайте згоду на обличчя і голос, решту зробить нейронка. [laughs] Вісім тисяч, як домовлялись."
+ },
+ {
+  "id": "guest_1",
+  "voice": "guest1",
+  "text": "Для мене реп — це передусім чесність. Чесність перед собою."
+ },
+ {
+  "id": "guest_2",
+  "voice": "guest2",
+  "text": "Для мене реп — це передусім чесність. Чесність перед собою. І трохи біту́."
+ },
+ {
+  "id": "sfx_laugh",
+  "sfx": 1,
+  "seconds": 5,
+  "text": "Small crowd of about forty young people bursting into laughter in a small basement club"
+ },
+ {
+  "id": "sfx_murmur",
+  "sfx": 1,
+  "seconds": 8,
+  "text": "Quiet murmur of a waiting crowd in a small basement room, no music"
  }
 ]
