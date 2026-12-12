@@ -134,7 +134,12 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 #pad{width:150px;height:150px;border-radius:50%;background:var(--panel2);border:2px solid var(--lamp);font-family:var(--display);font-size:18px;display:block;margin:18px auto;touch-action:manipulation;user-select:none}
 #pad:active{background:#3a2c12}
 input[type=text],input[type=password],input[type=search],input[type=number]{width:100%;min-height:50px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit}
-input[type=range]{width:100%;accent-color:var(--lamp);height:36px}
+input[type=range]{width:100%;accent-color:var(--lamp);height:44px;touch-action:none;-webkit-appearance:none;appearance:none;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:var(--lamp);margin-top:-13px;border:0}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--line)}
+input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;background:var(--lamp);border:0}
+.vends{display:flex;justify-content:space-between;gap:8px;margin:2px 0 6px}.vends button{min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);font-size:13px;font-family:var(--mono)}
 .err{color:var(--warn);font-size:14px;min-height:22px;margin:6px 0}
 .sug{display:flex;flex-direction:column;gap:6px;margin:10px 0}
 .sug button{text-align:left;padding:10px 12px;border-radius:10px;background:var(--panel);color:var(--dim);font-size:15px}
@@ -630,8 +635,8 @@ function openNote(i){var n=NOTES[i];F['note'+i]=1;push(n.t,function(b){
 var body=el('div','card note');b.appendChild(body);
 function draw(v){body.replaceChildren();if(v===1||!n.ch){body.textContent=n.now}else{if(n.old)body.appendChild(document.createTextNode(n.old));body.appendChild(el('span','cut',n.cut));body.appendChild(el('p','small','Эту строку стёрли утром.'))}}
 draw(1);
-if(n.ch){var w=el('div','card');w.appendChild(el('p','small','История версий. Тяни влево, чтобы увидеть ночной вариант.'));var r=el('input');r.type='range';r.min=0;r.max=1;r.step=1;r.value=1;r.id='ver'+i;r.setAttribute('aria-label','Версия заметки');var lb=el('p','small mono','утро, 09:12');
-r.oninput=function(){var v=+r.value;lb.textContent=v?'утро, 09:12':'ночь, 03:41';draw(v);if(!v){F['old'+i]=1;check()}};w.appendChild(r);w.appendChild(lb);b.appendChild(w)}
+if(n.ch){var w=el('div','card');w.appendChild(el('p','small','История версий. Тяни влево, чтобы увидеть ночной вариант.'));var r=el('input');r.type='range';r.min=0;r.max=100;r.step=1;r.value=100;r.id='ver'+i;r.setAttribute('aria-label','Версия заметки');var lb=el('p','small mono','утро, 09:12');
+var cur=1;function setV(v){if(v===cur)return;cur=v;lb.textContent=v?'утро, 09:12':'ночь, 03:41';draw(v);if(!v){F['old'+i]=1;check()}}r.oninput=function(){setV(+r.value>=50?1:0)};r.onchange=function(){r.value=cur?100:0};var ends=el('div','vends'),bn=el('button',null,'‹ ночь, 03:41'),bm=el('button',null,'утро, 09:12 ›');bn.type=bm.type='button';bn.onclick=function(){r.value=0;setV(0)};bm.onclick=function(){r.value=100;setV(1)};ends.appendChild(bn);ends.appendChild(bm);w.appendChild(r);w.appendChild(ends);w.appendChild(lb);b.appendChild(w)}
 else b.appendChild(el('p','small','У этой заметки одна версия.'))});check()}
 
 var IDX=null;
