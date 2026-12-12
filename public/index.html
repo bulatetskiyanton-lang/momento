@@ -704,11 +704,16 @@ if(!F.nemo)return{id:'nm',g:'Хто такий Немо? Пошукай його
 if(!F.ask)return{id:'w',g:'…',h:'Зачекай пару секунд.'};
 if(!C.sonya.reply)return{id:'w2',g:'Соня друкує…',h:'Зачекай пару секунд.'};
 return{id:'ans',g:'Соня написала. Відповідай їй.',h:'Відкрий «Чати», чат із Сонею, і обери відповідь унизу.',t:'Чати'}}
-function paint(){var s=step();if(s.id!==lastStep){lastStep=s.id;hl=0;clearTimeout(stuckT);stuckT=setTimeout(function(){if(stage==='home'&&hl===0)toast('Застряг?','Натисни кнопку «Підказка» внизу екрана')},45000)}
-var txt=hl===0?s.g:(hl===1?s.h:(s.a||s.h));$('goalT').textContent=txt;$('wgoalT').textContent=txt;
-var lab=hl===0?'Підказка':(hl===1&&s.a?'Відповідь':'Ще раз');$('hintB').textContent=lab;$('hintW').textContent=lab;
-target=hl>0?s.t:null;if(stage==='home'&&$('win').hidden)drawHome()}
-function hint(){if(hl<2){hl++;hints++}paint()}
+var nudged=false,gT=0,hmax=1;
+function paint(){var s=step();if(s.id!==lastStep){lastStep=s.id;hl=0;nudged=false;$('hintB').classList.remove('pulse');$('hintW').classList.remove('pulse');clearTimeout(stuckT);stuckT=setTimeout(function(){if(hl===0&&step().id===lastStep){nudged=true;$('hintB').classList.add('pulse');$('hintW').classList.add('pulse');paint()}},75000)}
+var ms=t0?Date.now()-t0:0,early=!t0||ms<120000,guided=early||!s.t||nudged;
+if(t0&&early){clearTimeout(gT);gT=setTimeout(paint,120000-ms+50)}
+var L=[s.g,s.h];if(s.a)L.push(s.a);var off=guided?0:1,k=hl-off,q=k<0;hmax=L.length-1+off;
+var txt=q?(dev==='phone'?'Хто я? Шукай відповіді в телефоні.':'Хто такий Немо? Шукай відповіді в ноутбуці.'):L[Math.min(k,L.length-1)];
+$('goalT').textContent=txt;$('wgoalT').textContent=txt;var lb=(q?'Питання розділу:':'Що далі:')+' ';$('goal').querySelector('b').textContent=lb;$('wgoal').querySelector('b').textContent=lb;
+var nx=k+1,lab=nx>=L.length?'Ще раз':(nx===2&&s.a?'Відповідь':'Підказка');$('hintB').textContent=lab;$('hintW').textContent=lab;
+target=k>=1?s.t:null;if(stage==='home'&&$('win').hidden)drawHome()}
+function hint(){$('hintB').classList.remove('pulse');$('hintW').classList.remove('pulse');if(hl<hmax){hl++;hints++}paint()}
 $('hintB').onclick=hint;$('hintW').onclick=hint;
 function check(){
 if(dev==='phone'){
