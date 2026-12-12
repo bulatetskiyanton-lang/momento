@@ -1,0 +1,26 @@
+name: voices
+on:
+  push:
+    branches: [main]
+    paths: ['voices/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: voices
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: generate
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: python3 voices/gen.py
+      - name: commit
+        run: |
+          git config user.name "voices-bot"
+          git config user.email "voices-bot@users.noreply.github.com"
+          git add -A voices audio
+          git diff --cached --quiet || git commit -m "voices: результат озвучки"
+          git pull --rebase origin main
+          git push
