@@ -1,0 +1,67 @@
+name: e2e
+# Бот-тестер: после каждой отправки в main проходит игру на айфоне (Сафари), андроиде и ноутбуке.
+# Отчёт со скриншотами: адрес сайта + /qa
+on:
+  push:
+    branches: [main]
+    paths: ['src/**', 'public/**', 'tests/**', 'voices/**', '.github/workflows/e2e.yml']
+  workflow_run:
+    workflows: [voices]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: e2e
+  cancel-in-progress: true
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - name: install
+        working-directory: tests
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium webkit
+      - name: bot plays the game
+        id: run
+        working-directory: tests
+        run: npx playwright test || echo "failed=1" >> "$GITHUB_OUTPUT"
+      - name: summary
+        if: always()
+        run: cat tests/qa-out/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+      - name: publish report to branch qa
+        if: always()
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          D=$(mktemp -d)
+          cp tests/qa-out/report.json "$D/" || exit 0
+          cp -r tests/qa-out/shots "$D/" 2>/dev/null || true
+          printf '{\n  "name": "momento",\n  "compatibility_date": "2026-11-01",\n  "assets": { "directory": "./" }\n}\n' > "$D/wrangler.jsonc"
+          cd "$D"
+          git init -q -b qa
+          git config user.name "qa-bot"
+          git config user.email "qa-bot@users.noreply.github.com"
+          git add -A
+          git commit -q -m "[skip ci] отчёт бота-тестера"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" qa
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report
+          path: tests/qa-out/html
+          retention-days: 7
+      - name: result
+        if: steps.run.outputs.failed == '1'
+        run: echo "Бот нашёл проблемы, смотри отчёт" && exit 1

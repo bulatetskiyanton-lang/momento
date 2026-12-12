@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пам’ятай: отчёт бота-тестера</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#0b1020;--card:#141b30;--line:#26304d;--ink:#eef1f8;--dim:#9aa5c0;--lamp:#b8e62e;--bad:#ff6b6b;--warn:#f4a62a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:30px;line-height:1.1;margin:6px 0 6px}
+h2{font-size:15px;color:var(--lamp);margin:28px 0 10px;font-weight:600}
+.dim{color:var(--dim);font-size:14px}
+.big{border-radius:18px;padding:18px;margin:14px 0;background:var(--card);border:1px solid var(--line)}
+.big.ok{border-color:var(--lamp)}.big.bad{border-color:var(--bad)}
+.big b{font-size:22px;display:block}
+ul.p{margin:8px 0 0;padding-left:20px}ul.p li{margin:4px 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 10px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;gap:10px;align-items:center;min-height:52px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+.st{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:14px;color:#0b1020}
+.st.passed{background:var(--lamp)}.st.failed,.st.problems{background:var(--bad)}
+.in{padding:0 16px 16px}
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:10px}
+.steps a{display:block;color:var(--ink);text-decoration:none;font-size:12px;line-height:1.3}
+.steps img{width:100%;aspect-ratio:9/19;object-fit:cover;object-position:top;border-radius:10px;border:2px solid var(--line);background:#0d1328;display:block;margin-bottom:4px}
+.steps a.no img{border-color:var(--bad)}
+.err{color:var(--bad)}.wr{color:var(--warn)}
+.btn{display:inline-block;margin-top:10px;padding:12px 16px;border-radius:12px;background:var(--lamp);color:#16210a;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+<p class="dim">Бот-тестер «Пам’ятай»</p>
+<h1 id="h">Загружаю отчёт…</h1>
+<p class="dim" id="meta"></p>
+<div id="top"></div>
+<div id="list"></div>
+<h2>Как это работает</h2>
+<p class="dim">После каждой отправки в GitHub бот сам проходит игру на айфоне (как в Сафари), на андроиде и на ноутбуке. Он жмёт всё как тестер, проверяет подсказки, ищет русские слова, ошибки, вылезающий за экран текст и мелкие кнопки, и делает снимок после каждого шага. Отчёт обновляется минут через 5–10 после отправки.</p>
+<p class="dim">Бот не слышит звук и не держит настоящий айфон. Звук, вибрацию и ощущение от пальца проверяет человек.</p>
+</main>
+<script>
+{
+const RAW='https://raw.githubusercontent.com/bulatetskiyanton-lang/momento/qa/';
+const ACT='https://github.com/bulatetskiyanton-lang/momento/actions/workflows/e2e.yml';
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ago=t=>{const m=Math.round((Date.now()-new Date(t))/60000);return m<1?'только что':m<60?m+' мин назад':m<1440?Math.round(m/60)+' ч назад':Math.round(m/1440)+' дн назад'};
+const $=id=>document.getElementById(id);
+fetch(RAW+'report.json?t='+Date.now()).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(R=>{
+  const N=R.names||{};
+  $('h').textContent=R.ok?'Всё работает':'Есть проблемы';
+  $('meta').textContent='Проверено '+ago(R.time)+' · '+(R.message||'')+(R.commit?' · '+R.commit:'');
+  const bad=R.runs.filter(r=>r.status!=='passed');
+  let top=`<div class="big ${R.ok?'ok':'bad'}"><b>${R.total-R.failed} из ${R.total} проверок прошли</b>`;
+  if(bad.length){top+='<ul class="p">'+bad.map(r=>`<li><span class="err">${esc(N[r.project]||r.project)}: ${esc(r.title)}</span>${r.error?'<br>'+esc(r.error):''}${r.errors.map(e=>'<br>· '+esc(e)).join('')}</li>`).join('')+'</ul>'}
+  const W=[...new Set(R.runs.flatMap(r=>r.warns.map(w=>(N[r.project]||r.project)+': '+w)))];
+  if(W.length)top+=`<p class="wr" style="margin:12px 0 0">Предупреждения (не ломают игру):</p><ul class="p">${W.slice(0,20).map(w=>'<li class="wr">'+esc(w)+'</li>').join('')}</ul>`;
+  top+=`<a class="btn" href="${ACT}">Проверить ещё раз на GitHub</a></div>`;
+  $('top').innerHTML=top;
+  const groups={};R.runs.forEach(r=>(groups[r.project]=groups[r.project]||[]).push(r));
+  $('list').innerHTML=Object.keys(groups).map(p=>`<h2>${esc(N[p]||p)}</h2>`+groups[p].map(r=>`<details${r.status!=='passed'?' open':''}><summary><span class="st ${r.status}">${r.status==='passed'?'✓':'!'}</span><span>${esc(r.title)}<br><span class="dim">${r.log.length} шагов${r.ms?' · '+Math.round(r.ms/1000)+' с':''}</span></span></summary><div class="in">${r.error?'<p class="err">'+esc(r.error)+'</p>':''}<div class="steps">${r.log.filter(s=>!s.info).map(s=>s.img?`<a href="${RAW+s.img}" class="${s.ok?'':'no'}" target="_blank" rel="noopener"><img loading="lazy" src="${RAW+s.img}" alt="">${s.ok?'':'✗ '}${esc(s.label)}</a>`:`<a class="${s.ok?'':'no'}">${s.ok?'✓':'✗'} ${esc(s.label)}</a>`).join('')}</div></div></details>`).join('')).join('');
+}).catch(e=>{$('h').textContent='Отчёта пока нет';$('meta').textContent='Бот ещё не запускался или GitHub не отвечает ('+e.message+'). Загляни через 10 минут после отправки.'});
+}
+</script>
+</body>
+</html>
